@@ -1,0 +1,19 @@
+Atria 3.1.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+Reflected materials | 17 surfaces | 8 texture layers | 5940186 bytes
+Ray acceleration | 4 meshes | 98224 triangles | 113226 nodes | cutout maps 0 | 123.784 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+OpenGL vendor: Intel
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:76694 usage 549003264 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:123307 usage 549003264 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:110781 usage 549003264 status 0
+Memory sample requires agreement from 3 matching adapter(s)
+PASS Aurora moving | GPU 25.49 / P95 26.37 ms | host P95 27.78 ms | last level 0 | over 0/120
+GL errors: 0

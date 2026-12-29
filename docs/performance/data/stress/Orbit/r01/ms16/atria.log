@@ -1,0 +1,19 @@
+Atria 3.1.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+builtin:knot: 36864 vertices, 12288 triangles, 0 maps
+builtin:orbit: 88344 vertices, 29448 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+Reflected materials | 119 surfaces | 0 texture layers | 1672869 bytes
+Ray acceleration | 2 meshes | 41176 triangles | 44956 nodes | cutout maps 0 | 71.3083 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+Render target 1120x630 samples=1
+Render target 960x540 samples=1
+OpenGL vendor: Intel
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:76694 usage 363032576 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:123307 usage 363032576 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:110781 usage 363032576 status 0
+Memory sample requires agreement from 3 matching adapter(s)
+PASS Orbit moving | GPU 12.78 / P95 14.36 ms | host P95 15.51 ms | last level 4 | over 1/120
+GL errors: 0

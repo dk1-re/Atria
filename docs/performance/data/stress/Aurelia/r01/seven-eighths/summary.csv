@@ -1,0 +1,2 @@
+scene,track,width,height,frames,detailed,readback,replayed,adaptive,forced,budget_ms,changes,over_budget,gpu_p50_ms,gpu_p95_ms,cpu_p50_ms,host_p50_ms,host_p95_ms,logical_peak_bytes,local_bytes,nonlocal_bytes
+Aurelia,moving,1280,720,120,1,0,0,1,3,33.3,0,74,354.094416,2360.285512,4.5738,483.5958,2651.2025,551196692,666025984,0

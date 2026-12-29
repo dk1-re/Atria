@@ -1,0 +1,42 @@
+{
+  "key": {
+    "binary_sha256": "85b126d5d9eaf3f900ad92e8369422ab3ff99ffaa54d28f968d51b657fef647e",
+    "inputs_sha256": "ec6ab8c7a42b940cb55b18571d31a057587d29dffb365bb2629bca9f1931aa84",
+    "options": [
+      "--config",
+      "scenes/next.json",
+      "--scene",
+      "1",
+      "--width",
+      "1280",
+      "--height",
+      "720",
+      "--no-markers",
+      "--draw",
+      "mdi",
+      "--time",
+      "1.25",
+      "--path",
+      "deferred",
+      "--gbuffer",
+      "compact",
+      "--taa",
+      "--rt",
+      "neural",
+      "--rt-stride",
+      "2",
+      "--rt-angle",
+      "6",
+      "--reflections",
+      "bvh",
+      "--perf-bench",
+      "--repeats",
+      "120",
+      "--adaptive",
+      "--gpu-budget",
+      "33.3",
+      "--perf-lite"
+    ]
+  },
+  "seconds": 15.172
+}

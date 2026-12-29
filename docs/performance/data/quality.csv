@@ -1,0 +1,10 @@
+suite,scene,run,method,frames,gpu_p50_ms,gpu_p95_ms,cpu_p50_ms,host_p95_ms,native_frames,final_level
+quality,Orbit,1,reference,120,31.055648,36.262824,0.6847,38.0069,120,0
+quality,Orbit,1,fixed,120,28.185976,34.340644,0.7469,35.3709,120,0
+quality,Orbit,1,adaptive,120,24.240788,27.329588,0.6329,28.0444,120,1
+quality,Aurora,1,reference,120,27.299636,31.547724,0.6552,34.6833,120,0
+quality,Aurora,1,fixed,120,27.418456,32.805552,0.6005,35.5754,120,0
+quality,Aurora,1,adaptive,120,20.959328,24.907584,0.6013,26.3505,120,2
+quality,Aurelia,1,reference,120,34.446776,36.742576,0.5771,37.5295,120,0
+quality,Aurelia,1,fixed,120,31.12174,34.60132,0.5757,35.3744,120,0
+quality,Aurelia,1,adaptive,120,18.851924,24.4218,0.595,25.2057,29,3

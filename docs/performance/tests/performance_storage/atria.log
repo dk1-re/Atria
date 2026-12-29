@@ -1,0 +1,24 @@
+Atria 3.1.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Orbit
+builtin:knot: 36864 vertices, 12288 triangles, 0 maps
+builtin:orbit: 88344 vertices, 29448 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 389x219 samples=1
+Reflected materials | 119 surfaces | 0 texture layers | 1672869 bytes
+Ray acceleration | 2 meshes | 41176 triangles | 44956 nodes | cutout maps 0 | 150.282 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+Render target 391x221 samples=1
+Render target 1280x720 samples=1
+Render target 1120x630 samples=1
+Render target 1280x720 samples=1
+Render target 1120x630 samples=1
+Render target 1280x720 samples=1
+Render target 1120x630 samples=1
+Render target 1280x720 samples=1
+Render target 1120x630 samples=1
+Render target 1280x720 samples=1
+Render target 1120x630 samples=1
+Render target 389x219 samples=1
+PASS 10 warm grid switches, 7 resolution reuses, identical images, alias, idle trim and teardown
+GL errors: 0

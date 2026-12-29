@@ -1,0 +1,143 @@
+CTest | Atria 3.1.0 | full | Release x64
+Start  1: performance_control
+ 1/66 Test  #1: performance_control ..............   Passed    0.04 sec
+      Start  2: performance_storage
+ 2/66 Test  #2: performance_storage ..............   Passed   54.89 sec
+      Start  3: performance_breakdown
+ 3/66 Test  #3: performance_breakdown ............   Passed   37.24 sec
+      Start  4: performance_raster
+ 4/66 Test  #4: performance_raster ...............   Passed   36.46 sec
+      Start  5: performance_adaptive
+ 5/66 Test  #5: performance_adaptive .............   Passed   32.02 sec
+      Start  6: performance_replay
+ 6/66 Test  #6: performance_replay ...............   Passed   22.81 sec
+      Start  7: performance_legacy
+ 7/66 Test  #7: performance_legacy ...............   Passed   20.33 sec
+      Start  8: performance_sr
+ 8/66 Test  #8: performance_sr ...................   Passed   21.76 sec
+      Start  9: performance_overlay
+ 9/66 Test  #9: performance_overlay ..............   Passed   24.46 sec
+      Start 10: invalid_adaptive
+10/66 Test #10: invalid_adaptive .................   Passed    0.16 sec
+      Start 11: invalid_budget
+11/66 Test #11: invalid_budget ...................   Passed    0.02 sec
+      Start 12: invalid_performance_flags
+12/66 Test #12: invalid_performance_flags ........   Passed    0.02 sec
+      Start 13: invalid_performance_level
+13/66 Test #13: invalid_performance_level ........   Passed    0.02 sec
+      Start 14: temporal_motion
+14/66 Test #14: temporal_motion ..................   Passed   25.57 sec
+      Start 15: neural_upscale
+15/66 Test #15: neural_upscale ...................   Passed   23.05 sec
+      Start 16: ray_geometry
+16/66 Test #16: ray_geometry .....................   Passed   28.30 sec
+      Start 17: ray_track
+17/66 Test #17: ray_track ........................   Passed   22.54 sec
+      Start 18: bvh_mirrors
+18/66 Test #18: bvh_mirrors ......................   Passed   17.59 sec
+      Start 19: frame_presets
+19/66 Test #19: frame_presets ....................   Passed   19.54 sec
+      Start 20: neural_gallery
+20/66 Test #20: neural_gallery ...................   Passed   23.61 sec
+      Start 21: invalid_ray_grid
+21/66 Test #21: invalid_ray_grid .................   Passed    0.66 sec
+      Start 22: invalid_visibility
+22/66 Test #22: invalid_visibility ...............   Passed    0.02 sec
+      Start 23: invalid_ray_msaa
+23/66 Test #23: invalid_ray_msaa .................   Passed    0.02 sec
+      Start 24: invalid_bvh
+24/66 Test #24: invalid_bvh ......................   Passed    0.02 sec
+      Start 25: invalid_upscale
+25/66 Test #25: invalid_upscale ..................   Passed    0.02 sec
+      Start 26: invalid_ray_debug
+26/66 Test #26: invalid_ray_debug ................   Passed    0.02 sec
+      Start 27: invalid_frame_sweep
+27/66 Test #27: invalid_frame_sweep ..............   Passed    0.02 sec
+      Start 28: ray_masked
+28/66 Test #28: ray_masked .......................   Passed   32.57 sec
+      Start 29: vulkan_subpasses
+29/66 Test #29: vulkan_subpasses .................   Passed    1.39 sec
+      Start 30: invalid_vk_extent
+30/66 Test #30: invalid_vk_extent ................   Passed    0.01 sec
+      Start 31: gallery_switch
+31/66 Test #31: gallery_switch ...................   Passed   23.69 sec
+      Start 32: gpu_submission
+32/66 Test #32: gpu_submission ...................   Passed   43.77 sec
+      Start 33: invalid_draw
+33/66 Test #33: invalid_draw .....................   Passed    0.02 sec
+      Start 34: invalid_draw_legacy
+34/66 Test #34: invalid_draw_legacy ..............   Passed    0.02 sec
+      Start 35: cascaded_sun
+35/66 Test #35: cascaded_sun .....................   Passed   32.29 sec
+      Start 36: invalid_cascade
+36/66 Test #36: invalid_cascade ..................   Passed    0.02 sec
+      Start 37: reflections
+37/66 Test #37: reflections ......................   Passed   24.95 sec
+      Start 38: invalid_ssr
+38/66 Test #38: invalid_ssr ......................   Passed    0.02 sec
+      Start 39: temporal
+39/66 Test #39: temporal .........................   Passed   32.20 sec
+      Start 40: invalid_taa
+40/66 Test #40: invalid_taa ......................   Passed    0.02 sec
+      Start 41: projection
+41/66 Test #41: projection .......................   Passed    0.36 sec
+      Start 42: scene_files
+42/66 Test #42: scene_files ......................   Passed    0.35 sec
+      Start 43: scene_instances
+43/66 Test #43: scene_instances ..................   Passed   39.27 sec
+      Start 44: sample_ownership
+44/66 Test #44: sample_ownership .................   Passed   23.58 sec
+      Start 45: msaa
+45/66 Test #45: msaa .............................   Passed   92.89 sec
+      Start 46: studio_msaa_full
+46/66 Test #46: studio_msaa_full .................   Passed   20.13 sec
+      Start 47: studio_msaa_adaptive
+47/66 Test #47: studio_msaa_adaptive .............   Passed   21.58 sec
+      Start 48: invalid_rate
+48/66 Test #48: invalid_rate .....................   Passed    0.02 sec
+      Start 49: invalid_rate_path
+49/66 Test #49: invalid_rate_path ................   Passed    0.02 sec
+      Start 50: invalid_coverage
+50/66 Test #50: invalid_coverage .................   Passed    0.02 sec
+      Start 51: deferred
+51/66 Test #51: deferred .........................   Passed   45.91 sec
+      Start 52: invalid_deferred_samples
+52/66 Test #52: invalid_deferred_samples .........   Passed    0.04 sec
+      Start 53: invalid_gbuffer
+53/66 Test #53: invalid_gbuffer ..................   Passed    0.02 sec
+      Start 54: pruning
+54/66 Test #54: pruning ..........................   Passed   58.32 sec
+      Start 55: path_comparison
+55/66 Test #55: path_comparison ..................   Passed   42.73 sec
+      Start 56: layer_profile
+56/66 Test #56: layer_profile ....................   Passed   33.58 sec
+      Start 57: local_shadows
+57/66 Test #57: local_shadows ....................   Passed   43.97 sec
+      Start 58: single_scene
+58/66 Test #58: single_scene .....................   Passed   25.48 sec
+      Start 59: studio_quality
+59/66 Test #59: studio_quality ...................   Passed   20.27 sec
+      Start 60: studio_packed
+60/66 Test #60: studio_packed ....................   Passed   22.39 sec
+      Start 61: gpu
+61/66 Test #61: gpu ..............................   Passed   29.47 sec
+      Start 62: face_stability
+62/66 Test #62: face_stability ...................   Passed  106.82 sec
+      Start 63: controls
+63/66 Test #63: controls .........................   Passed   63.29 sec
+      Start 64: invalid_light_count
+64/66 Test #64: invalid_light_count ..............   Passed    0.04 sec
+      Start 65: invalid_scene_index
+65/66 Test #65: invalid_scene_index ..............   Passed   18.38 sec
+      Start 66: invalid_first_slice
+66/66 Test #66: invalid_first_slice ..............   Passed   17.84 sec
+
+100% tests passed, 0 tests failed out of 66
+
+Label Time Summary:
+next           = 445.16 sec*proc (30 tests)
+performance    = 250.22 sec*proc (13 tests)
+studio         = 814.79 sec*proc (54 tests)
+vulkan         =   1.40 sec*proc (2 tests)
+
+Total Test time (real) = 1329.07 sec

@@ -1,0 +1,2 @@
+scene,track,width,height,frames,detailed,readback,replayed,adaptive,forced,budget_ms,changes,over_budget,gpu_p50_ms,gpu_p95_ms,cpu_p50_ms,host_p50_ms,host_p95_ms,logical_peak_bytes,local_bytes,nonlocal_bytes
+Aurora,moving,1280,720,120,1,0,0,1,-1,25,0,0,20.951944,22.496968,0.8597,21.9727,23.7169,447984028,782991360,0

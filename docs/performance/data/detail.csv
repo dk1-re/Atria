@@ -1,0 +1,16 @@
+suite,scene,run,method,frames,gpu_p50_ms,gpu_p95_ms,cpu_p50_ms,host_p95_ms,native_frames,final_level
+detail,Orbit,1,reference,120,31.1818,33.84706,2.7481,39.4316,120,0
+detail,Orbit,1,fixed,120,29.583424,30.816032,2.6348,36.0945,120,0
+detail,Orbit,1,adaptive,120,19.256588,24.325548,1.6826,27.081,2,3
+detail,Orbit,1,dual-reference,120,25.163944,28.363504,2.4324,30.1627,0,0
+detail,Orbit,1,dual,120,20.76152,22.220432,2.4116,24.55,0,0
+detail,Aurora,1,reference,120,29.411408,34.199776,2.4772,37.1994,120,0
+detail,Aurora,1,fixed,120,27.373736,34.319636,2.5306,41.8648,120,0
+detail,Aurora,1,adaptive,120,27.475448,30.134468,2.493,34.5653,120,0
+detail,Aurora,1,dual-reference,120,22.860032,25.590292,2.3647,27.8207,0,0
+detail,Aurora,1,dual,120,17.5162,19.277908,1.814,22.3157,0,0
+detail,Aurelia,1,reference,120,37.737492,43.609748,2.5089,46.5857,120,0
+detail,Aurelia,1,fixed,120,34.26774,40.470456,2.6913,43.673,120,0
+detail,Aurelia,1,adaptive,120,21.408348,22.622704,2.4261,26.2046,4,3
+detail,Aurelia,1,dual-reference,120,27.94116,36.995452,2.426,41.1937,0,0
+detail,Aurelia,1,dual,120,20.337928,25.225356,2.3329,26.6999,0,0

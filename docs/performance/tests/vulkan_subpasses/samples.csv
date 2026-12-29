@@ -1,0 +1,17 @@
+layout,mode,round,order,gpu_ms,cpu_submit_wait_ms
+rgba8,split,0,0,0.6944791497,1.1905
+rgba8,subpasses,0,1,0.6955728997,0.9184
+rgba8,subpasses,1,0,0.6930728997,0.9091
+rgba8,split,1,1,0.6997916496,0.9761
+rgba8,split,2,0,0.6967708163,0.8986
+rgba8,subpasses,2,1,0.6976041496,0.8585
+rgba8,subpasses,3,0,0.6982291496,1.0036
+rgba8,split,3,1,0.6960416497,0.9317
+rgba8,split,4,0,0.696093733,1.0011
+rgba8,subpasses,4,1,0.6947395664,1.0388
+rgba8,subpasses,5,0,0.695312483,0.9292
+rgba8,split,5,1,0.697656233,0.9227
+rgba8,split,6,0,0.695312483,1.1164
+rgba8,subpasses,6,1,0.6966145663,1.1279
+rgba8,subpasses,7,0,0.6974478996,1.0794
+rgba8,split,7,1,0.6971353996,0.9203
