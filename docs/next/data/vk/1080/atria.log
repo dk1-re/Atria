@@ -1,0 +1,8 @@
+Vulkan 1.4.323 | Intel(R) UHD Graphics 770 | family 0 | timestamp bits 36 period 52.0833 ns
+rgba8 split | 77232 triangles | 2.40669 ms GPU | 2.53075 ms submit + wait | lazy 0/2
+rgba8 subpasses | 77232 triangles | 2.40549 ms GPU | 2.53155 ms submit + wait | lazy 0/2
+Peak difference 0 | MAE 0 | explicit intermediate stores + loads: 33177600 -> 0 bytes (logical estimate, not a DRAM counter)
+rgba16f split | 77232 triangles | 3.17917 ms GPU | 3.31335 ms submit + wait | lazy 0/2
+rgba16f subpasses | 77232 triangles | 3.1737 ms GPU | 3.3127 ms submit + wait | lazy 0/2
+Peak difference 0 | MAE 0 | explicit intermediate stores + loads: 66355200 -> 0 bytes (logical estimate, not a DRAM counter)
+PASS Vulkan render pass equivalence

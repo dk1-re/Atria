@@ -1,0 +1,16 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+builtin:building: 144 vertices, 84 triangles, 2 maps
+builtin:avenue: 11784 vertices, 5892 triangles, 2 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+Ray acceleration | 2 meshes | 5976 triangles | 4368 nodes | cutout maps 0 | 3.5975 ms cold build
+raw | visibility 18.3471 dB | penumbra MAE 0.229096 | GPU 11.2468 ms
+spatial | visibility 28.6372 dB | penumbra MAE 0.0723688 | GPU 13.3702 ms
+temporal | visibility 36.7964 dB | penumbra MAE 0.0314776 | GPU 9.97656 ms
+guided | visibility 39.0786 dB | penumbra MAE 0.0157751 | GPU 12.3757 ms
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+neural | visibility 44.1034 dB | penumbra MAE 0.0116856 | GPU 13.3777 ms
+PASS visibility benchmark
+GL errors: 0

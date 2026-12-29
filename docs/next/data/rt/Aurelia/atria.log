@@ -1,0 +1,15 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 221.756 ms cold build
+raw | visibility 14.5235 dB | penumbra MAE 0.336813 | GPU 18.5539 ms
+spatial | visibility 24.6643 dB | penumbra MAE 0.0935848 | GPU 20.6035 ms
+temporal | visibility 34.1051 dB | penumbra MAE 0.033927 | GPU 19.3864 ms
+guided | visibility 33.2533 dB | penumbra MAE 0.0237956 | GPU 20.4385 ms
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+neural | visibility 39.4499 dB | penumbra MAE 0.0162334 | GPU 20.7082 ms
+PASS visibility benchmark
+GL errors: 0

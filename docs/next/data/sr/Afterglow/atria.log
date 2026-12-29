@@ -1,0 +1,15 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Model sr | 1428 parameters | 25 -> 32 -> 16 -> 4
+2x neural CPU/GPU | 5883 RGB components | peak 1 MAE 0.00152983
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+SR native | RGB 31.3854 dB | MAE 2.23314 | GPU 16.182 ms
+Render target 640x360 samples=1
+SR linear | RGB 27.8215 dB | MAE 4.82502 | GPU 4.29614 ms
+SR cubic | RGB 27.4955 dB | MAE 4.84986 | GPU 4.72836 ms
+SR neural | RGB 27.9499 dB | MAE 4.80948 | GPU 9.42063 ms
+PASS full-frame super-resolution comparison
+GL errors: 0

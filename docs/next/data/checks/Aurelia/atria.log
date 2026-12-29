@@ -1,0 +1,33 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 387x213 samples=1
+Ray acceleration | 3 meshes | 96292 triangles | 63693 nodes | cutout maps 0 | 65.2435 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+BVH static | CPU/GPU mismatches 0 / 228 | hits 132 | nearest errors 0 peak 1.90735e-06 m
+Shadow network | 3332 nonconstant patches | peak 0.000488222 mean error 2.21579e-05
+Studio visibility 16.3112 -> 33.9615 dB | 2097 penumbra pixels
+BVH moved | CPU/GPU mismatches 0 / 228 | hits 136 | nearest errors 0 peak 1.90735e-06 m
+Render target 194x107 samples=1
+Model sr | 1428 parameters | 25 -> 32 -> 16 -> 4
+Render target 387x213 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 387x213 samples=1
+Reflected materials | 25 surfaces | 45 texture layers | 24122352 bytes
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 375.718 ms cold build
+BVH gallery | CPU/GPU mismatches 0 / 228 | hits 203 | nearest errors 0 peak 1.90735e-06 m
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:knot: 36864 vertices, 12288 triangles, 0 maps
+Reflected materials | 2 surfaces | 0 texture layers | 742901 bytes
+Ray acceleration | 2 meshes | 12290 triangles | 7756 nodes | cutout maps 0 | 18.8517 ms cold build
+Reflected materials | 1 surfaces | 0 texture layers | 349637 bytes
+Ray acceleration | 1 meshes | 2 triangles | 1 nodes | cutout maps 0 | 0.239 ms cold build
+Off-screen sculpture | primary 0 | reflected 5221 | outside 5221 | SSR change 0 | ray change 0.882666
+PASS ray visibility, neural inference, moving TLAS, history and composition
+GL errors: 0

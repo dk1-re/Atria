@@ -1,0 +1,4 @@
+case,meshes,instances,triangles,cutout_triangles,rays,hits,mismatches,distance_mismatches,peak_distance_error_m
+static,3,5,96292,0,228,132,0,0,1.90735e-06
+moved,3,5,96292,0,228,136,0,0,1.90735e-06
+gallery,1,1,262266,34940,228,203,0,0,1.90735e-06

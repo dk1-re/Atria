@@ -1,0 +1,5 @@
+layout,mode,width,height,triangles,frames,gpu_median_ms,gpu_p95_ms,cpu_submit_wait_median_ms,logical_store_reload_bytes,transient_g_buffers,lazy_g_buffers,max_rgb_difference,mae,output_stddev
+rgba8,split,1920,1080,77232,96,2.40669265,3.811210844,2.53075,33177600,0,0,0,0,35.39493358
+rgba8,subpasses,1920,1080,77232,96,2.405494733,3.895117092,2.53155,0,2,0,0,0,35.39493358
+rgba16f,split,1920,1080,77232,96,3.179166589,5.570846218,3.31335,66355200,0,0,0,0,35.34147886
+rgba16f,subpasses,1920,1080,77232,96,3.173697839,6.968515455,3.3127,0,2,0,0,0,35.34147886

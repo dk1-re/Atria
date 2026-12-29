@@ -1,0 +1,19 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+AA static none | 10.849 ms | RGB MAE 1.42358 RMSE 3.87324 temporal delta 0
+AA static fxaa | 10.9942 ms | RGB MAE 1.29012 RMSE 3.32375 temporal delta 0
+AA static taa | 15.3456 ms | RGB MAE 0.702172 RMSE 1.80381 temporal delta 0.225617
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+AA static msaa | 28.184 ms | RGB MAE 1.12769 RMSE 3.03339 temporal delta 0
+AA moving msaa | 28.1701 ms | RGB MAE 1.12769 RMSE 3.03339 temporal delta 6.14586
+Render target 1280x720 samples=1
+AA moving taa | 17.9266 ms | RGB MAE 1.07921 RMSE 2.69391 temporal delta 5.76118
+AA moving fxaa | 11.0498 ms | RGB MAE 1.29012 RMSE 3.32375 temporal delta 5.97791
+AA moving none | 10.9777 ms | RGB MAE 1.42358 RMSE 3.87324 temporal delta 6.33536
+PASS AA comparison
+GL errors: 0

@@ -1,0 +1,18 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Model sr | 1428 parameters | 25 -> 32 -> 16 -> 4
+2x neural CPU/GPU | 5883 RGB components | peak 1 MAE 0.00152983
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+SR native | RGB 34.3258 dB | MAE 0.985115 | GPU 6.81382 ms
+Render target 640x360 samples=1
+SR linear | RGB 30.1193 dB | MAE 2.85773 | GPU 2.42512 ms
+SR cubic | RGB 29.7114 dB | MAE 2.99094 | GPU 2.90633 ms
+SR neural | RGB 30.7105 dB | MAE 2.60643 | GPU 7.55981 ms
+PASS full-frame super-resolution comparison
+GL errors: 0

@@ -1,0 +1,26 @@
+{
+  "binary": "Atria.exe",
+  "sha256": "9e6bbaa00ee241af952d75a7bec6baf7f6a534e722861f08c3e93165d483050a",
+  "args": [
+    "--config",
+    "scenes/next.json",
+    "--scene",
+    "7",
+    "--width",
+    "1280",
+    "--height",
+    "720",
+    "--path",
+    "deferred",
+    "--gbuffer",
+    "compact",
+    "--no-markers",
+    "--time",
+    "1.25",
+    "--draw",
+    "mdi",
+    "--frame-bench",
+    "--repeats",
+    "48"
+  ]
+}

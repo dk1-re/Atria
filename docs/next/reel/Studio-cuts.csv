@@ -1,0 +1,7 @@
+shot,start_frame,shown_frames,warmup,source_frames,width,height,fps,tracks
+orbit,0,180,15,195,1920,1080,30,main
+aurora,180,180,15,195,1920,1080,30,main hits
+sundial,360,210,15,225,1920,1080,30,main sample filtered
+harbor,570,180,15,195,1920,1080,30,main linear
+studio-duet,750,180,15,195,1920,1080,30,main
+alloy,930,150,15,165,1920,1080,30,main

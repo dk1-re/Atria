@@ -1,0 +1,17 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+legacy pan | 8 frames | MAE 1.2844 | temporal residual 1.7049
+legacy reverse | 8 frames | MAE 1.26629 | temporal residual 1.82771
+legacy hold | 8 frames | MAE 1.02525 | temporal residual 0.250497
+fxaa pan | 8 frames | MAE 1.30735 | temporal residual 1.89359
+fxaa reverse | 8 frames | MAE 1.29004 | temporal residual 1.95724
+fxaa hold | 8 frames | MAE 1.26097 | temporal residual 0
+adaptive pan | 8 frames | MAE 1.07113 | temporal residual 1.39649
+adaptive reverse | 8 frames | MAE 1.09246 | temporal residual 1.53503
+adaptive hold | 8 frames | MAE 1.0123 | temporal residual 0.226554
+PASS reference-relative motion, reversal and settling
+GL errors: 0

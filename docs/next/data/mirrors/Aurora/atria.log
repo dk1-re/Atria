@@ -1,0 +1,20 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+off | GPU 7.1187 ms | 0 ray hits | outside 0
+ssr | GPU 26.6699 ms | 0 ray hits | outside 0
+Local probes 2 | faces 12 | size 128 | bake 1
+hybrid | GPU 28.961 ms | 0 ray hits | outside 0
+Reflected materials | 17 surfaces | 8 texture layers | 5940186 bytes
+Ray acceleration | 4 meshes | 98224 triangles | 65110 nodes | cutout maps 0 | 94.4352 ms cold build
+bvh-4 | GPU 16.1162 ms | 48320 ray hits | outside 15161
+bvh-2 | GPU 20.9536 ms | 193513 ray hits | outside 60613
+bvh-1 | GPU 38.0976 ms | 774696 ray hits | outside 242983
+PASS mirror benchmark
+GL errors: 0

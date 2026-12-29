@@ -1,0 +1,20 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+builtin:building: 144 vertices, 84 triangles, 2 maps
+builtin:avenue: 11784 vertices, 5892 triangles, 2 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+AA static none | 5.95161 ms | RGB MAE 1.25835 RMSE 4.64594 temporal delta 0
+AA static fxaa | 6.13007 ms | RGB MAE 1.18221 RMSE 4.203 temporal delta 0
+AA static taa | 9.45532 ms | RGB MAE 1.08501 RMSE 3.33657 temporal delta 0.237154
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+AA static msaa | 13.2217 ms | RGB MAE 0.916772 RMSE 3.38741 temporal delta 0
+AA moving msaa | 13.2897 ms | RGB MAE 0.916772 RMSE 3.38741 temporal delta 2.65488
+Render target 1280x720 samples=1
+AA moving taa | 12.3141 ms | RGB MAE 1.17581 RMSE 3.8446 temporal delta 2.55317
+AA moving fxaa | 6.11577 ms | RGB MAE 1.18221 RMSE 4.203 temporal delta 2.58003
+AA moving none | 5.96024 ms | RGB MAE 1.25835 RMSE 4.64594 temporal delta 2.72354
+PASS AA comparison
+GL errors: 0

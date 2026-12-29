@@ -1,0 +1,4 @@
+PASS sr   1428 weights, 242 source pairs, epoch 42
+PASS visibility-residual   417 weights, 378 source pairs, epoch 68
+PASS release test records
+PASS 35 runs, 6784 timing or quality records, matching presets and independent checks

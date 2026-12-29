@@ -1,0 +1,10 @@
+device=Intel(R) UHD Graphics 770
+vendor=32902
+device_id=42880
+driver=1661872
+api_version=4211011
+queue_family=0
+timestamp_bits=36
+timestamp_period_ns=52.0833
+depth_format=124
+validation_requested=0

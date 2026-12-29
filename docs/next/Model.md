@@ -39,8 +39,8 @@ Atria 3.0 在两个不同位置调用模型。第一个处理方向光可见度�
 
 | 模型 | 数据划分和 SHA-256 | 训练日志 | 验证与测试 | 导出后复算 |
 |---|---|---|---|---|
-| 超分 | 242 组（完整源码包中的 `learning/sr/split.csv`） | 48 轮（完整源码包中的 `learning/sr/history.csv`） | 选择第 42 轮（完整源码包中的 `learning/sr/scores.csv`） | NumPy（完整源码包中的 `learning/sr/export-check.txt`） |
-| 可见度 | 378 组（完整源码包中的 `learning/visibility/split.csv`） | 84 轮（完整源码包中的 `learning/visibility/history.csv`） | 选择第 68 轮（完整源码包中的 `learning/visibility/scores.csv`） | NumPy（完整源码包中的 `learning/visibility/export-check.txt`） |
+| 超分 | [242 组](learning/sr/split.csv) | [48 轮](learning/sr/history.csv) | [选择第 42 轮](learning/sr/scores.csv) | [NumPy](learning/sr/export-check.txt) |
+| 可见度 | [378 组](learning/visibility/split.csv) | [84 轮](learning/visibility/history.csv) | [选择第 68 轮](learning/visibility/scores.csv) | [NumPy](learning/visibility/export-check.txt) |
 
 选取验证 PSNR 最高的轮次，再评估测试集。推理文件只有文本浮点数和网络尺寸。加载器检查任务名称、版本、每层维度、有限数范围和参数数量，拒绝多余内容。没有反序列化可执行模型对象。
 

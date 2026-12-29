@@ -1,0 +1,20 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+legacy pan | 8 frames | MAE 0.948526 | temporal residual 1.0602
+legacy reverse | 8 frames | MAE 1.01379 | temporal residual 1.21331
+legacy hold | 8 frames | MAE 0.893869 | temporal residual 0.185866
+fxaa pan | 8 frames | MAE 0.882024 | temporal residual 0.874518
+fxaa reverse | 8 frames | MAE 0.885988 | temporal residual 1.14354
+fxaa hold | 8 frames | MAE 0.885098 | temporal residual 0
+adaptive pan | 8 frames | MAE 0.860584 | temporal residual 0.862593
+adaptive reverse | 8 frames | MAE 0.878946 | temporal residual 1.02981
+adaptive hold | 8 frames | MAE 0.826146 | temporal residual 0.150893
+PASS reference-relative motion, reversal and settling
+GL errors: 0

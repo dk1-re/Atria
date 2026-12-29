@@ -1,0 +1,16 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Model sr | 1428 parameters | 25 -> 32 -> 16 -> 4
+2x neural CPU/GPU | 5883 RGB components | peak 1 MAE 0.00152983
+builtin:knot: 36864 vertices, 12288 triangles, 0 maps
+builtin:orbit: 88344 vertices, 29448 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=1
+SR native | RGB 34.7155 dB | MAE 0.894396 | GPU 5.79753 ms
+Render target 640x360 samples=1
+SR linear | RGB 30.8026 dB | MAE 2.651 | GPU 2.0502 ms
+SR cubic | RGB 30.4997 dB | MAE 2.70141 | GPU 2.53635 ms
+SR neural | RGB 31.3012 dB | MAE 2.48116 | GPU 7.23783 ms
+PASS full-frame super-resolution comparison
+GL errors: 0

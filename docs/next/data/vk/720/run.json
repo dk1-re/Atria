@@ -1,0 +1,13 @@
+{
+  "binary": "AtriaVk.exe",
+  "sha256": "ec3bc0462cab5df838b5eac2d7791783cea2e2074e076fcba8dbaf6fd363f340",
+  "args": [
+    "--width",
+    "1280",
+    "--height",
+    "720",
+    "--frames",
+    "96",
+    "--wide"
+  ]
+}
