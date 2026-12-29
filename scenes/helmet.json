@@ -1,0 +1,68 @@
+{
+  "name": "Flight",
+  "eye": [2.16, 1.92, 3.99],
+  "look": [-0.05, 1.03, 0],
+  "fov": 34,
+  "sun": [-0.72, 1, 0.45],
+  "sunColor": [2.55, 2.32, 1.97],
+  "ambient": 0.48,
+  "exposure": -0.24,
+  "bloom": 0.035,
+  "fog": 0,
+  "lights": 3,
+  "label": "飞行头盔",
+  "speed": 1.5,
+  "panorama": false,
+  "environment": "studio_small_08_1k.hdr",
+  "sky": {
+    "type": "studio",
+    "horizon": [0.013, 0.022, 0.036],
+    "zenith": [0.004, 0.007, 0.015]
+  },
+  "indirect": [1, 1, 1],
+  "shadowCenter": [0, 0.7, 0],
+  "shadowExtent": 4.8,
+  "shadowBudget": 2,
+  "aoRadius": 0.26,
+  "models": [
+    {
+      "path": "FlightHelmet/FlightHelmet.gltf",
+      "name": "头盔",
+      "scale": 3
+    },
+    {
+      "path": "builtin:ground",
+      "name": "摄影棚地面"
+    }
+  ],
+  "markers": false,
+  "pointLights": [
+    {"name": "冷光", "position": [-2.2, 2, -1.6], "color": [0.3, 0.68, 1], "intensity": 3, "radius": 5, "castsShadow": false, "marker": "dot"},
+    {"name": "暖光", "position": [2.3, 2.6, 0.5], "color": [1, 0.43, 0.15], "intensity": 3, "radius": 5, "castsShadow": false, "marker": "dot"}
+  ],
+  "generator": {
+    "type": "orbit",
+    "power": 1
+  },
+  "duration": 5.5,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [2.64, 1.91, 1.93],
+      "look": [-0.04, 1.49, 0],
+      "fov": 28
+    },
+    {
+      "at": 2.75,
+      "eye": [1.06, 2.05, 3.82],
+      "look": [-0.04, 1.165, 0],
+      "fov": 30.5
+    },
+    {
+      "at": 5.5,
+      "eye": [-1.81, 2.19, 4.29],
+      "look": [-0.04, 1.03, 0],
+      "fov": 33
+    }
+  ]
+}

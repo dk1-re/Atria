@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "startup": "Orbit",
+  "scenes": [
+    "orbit.json",
+    "sundial.json",
+    "aurora.json",
+    "harbor.json",
+    "studio-duet.json",
+    "alloy.json"
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Atria 3.0 · 渲染演示</title>
+<style>
+:root{color-scheme:dark;--paper:#edf5f6;--muted:#9eafbe;--gold:#ffc06c;--line:#263541;--teal:#68e4ce;--n:@@COUNT@@}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:0 22px 28px;background:radial-gradient(75vw 70vh at 12% 6%,#12243080,transparent),#080e14;color:var(--paper);font:15px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(100%,1376px,max(790px,calc((100svh - 251px)*1.7777778)));margin:auto}
+header,.word,.legend,footer,.tools{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between}
+header{padding:18px 0 16px}
+.word{gap:10px}h1{font-size:24px;letter-spacing:.07em;line-height:1.1;margin:0}h1 em{font-weight:550;color:var(--gold);font-style:normal;letter-spacing:0}
+.word small{margin-left:5px;color:#bbc8d4;border-left:1px solid #3d5261;padding-left:16px;font-size:14px}
+.legend,.meta,time,.more{font:13px/1.4 Consolas,"Microsoft YaHei UI",monospace;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend span{color:var(--teal)}
+video{display:block;aspect-ratio:16/9;object-fit:contain;background:#030609;box-shadow:0 12px 40px #0004;outline:1px solid #293743;border-radius:10px;width:100%}
+.head{padding:13px 0 10px;display:flex;align-items:center;gap:12px}
+.head strong{font-size:15px;font-weight:550}
+#part{color:var(--gold);font:15px Consolas,monospace}
+.meter{display:block;flex:1;height:2px;overflow:hidden;background:#223540}
+#bar{display:block;background:var(--gold);height:100%;width:0}
+nav{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:11px}
+button{font:inherit;font-size:14px;cursor:pointer;text-align:left;border:0;background:none;min-width:0;border-radius:7px;transition:color .16s;color:var(--muted);padding:2px}
+button:hover,button[aria-current=true]{color:var(--paper)}button:hover img,button[aria-current=true] img{opacity:1}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.thumb{display:block;position:relative;overflow:hidden;aspect-ratio:1.95;border-radius:6px;background:#162633;outline:1px solid var(--line)}
+.thumb img{display:block;object-fit:cover;width:100%;height:100%;opacity:.72}
+button[aria-current=true] .thumb{outline:2px solid var(--gold);outline-offset:1px}
+button[aria-current=true] b{color:var(--gold)}
+time{position:absolute;right:5px;bottom:4px;background:#030810bf;border-radius:4px;color:#f5f8f9;padding:0 5px;font-size:12px}
+b{display:block;margin-top:7px;font-size:13px;font-weight:500;white-space:nowrap}
+footer{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}
+footer a{color:var(--teal);text-underline-offset:5px;text-decoration-color:#4bb6a455}
+#warn{background:#322512;color:#f8dfaa;padding:10px 12px;border-radius:7px}
+@media(max-width:970px){nav{grid-template-columns:repeat(@@HALF@@,minmax(0,1fr))}.thumb{aspect-ratio:2.6}main{width:100%}.more{display:none}}
+@media(max-width:650px){body{padding:0 12px 22px}.word small,.legend span,.meta{display:none}h1{font-size:20px}.legend{font-size:12px}.head{gap:8px}footer{flex-wrap:wrap;gap:9px}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.thumb{aspect-ratio:2.3}button{font-size:14px}b{margin-top:5px}time{font-size:11px}header{padding:14px 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="word"><svg width="29" height="28" viewBox="0 0 32 30" aria-hidden="true"><path fill="none" d="M16 2 30 28H2Z" stroke="#ffc06c" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="20" r="3" fill="#ffc06c"/></svg><h1>ATRIA <em>3.0</em></h1><small>混合渲染演示</small></div>
+<div class="legend"><span>OPENGL 4.5</span> 720p · @@SECONDS@@ 秒 · 无声</div>
+</header>
+<video controls muted autoplay playsinline preload="auto" aria-label="Atria 3.0 逐帧渲染演示" poster="@@POSTER@@" src="@@VIDEO@@">需要支持 MP4 的浏览器。</video>
+<p id="warn" hidden role="status">当前浏览器无法播放内嵌视频。请用页面下方的“保存 MP4”在本机播放。</p>
+<div class="head"><span id="part">01</span><strong id="now" aria-live="polite">环廊旋结</strong><span class="meter" aria-hidden="true"><span id="bar"></span></span><span class="meta" id="counter">00:00 / 00:@@SECONDS@@</span></div>
+<nav aria-label="选择镜头">@@CHAPTERS@@</nav>
+<footer class="moreText"><span class="legend">Intel UHD 770 · 逐帧渲染 · 30 fps 播放</span><div class="tools"><span class="more">数字键 1–@@COUNT@@ 切换镜头</span><a download="Atria-3.0-@@TITLE@@-720p.mp4" hidden>保存 MP4</a></div></footer>
+</main>
+<script>
+'use strict';
+const v=document.querySelector('video'),parts=Array.from(document.querySelectorAll('nav button')),save=document.querySelector('footer a'),warn=document.querySelector('#warn');
+save.href=v.src;save.hidden=false;
+const part=document.querySelector('#part'),now=document.querySelector('#now'),bar=document.querySelector('#bar'),counter=document.querySelector('#counter');
+const pad=n=>String(n).padStart(2,'0');
+let previous=-1;
+function select(){
+  let key=0;
+  parts.forEach((b,i)=>{if(v.currentTime>=Number(b.dataset.at))key=i});
+  if(previous!==key){
+    parts.forEach((b,i)=>b.setAttribute('aria-current',String(i===key)));
+    part.textContent=pad(key+1);
+    now.textContent=parts[key].dataset.name;
+    previous=key;
+  }
+  const time=Math.floor(v.currentTime||0);
+  counter.textContent='00:'+pad(time)+' / 00:@@SECONDS@@';
+  bar.style.width=Math.min(100,100*v.currentTime/@@SECONDS@@)+'%';
+}
+function jump(b){
+  v.currentTime=Number(b.dataset.at);
+  select();
+  v.play().catch(()=>{if(v.error)warn.hidden=false});
+  if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start'});
+}
+parts.forEach(b=>b.addEventListener('click',()=>jump(b)));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+  if(/^[1-8]$/.test(e.key)&&parts[Number(e.key)-1]){
+    e.preventDefault();jump(parts[Number(e.key)-1]);
+  }
+});
+['timeupdate','seeked','loadedmetadata','ended'].forEach(k=>v.addEventListener(k,select));
+v.addEventListener('error',()=>warn.hidden=false);
+if(v.error)warn.hidden=false;
+select();
+</script>
+</body></html>

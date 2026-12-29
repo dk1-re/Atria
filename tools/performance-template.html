@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atria 3.1 · 720p 实时渲染实测</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1217;--card:#141b23;--line:#2b3642;--text:#eff4f8;--mute:#9faebc;--mint:#64dbc5;--gold:#f5ba61;--blue:#91afff;--old:#acb6c7;--bad:#ff937e}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;font:15px/1.66 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--text);font-variant-numeric:tabular-nums}main,header,footer{max-width:1320px;margin:auto;padding:0 44px}header,.flex,.switch,.metric,.legend,nav,.brand,.smallrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.flex,.smallrow{justify-content:space-between}header{min-height:86px;border-bottom:1px solid var(--line)}header span,small,footer,p,.sub,th{color:var(--mute)}header span{font-size:14px}.brand{font-size:19px;font-weight:750;letter-spacing:1px}.tag{font:600 12px/1.5 Consolas,monospace;color:var(--gold);letter-spacing:2px;text-transform:uppercase}nav,.switch{gap:5px;background:#0b1016;border:1px solid var(--line);border-radius:12px;padding:4px}button,select{font:inherit;font-size:14px;color:#bfcbd6;background:transparent;border:0;border-radius:8px;padding:6px 16px;cursor:pointer}button:hover,select:hover{background:#202b37;color:white}button[aria-pressed=true]{background:#2b3947;color:white;box-shadow:0 1px 2px #0004}select{background:#202933}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(27px,3.25vw,43px);line-height:1.18;letter-spacing:-.9px;margin:8px 0 12px}h2{font-size:22px;line-height:1.35}h3{font-size:16px}p{font-size:14px}.heading{margin:32px 0 23px}.intro{max-width:825px}.screen{display:grid;grid-template-columns:minmax(290px, .78fr) minmax(450px,1.52fr);gap:20px;align-items:stretch}section,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:0}section{margin:20px 0;padding:24px}.box{padding:23px}.hero{display:flex;flex-direction:column;justify-content:space-between;gap:16px}.hero h2{font-size:17px;margin:2px 0}.primary{font-size:clamp(44px,4.2vw,68px);line-height:1.16;font-weight:650;color:var(--mint);letter-spacing:-2px}.unit{font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:7px}.good,.mint{color:var(--mint)}.bad{color:var(--bad)}.gold{color:var(--gold)}.mono{font-family:Consolas,"Courier New",monospace}.bar{height:6px;border-radius:8px;overflow:hidden;background:#2c3744}.bar i{display:block;height:100%;border-radius:6px}.tiny{font-size:13px;color:var(--mute)}.hero .smallrow{font-size:14px;margin:10px 0 6px}.hero .smallrow:first-child{margin-top:0}.smallrow strong{font-family:Consolas,monospace;font-size:15px}.visual{padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.visual .flex{padding:12px 16px}.visual .switch button{font-size:13px;padding:4px 10px}.wipe{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#07090c;--split:50%;user-select:none}.wipe img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.wipe img{transform-origin:0 0;transform:var(--crop,none)}.rightCrop{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}.visual .details{padding:10px 16px 0;gap:6px}.details .switch{background:#0f151d}.details .switch button{padding:3px 9px}.details small{font-size:13px}.handle{position:absolute;top:0;bottom:0;left:var(--split);border-left:2px solid #fff;filter:drop-shadow(0 1px 3px #0007)}.handle:after{content:"‹  ›";position:absolute;top:50%;transform:translate(-52%,-50%);width:35px;height:35px;background:white;color:#151c24;border-radius:50%;display:grid;place-items:center;font:700 22px/1 "Segoe UI"}.wipe input{position:absolute;width:100%;height:100%;margin:0;inset:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.wipe:focus-within{outline:2px solid var(--gold);outline-offset:-2px}.badge{position:absolute;left:14px;top:14px;font-size:13px;background:#0c1016db;color:#fff;padding:4px 10px;border:1px solid #fff3;border-radius:7px;pointer-events:none}.right{left:auto;right:14px}.fig{font-size:13px;color:#c4cfda;line-height:1.6;padding:11px 16px;min-height:40px}.legend{font-size:13px;gap:16px}.key:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}#timeline{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}#timeline text{font-family:Consolas,monospace;font-size:13px;fill:#94a4b4}#timeline line{vector-effect:non-scaling-stroke}.chart{margin-top:18px;overflow-x:auto}#timeline{min-width:665px}.readout{margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:#0f151d;border-radius:9px;font-size:13px;color:#cad4df}.readout span{white-space:nowrap}.compare{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;margin-top:12px}th{font-weight:500;font-size:13px}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td:not(:first-child){font-family:Consolas,"Segoe UI",monospace}tbody tr:last-child td{border-bottom:0}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}.grid section{margin:0}.grid .legend{margin-top:16px}.stack{display:grid;gap:20px;min-width:0}.stage{display:grid;grid-template-columns:120px minmax(40px,1fr) 104px;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid #233040}.stage:last-child{border:0}.stage b{font-size:14px;font-weight:500}.stage .bar{height:5px;margin:3px 0}.stage span{text-align:right;font-size:14px}.sectionnote{margin-top:10px}.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0 12px}.stat>div{background:#101720;padding:14px;border-radius:10px}.stat strong{display:block;font-size:26px;line-height:1.3}.resolution{display:flex;gap:3px;margin:19px 0 12px;height:9px;border-radius:5px;overflow:hidden}.resolution i{display:block}.ladder{display:grid;gap:6px;font-size:14px}.ladder div{display:flex;gap:10px;align-items:center;justify-content:space-between}summary{cursor:pointer;font-weight:600}li{color:#b9c6d2;margin:.5em 0}code{font:14px Consolas,monospace;color:#cfe2ff;overflow-wrap:anywhere}.method{font-size:14px}#duration{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}#pairStats strong{font-size:clamp(17px,2.2vw,27px);white-space:nowrap}@media(max-width:660px){#pairStats{grid-template-columns:1fr}}.method ol{padding-left:24px;margin-bottom:0}footer{margin:28px auto 46px;font-size:13px}.buttonlink{border:1px solid var(--line);padding:5px 10px;font-size:13px}.spacer{height:7px}
+@media(max-width:1000px){main,header,footer{padding-left:24px;padding-right:24px}.screen,.grid{grid-template-columns:1fr}.hero{gap:16px}.primary{font-size:55px}.hero>div:nth-child(2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hero .smallrow{margin:0 0 5px}.stage{grid-template-columns:110px 1fr 104px}}
+@media(max-width:600px){main,header,footer{padding-left:13px;padding-right:13px}header{padding-top:13px;padding-bottom:13px;gap:4px}header span{font-size:12px}.screen,.grid,.stack{gap:12px}section,.box{padding:16px;margin:12px 0;border-radius:12px}.screen .box{margin:0}.visual{padding:0}.hero>div:nth-child(2){display:block}.hero .smallrow{margin-top:10px}.heading{margin:24px 0 16px}.heading nav{width:100%;justify-content:space-between}.heading nav button{flex:1;padding:6px}.chart{margin-right:-10px}.stage{grid-template-columns:96px 1fr 91px;gap:8px}.stage span,.stage b{font-size:13px}.badge{font-size:12px;top:8px;left:8px}.badge.right{left:auto;right:8px}.visual .flex{padding:10px;gap:5px}td,th{padding:9px}.legend{gap:10px}.ladder{font-size:13px}.stat strong{font-size:22px}}.hero p.bad{color:var(--bad)}
+#fileBox{margin:16px 0 8px;padding:14px;border:1px dashed #46596a;border-radius:12px;background:#101720}
+#fileBox.drag{border-color:var(--mint)}
+#traceFile{font:inherit;font-size:14px;width:min(460px,100%);color:#c3d0dc}
+#traceFile::file-selector-button{padding:8px 12px;margin-right:10px;border:1px solid #46596a;font:inherit;background:#253545;color:#fff;border-radius:8px;cursor:pointer}
+#localPlot{display:block;width:100%;min-width:660px;touch-action:pan-y}
+#localPlot text{font:13px Consolas,monospace;fill:#acbbc9}
+#traceStatus{font-size:13px}#traceStatus.bad{color:var(--bad)}
+a{color:var(--mint);text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="29" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 28 27H2Z" stroke="#f5ba61" fill="none" stroke-width="2.3"/><circle cx="15" cy="20" r="3" fill="#f5ba61"/></svg>ATRIA <span class="gold">3.1</span></div><span>Intel UHD Graphics 770 &nbsp; / &nbsp; OpenGL 4.5 &nbsp; / &nbsp; 1280 × 720</span></header>
+<main>
+<div class="flex heading"><div class="intro"><div class="tag">GPU FRAME TIME &nbsp; / &nbsp; 01</div><h1>移动镜头下的渲染性能</h1><p>切换场景查看慢帧、内部渲染分辨率与画质变化。时间越短越好。&nbsp; <a href="#local">分析自己的 CSV ↓</a></p></div><nav id="scenes" aria-label="测试场景"></nav></div>
+<div class="screen">
+<div class="box hero">
+<div><div class="tag" id="sceneName"></div><h2>自适应档的 GPU P95</h2><div class="primary" id="headline"></div><div class="sub" id="delta"></div></div>
+<div id="bars"></div>
+<div><p id="heroFoot"></p><p class="sectionnote" id="heroLong" hidden></p></div>
+</div>
+<figure class="box visual"><div class="flex"><h3>同帧画质对照</h3><div class="switch" id="pairs" aria-label="画质对照方式"></div></div>
+<div class="wipe" id="wipe"><img id="leftImage" alt="左侧基准画面"><div class="rightCrop"><img id="rightImage" alt="右侧对照画面"></div><span id="leftName" class="badge"></span><span id="rightName" class="badge right"></span><div class="handle"></div><input id="divider" type="range" min="0" max="100" value="50" aria-label="拖动画面对比分隔线"></div>
+<div class="flex details"><div class="switch" id="regions" aria-label="对比区域"></div><small>拖动分隔线查看第 1 轮末帧</small></div>
+<figcaption class="fig" id="imageNote"></figcaption></figure>
+</div>
+<section>
+<div class="flex"><h2>逐帧 GPU 时间</h2><div class="legend" id="chartKeys"></div><select id="round" aria-label="选择测试轮次"></select></div>
+<div class="chart"><svg id="timeline" role="img" aria-label="移动轨迹的各档逐帧 GPU 时间与自适应档位" viewBox="0 0 1100 245"></svg></div>
+<div class="readout" id="readout"></div>
+<div class="compare"><div class="flex"><h3>全部轮次汇总</h3><small>单位 ms &nbsp; · &nbsp; 相同路径回放 &nbsp; · &nbsp; 预热帧已排除</small></div>
+<div class="scroll"><table><thead><tr><th>版本 / 模式</th><th>帧数</th><th>GPU P50</th><th>GPU P95</th><th>GPU P99</th><th>最慢帧</th><th>CPU 提交 P50</th><th>主机 P95</th><th>超预算</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p class="sectionnote" id="aboutRuns"></p></div>
+</section>
+<section id="matched" hidden>
+  <div class="flex"><h2>3.0 与 3.1 用同一流程复测</h2><div class="switch" id="track" aria-label="测速轨迹"></div></div>
+  <p class="sectionnote" id="matchNote"></p>
+  <div class="scroll"><table><thead><tr><th>画质预设</th><th>3.0 P50</th><th>3.1 P50</th><th>3.0 P95</th><th>3.1 P95</th><th>P95 变化</th><th>3.0 主机 P95</th><th>3.1 主机 P95</th></tr></thead><tbody id="versions"></tbody></table></div>
+  <p class="sectionnote">此表两版都使用原来的完整预设测试，先运行所有静帧配置再运行移动镜头。页首的 3.1 单配置测试独立启动，包含自适应档位。两组实验各自统计，不混合采样。</p>
+</section>
+<section id="checks" hidden>
+<div id="paired" hidden>
+  <div class="flex"><h2>同一份程序，固定画质</h2><small id="pairLabel"></small></div>
+  <div class="stat" id="pairStats"></div>
+  <p id="pairText"></p>
+</div>
+<p id="longNote" class="sectionnote" hidden></p>
+<details class="method" id="duration" hidden>
+  <summary>查看长镜头、静帧和更高负载下的结果</summary>
+  <div class="scroll"><table><thead><tr><th>实验 / 模式</th><th>帧数</th><th>预算 ms</th><th>GPU P50</th><th>GPU P95</th><th>GPU P99</th><th>最慢帧</th><th>主机 P95</th><th>超预算帧</th><th>切档</th><th>结束档位</th></tr></thead><tbody id="extraRows"></tbody></table></div>
+  <p class="sectionnote">长镜头和静帧使用精简计时。两次压力测试和强制档位试验多记录了 19 个阶段。L3 与 L6 分别固定到 1120 × 630 和 640 × 360，射线步幅均为 4。结果独立于主表。</p>
+</details>
+</section>
+<div class="grid">
+<section><div class="flex"><h2>固定画质的阶段开销</h2><button class="buttonlink" id="showAll">显示全部 19 项</button></div><div class="legend"><span class="key" style="--c:var(--old)">原算法</span><span class="key" style="--c:var(--mint)">优化后</span><span class="tiny">中位数 · ms</span></div>
+<div id="stages"></div><p class="sectionnote">这组对照使用 3.1 的同一计时器，分别启用旧算法和新算法。各阶段的中位数不能相加当作整帧中位数。</p>
+</section>
+<div class="stack">
+<section><h2>画质如何调整</h2><div class="resolution" id="levels"></div><div class="ladder" id="ladder"></div><p class="sectionnote" id="distribution"></p></section>
+<section><h2>双网络模式的 2× 超分</h2><div class="stat" id="sr"></div><p>此处只比较 640 × 360 输入重建到 1280 × 720 的耗时。上方均衡档启用了神经阴影降噪，未使用神经超分。</p></section>
+</div>
+</div>
+<section id="local">
+  <div class="flex">
+    <h2>分析自己的 CSV</h2>
+    <div class="switch" id="limit" aria-label="本机记录的对照预算"></div>
+  </div>
+  <p class="sectionnote">在程序里按 F12，点击「导出 CSV」。也可使用测速目录下的 samples.csv。文件只在本机读取，结果与上方实测分开显示。请选择本次对照用的 GPU 预算。</p>
+  <div id="fileBox" class="flex">
+    <input id="traceFile" type="file" accept=".csv,text/csv" aria-label="选择 Atria 3.1 的 CSV">
+    <button id="removeTrace" class="buttonlink" hidden>清除记录</button>
+  </div>
+  <p role="status" id="traceStatus">可将文件拖到选择框，最多 2 MiB。</p>
+  <div id="traceBody" hidden>
+    <div class="scroll"><table><thead><tr><th>采集方式</th><th>帧数</th><th>GPU P50</th><th>GPU P95</th><th>GPU P99</th><th>最慢帧</th><th>CPU 提交 P50</th><th>主机 P95</th><th>超预算帧</th></tr></thead><tbody id="traceNumbers"></tbody></table></div>
+    <div class="chart"><svg id="localPlot" role="img" aria-label="本机记录逐帧时间，金色横线为预算" viewBox="0 0 1100 172"></svg></div>
+    <div id="traceFrame" class="readout" aria-live="polite"></div>
+    <p class="sectionnote" id="traceAnalysis"></p>
+  </div>
+</section>
+<section><details class="method" open><summary>测试方法与适用范围</summary><ol id="method"></ol></details></section>
+</main>
+<footer>ATRIA 3.1 &nbsp; / &nbsp; 离线报告 · 所有图像和样本来自本机渲染。按 F12 可在程序中查看实时数据。</footer>
+<script id="records" type="application/json">/*ATRIA_DATA*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('records').textContent);
+const names=['3.0 原版','3.1 固定','3.1 自适应'];
+const colors=['#acb6c7','#91afff','#64dbc5'];
+const tierColors=['#64dbc5','#70bdd5','#8b9fec','#e0b06b','#e99375','#bd7099','#b58cf6'];
+const dims=['1280 × 720','1280 × 720','1280 × 720','1120 × 630','960 × 540','800 × 450','640 × 360'];
+const grids=['640 × 360','427 × 240','320 × 180','280 × 158','240 × 135','200 × 113','160 × 90'];
+let selected=0,comparison=0,round=0,showAll=false,region=0;
+const crops={
+  Orbit:[['金属结',630,215],['地面反射',340,600]],
+  Aurora:[['护目镜',493,127],['底座倒影',511,554]],
+  Aurelia:[['挂毯纹理',1108,447],['枝叶边缘',470,462]]
+};
+function imageRegion(){
+  const views=crops[data[selected].name];
+  const cur=views[region-1];
+  const shift=(v,extent)=>Math.max(-300,Math.min(0,50-v*400/extent))+'%';
+  const box=cur?'translate('+shift(cur[1],1280)+','+shift(cur[2],720)+') scale(4)':'none';
+  $('wipe').style.setProperty('--crop',box);
+  buttons('regions',['全景',...views.map(v=>v[0]+' 4×')],region,i=>{region=i;imageRegion()});
+}
+const fmt=(v,n=2)=>Number(v).toFixed(n);
+const pc=(a,b)=>fmt(100*a/b,1)+'%';
+function buttons(id,labels,active,act){
+  const p=$(id);p.replaceChildren();
+  labels.forEach((label,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=label;btn.setAttribute('aria-pressed',String(i===active));btn.onclick=()=>act(i);
+    p.appendChild(btn);
+  });
+}
+function tier(level){return 'L'+level+' · '+dims[level]+' · 射线 '+grids[level]}
+function wipe(){
+  const r=data[selected],key=comparison?'fixed-vs-reference':'adaptive-vs-fixed',scores=r.pixels[key];
+  const pair=comparison?['reference','fixed']:['fixed','adaptive'];
+  $('leftImage').src=r.images[pair[0]];$('rightImage').src=r.images[pair[1]];
+  const last=r.lines[0].level.at(-1);
+  $('leftName').textContent=comparison?'原算法':'固定画质';
+  $('rightName').textContent=comparison?'3.1 固定画质':'自适应 · L'+last;
+  const db=scores.psnr_db==='inf'?'逐像素相同':'PSNR '+fmt(scores.psnr_db,1)+' dB';
+  const mae=+scores.mae,mean=mae>0&&mae<.001?mae.toExponential(2):fmt(mae,3);
+  $('imageNote').textContent='全段 '+db+'  ·  亮度 SSIM '+fmt(scores.block_ssim_y,4)+'  ·  RGB 平均误差 '+mean+' / 255。最大通道差 '+scores.max_error+'。有 '+fmt(scores.above8_percent,2)+'% 的像素至少一个通道相差超过 8。';
+  imageRegion();
+  buttons('pairs',['自适应代价','固定画质误差'],comparison,i=>{comparison=i;wipe()});
+}
+function chart(){
+  const r=data[selected],cur=r.lines[round],seq=[cur.before,cur.fixed,cur.adaptive],w=1018,top=11,h=167,left=52,n=cur.fixed.length;
+  const peak=Math.max(42,...seq.flat()),cap=Math.ceil(peak/10)*10;
+  const x=i=>left+w*i/(n-1),y=v=>top+h-Math.min(cap,v)/cap*h;
+  let mark='';
+  for(let i=0;i<=cap;i+=cap>65?20:10){
+    mark+='<line x1="52" x2="1070" y1="'+y(i)+'" y2="'+y(i)+'" stroke="#304052" opacity=".65"/>';
+    if(Math.abs(i-33.3)>cap*.083)mark+='<text x="41" text-anchor="end" y="'+(y(i)+4)+'">'+i+'</text>';
+  }
+  mark+='<line x1="52" x2="1070" y1="'+y(33.3)+'" y2="'+y(33.3)+'" stroke="#f5ba61" stroke-dasharray="6 5"/>';
+  mark+='<text x="41" text-anchor="end" y="'+(y(33.3)+4)+'" style="fill:#f5ba61">33.3</text>';
+  seq.forEach((s,k)=>{
+    const points=s.map((v,i)=>fmt(x(i))+','+fmt(y(v))).join(' ');
+    mark+='<polyline points="'+points+'" stroke="'+colors[k]+'" fill="none" opacity="'+(k===2?1:.78)+'" stroke-linejoin="round" stroke-width="'+(k===2?2.3:1.45)+'"/>';
+  });
+  const bw=w/n;
+  mark+='<text x="41" y="201" text-anchor="end">L</text>';
+  cur.level.forEach((v,i)=>{mark+='<rect x="'+(left+i*bw)+'" y="193" width="'+(bw+.25)+'" height="8" fill="'+tierColors[v]+'"/>'});
+  for(let i=0;i<=6;i++){
+    let j=Math.round(i*(n-1)/6);
+    mark+='<text x="'+x(j)+'" y="225" text-anchor="middle">'+(j+1)+'</text>';
+  }
+  mark+='<line id="hair" x1="52" x2="52" y1="9" y2="205" stroke="#eff6ff" opacity=".6"/>';
+  $('timeline').innerHTML=mark;
+  function cursor(i){
+    $('hair').setAttribute('x1',x(i));$('hair').setAttribute('x2',x(i));
+    $('readout').innerHTML='<span>第 '+(i+1)+' 帧</span>'+seq.map((s,j)=>'<span style="color:'+colors[j]+'">'+names[j]+' '+fmt(s[i])+' ms</span>').join('')+'<span>'+tier(cur.level[i])+'</span>';
+  }
+  $('timeline').onpointermove=e=>{
+    const b=$('timeline').getBoundingClientRect();
+    const v=((e.clientX-b.left)/b.width*1100-left)/w;
+    cursor(Math.max(0,Math.min(n-1,Math.round(v*(n-1)))));
+  };
+  cursor(n-1);
+  $('chartKeys').innerHTML=names.map((v,i)=>'<span class="key" style="--c:'+colors[i]+'">'+v+'</span>').join('')+'<span class="gold">33.3 ms 预算</span>';
+}
+let track=0;
+function versions(){
+  const x=data[selected].extra;
+  $('matched').hidden=!x.matched;
+  if(!x.matched)return;
+  buttons('track',['移动镜头','静止镜头'],track,i=>{track=i;versions()});
+  const records=x.matched[track?'static':'moving'];
+  const modes={raster:'光栅',shadows:'神经日影',balanced:'均衡',quality:'逐像素追踪',linear2x:'线性 2×',neural2x:'双网络 2×'};
+  $('matchNote').textContent='两版固定参数，关闭自适应。共 '+x.order.length+' 轮，奇数轮先运行 3.0，偶数轮先运行 3.1。每项每版合计 '+records.balanced.v31.n+' 帧。GPU 及主机时间均为 ms，负百分比表示时间缩短。';
+  $('versions').innerHTML=Object.entries(modes).map(([k,label])=>{
+    const a=records[k].v30,b=records[k].v31;
+    const d=(b.p95/a.p95-1)*100;
+    return '<tr><td>'+label+'</td><td>'+fmt(a.gpu)+'</td><td>'+fmt(b.gpu)+'</td><td>'+fmt(a.p95)+'</td><td>'+fmt(b.p95)+'</td><td class="'+(d>0?'bad':'mint')+'">'+(d>0?'+':'')+fmt(d,1)+'%</td><td>'+fmt(a.host)+'</td><td>'+fmt(b.host)+'</td></tr>';
+  }).join('');
+}
+function checks(){
+  const x=data[selected].extra,paired=x.pair;
+  $('checks').hidden=!Object.keys(x).length;
+  $('paired').hidden=!paired;
+  if(paired){
+    const a=paired.original,b=paired.optimized;
+    const delta=(start,end)=>(start>=end?'下降 ':'上升 ')+pc(Math.abs(start-end),start);
+    $('pairLabel').textContent=paired.runs.length+' 轮交替顺序，每种算法合计 '+a.n+' 帧';
+    const block=(label,k)=>'<div><small>GPU '+label+' · 原算法 → 优化后 / ms</small><strong>'+fmt(a[k])+' → <span class="'+(b[k]<=a[k]?'mint':'bad')+'">'+fmt(b[k])+'</span></strong><small>'+delta(a[k],b[k])+'</small></div>';
+    $('pairStats').innerHTML=block('P50','gpu')+block('P95','p95');
+    const wins=paired.runs.filter(t=>t.optimized.gpu<t.original.gpu).length;
+    $('pairText').textContent='使用 3.1 的同一套内存和计时逻辑，交替启用原算法与优化后的 BVH、镜面合成、TAA 和神经网络路径。锁定内部 720p 与 640 × 360 射线网格。'+paired.runs.length+' 轮中有 '+wins+' 轮的 GPU 中位时间缩短。';
+  }
+  const entries=[
+    ...(x.long||[]).flatMap((obj,i)=>[['long','fixed','长测 '+(i+1)+' / 固定',i],['long','adaptive','长测 '+(i+1)+' / 自适应',i]]),
+    ['still','fixed','静帧 / 固定'],['still','adaptive','静帧 / 自适应'],
+    ['stress','ms25','压力 / 25 ms'],['stress','ms16','压力 / 16.7 ms'],
+    ['stress','seven-eighths','强制 / L3'],['stress','half','强制 / L6']];
+  let rows='';
+  for(const [suite,method,label,number] of entries){
+    const r=suite==='long'?x.long[number][method]:x[suite]?.[method];
+    if(!r)continue;
+    rows+='<tr><td>'+label+'</td><td>'+r.n+'</td><td>'+fmt(r.target,1)+'</td><td>'+fmt(r.gpu)+'</td><td class="'+(r.p95<=r.target?'mint':'bad')+'">'+fmt(r.p95)+'</td><td>'+fmt(r.p99)+'</td><td>'+fmt(r.maximum)+'</td><td>'+fmt(r.host)+'</td><td>'+r.over+'</td><td>'+r.changes+'</td><td>L'+r.final+'</td></tr>';
+  }
+  const mobile=x.long?.map(entry=>entry.adaptive);
+  $('longNote').hidden=!mobile;
+  $('heroLong').hidden=!mobile;
+  if(mobile){
+    const n=mobile.length,under=mobile.filter(t=>t.p95<=33.3).length;
+    const peak=mobile.reduce((a,b)=>a.maximum>=b.maximum?a:b);
+    const peakRun=mobile.indexOf(peak)+1;
+    const low=mobile.reduce((a,b)=>a+(b.levels['6']||0),0);
+    const total=mobile.reduce((a,b)=>a+b.n,0);
+    const series=mobile.map(r=>fmt(r.p95)).join(' / ');
+    const pooled=x.longPooled.adaptive;
+    $('heroLong').className='sectionnote '+(under<n||pooled.p95>33.3?'bad':'');
+    $('heroLong').textContent='连续 '+mobile[0].n+' 帧另测 '+n+' 轮，GPU P95 为 '+series+' ms。'+under+' 轮达标。合并 '+pooled.n+' 帧后为 '+fmt(pooled.p95)+' ms。';
+    $('longNote').textContent='长测最慢帧出现在第 '+peakRun+' 轮的第 '+(peak.slowest+1)+' 帧，耗时 '+fmt(peak.maximum)+' ms。自适应长测合计 '+total+' 帧，其中 '+mobile.reduce((a,b)=>a+b.over,0)+' 帧超出 33.3 ms，'+low+' 帧处于最低档 L6。';
+  }
+  $('duration').hidden=!rows;
+  $('extraRows').innerHTML=rows;
+}
+function stagePanel(){
+  const r=data[selected],a=r.passes.slice().sort((x,y)=>y.old-x.old),max=Math.max(...a.map(x=>Math.max(x.old,x.new)));
+  $('showAll').textContent=showAll?'只看前 7 项':'显示全部 19 项';
+  $('stages').innerHTML=a.slice(0,showAll?19:7).map(p=>{
+    const bars=[p.old,p.new].map((v,i)=>'<div class="bar"><i style="width:'+pc(v,max)+';background:'+colors[i*2]+'"></i></div>').join('');
+    return '<div class="stage" title="'+p.key+'"><b>'+p.title+'</b><div>'+bars+'</div><span class="mono">'+fmt(p.old)+' / <em style="font-style:normal;color:'+colors[2]+'">'+fmt(p.new)+'</em></span></div>';
+  }).join('');
+}
+function render(){
+  const r=data[selected],a=r.auto,orig=r.before,all=[orig,r.fixed,a];
+  const upper=Math.max(...all.map(x=>x.p95)),drop=(1-a.p95/orig.p95)*100;
+  buttons('scenes',data.map(r=>r.name),selected,i=>{selected=i;round=0;region=0;render()});
+  $('sceneName').textContent=r.name+'  /  720P';
+  $('headline').className='primary '+(a.p95<=33.3?'good':'bad');
+  $('headline').innerHTML=fmt(a.p95)+'<span class="unit">ms</span>';
+  $('delta').textContent='较 3.0 '+(drop>=0?'缩短 ':'增加 ')+fmt(Math.abs(drop),1)+'% · '+(a.p95<=33.3?'低于或等于预算':'超出预算');
+  $('bars').innerHTML=all.map((v,i)=>'<div><div class="smallrow"><span>'+names[i]+'</span><strong>'+fmt(v.p95)+' ms</strong></div><div class="bar"><i style="width:'+pc(v.p95,upper)+';background:'+colors[i]+'"></i></div></div>').join('');
+  $('heroFoot').textContent='自适应档的 '+a.n+' 帧中，'+a.over+' 帧超过 33.3 ms。主机等待在内的 P95 为 '+fmt(a.host)+' ms。';
+  $('numbers').innerHTML=all.map((v,i)=>'<tr><td style="color:'+colors[i]+'">'+names[i]+'</td><td>'+v.n+'</td><td>'+fmt(v.gpu)+'</td><td class="'+(v.p95<=33.3?'mint':'')+'">'+fmt(v.p95)+'</td><td>'+fmt(v.p99)+'</td><td>'+fmt(v.maximum)+'</td><td>'+fmt(v.cpu)+'</td><td>'+fmt(v.host)+'</td><td>'+pc(v.over,v.n)+'</td></tr>').join('');
+  $('aboutRuns').textContent='3.0 原版实测 '+r.baselineRounds+' 轮，3.1 各测 '+r.rounds+' 轮。合并所有样本后取分位数。'+(r.baselineRounds===1?'3.0 曲线使用首轮数据。':'曲线展示所选轮次。')+'色带代表自适应档位，移动指针可看单帧。';
+  $('round').innerHTML=r.lines.map((v,i)=>'<option value="'+i+'">第 '+(i+1)+' 轮</option>').join('');$('round').value=round;
+  $('levels').innerHTML=Object.entries(a.levels).map(([k,v])=>'<i style="flex:'+v+';background:'+tierColors[k]+'"></i>').join('');
+  $('ladder').innerHTML=Object.entries(a.levels).map(([k,v])=>'<div><span class="key" style="--c:'+tierColors[k]+'">'+tier(+k)+'</span><span class="mono">'+pc(v,a.n)+'</span></div>').join('');
+  $('distribution').textContent=pc(a.native,a.n)+' 的样本在内部保持了 720p。最终输出始终是 1280 × 720。档位会随当前负载变化。';
+  $('sr').innerHTML=r.sr.map((v,i)=>'<div><small>'+(i?'优化后':'原算法')+'</small><strong class="'+(i?'mint':'')+'">'+fmt(v)+' ms</strong></div>').join('');
+  $('method').innerHTML=[
+    '本地 Windows x64、Intel UHD Graphics 770、OpenGL 4.5。均衡档使用延迟渲染、紧凑 G-buffer、MDI、TAA、1 spp 日光与 BVH 镜面反射，原始射线网格为 640 × 360。',
+    '每次运行先预热 16 帧，再采集 '+r.lines[0].fixed.length+' 帧。相机和世界时间按 1/60 秒步进，真实执行速度独立于回放时间。分位数按升序取最近秩。CPU 指渲染提交时间，主机时间含提交和等待 GPU 时间戳返回。两者与 GPU 时间都有重叠。',
+    '主表未开启额外的 19 段计时，也没有逐帧读图。GPU 区间从阴影开始，包含最终调色和需要时的输出重建，排除准备资源、界面和交换缓冲。结果不能换算成保证的实时帧率。',
+    '滑块展示第 1 轮结尾，画质指标来自该轮全段。按记录的档位重新回放，再读取无界面 RGB8。亮度 SSIM 使用 8 × 8 不重叠块和 BT.709 系数。固定画质误差包含 BVH 排序变化。自适应误差只比较 3.1 的两种模式。',
+    '场景重启、驱动编译、共享内存带宽和其他程序均会影响结果。按 F12 可用本机负载复测。自动档会优先减小光线开销，再将着色分辨率降至最低 50%。'
+  ].map(s=>'<li>'+s+'</li>').join('');
+  wipe();chart();versions();checks();stagePanel();
+}
+function parseTrace(raw){
+  const fail=()=>{throw new Error('需要完整的 3.1 面板 CSV 或 samples.csv。请保留英文表头、数字和原始帧顺序。')};
+  const lines=raw.trim().replace(/^\uFEFF/,'').split(/\r?\n/);
+  if(lines.length<2||lines.length>517)fail();
+  const keys=lines.shift().split(',').map(s=>s.trim());
+  if(new Set(keys).size!==keys.length)fail();
+  const bench=keys.includes('index'),detailed=bench?keys.includes('step_maps_ms'):true;
+  const panels=detailed?data[0].passes.map(p=>[(bench?'step_':'')+p.key+'_ms',p.title]):
+    [['shadow_ms','阴影'],['depth_ms','深度'],['cull_ms','光源列表'],['ao_ms','遮蔽与雾'],['shade_ms','着色'],['post_ms','后处理']];
+  const width=bench?'input_w':'input_width',height=bench?'input_h':'input_height';
+  const names=['serial','level','gpu_ms','cpu_submit_ms',width,height,
+    ...(bench?['index','host_wait_inclusive_ms']:['scene']),...panels.map(p=>p[0])];
+  if(!names.every(k=>keys.includes(k)))fail();
+  const records=[];let previous=0,skipped=0,start=null;
+  for(const line of lines){
+    const cells=line.split(',');
+    if(cells.length!==keys.length)fail();
+    const row=Object.create(null);
+    keys.forEach((key,i)=>{
+      if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(cells[i].trim()))fail();
+      const v=Number(cells[i]);if(!Number.isFinite(v)||Math.abs(v)>Number.MAX_SAFE_INTEGER)fail();
+      row[key]=v;
+    });
+    if(!Number.isSafeInteger(row.serial)||row.serial<=previous)fail();
+    previous=row.serial;
+    if(!Number.isInteger(row.level)||row.level<0||row.level>8||
+       !Number.isInteger(row[width])||!Number.isInteger(row[height])||row[width]<1||row[height]<1||
+       row.gpu_ms<0||row.cpu_submit_ms<0||(bench&&row.host_wait_inclusive_ms<0))fail();
+    const stages=panels.map(([key])=>row[key]);
+    if(stages.some(v=>v<0)||Math.abs(stages.reduce((a,b)=>a+b,0)-row.gpu_ms)>.001)fail();
+    if(bench){
+      if(!Number.isInteger(row.index)||row.index!==skipped+records.length-16)fail();
+      if(row.index<0){skipped++;continue;}
+    }else{
+      if(start===null)start=row.scene;
+      if(row.scene!==start)fail();
+    }
+    records.push({serial:row.serial,gpu:row.gpu_ms,cpu:row.cpu_submit_ms,host:row.host_wait_inclusive_ms,
+      level:row.level,w:row[width],h:row[height],stages});
+  }
+  if(!records.length||(bench&&(skipped!==16||records.length<4))||(!bench&&records.length>120))fail();
+  const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.ceil(p*a.length)-1];
+  const best=panels.map(([,name],i)=>({name,value:q(records.map(r=>r.stages[i]),.5)})).sort((a,b)=>b.value-a.value)[0];
+  const gpu=records.map(r=>r.gpu);
+  return {records,panels,bench,best,p50:q(gpu,.5),p95:q(gpu,.95),p99:q(gpu,.99),cpu:q(records.map(r=>r.cpu),.5),
+          host:bench?q(records.map(r=>r.host),.95):null,peak:Math.max(...gpu),index:gpu.indexOf(Math.max(...gpu))};
+}
+let activeTrace=null,capIndex=2,readVersion=0;
+function traceView(){
+  const budgets=[16.7,25,33.3],limit=budgets[capIndex],reading=activeTrace;
+  buttons('limit',budgets.map(v=>fmt(v,1)+' ms'),capIndex,i=>{capIndex=i;traceView()});
+  $('traceBody').hidden=!reading;$('removeTrace').hidden=!reading;
+  if(!reading)return;
+  const {records:a,bench,best,panels,p50,p95,p99,cpu,host,peak,index}=reading;
+  const over=a.filter(r=>r.gpu>limit).length,changes=a.slice(1).filter((r,i)=>r.level!==a[i].level).length;
+  $('traceNumbers').innerHTML='<tr><td>'+(bench?'离屏测速':'F12 面板')+'</td><td>'+a.length+'</td><td>'+fmt(p50)+'</td><td class="'+(p95>limit?'bad':'mint')+'">'+fmt(p95)+'</td><td>'+fmt(p99)+'</td><td>'+fmt(peak)+'</td><td>'+fmt(cpu)+'</td><td>'+(host===null?'—':fmt(host))+'</td><td>'+over+'</td></tr>';
+  const plot=$('localPlot'),max=Math.max(peak,limit)*1.08;
+  const x=i=>68+1002*i/Math.max(a.length-1,1),y=v=>139-v/max*127;
+  const grid=[0,1,2,3].map(i=>'<line x1="68" x2="1070" y1="'+y(max*i/3)+'" y2="'+y(max*i/3)+'" stroke="#304052"/><text x="60" text-anchor="end" y="'+(y(max*i/3)+4)+'">'+fmt(max*i/3,1)+'</text>').join('');
+  plot.innerHTML=grid+'<polyline stroke="#64dbc5" stroke-width="2" fill="none" points="'+a.map((r,i)=>fmt(x(i))+','+fmt(y(r.gpu))).join(' ')+'"/>'+
+    '<line x1="68" x2="1070" y1="'+y(limit)+'" y2="'+y(limit)+'" stroke="#f5ba61" stroke-dasharray="6 5"/>'+
+    '<text x="68" y="162">1</text><text x="1070" y="162" text-anchor="end">'+a.length+'</text><circle id="marker" r="5" fill="#fff"/>';
+  function pick(i){
+    const r=a[i],m=Math.max(...r.stages),label=panels[r.stages.indexOf(m)][1];
+    $('marker').setAttribute('cx',x(i));$('marker').setAttribute('cy',y(r.gpu));
+    $('traceFrame').innerHTML='<span>第 '+(i+1)+' 帧 · 序号 '+r.serial+'</span><span>GPU '+fmt(r.gpu)+' ms</span><span>CPU 提交 '+fmt(r.cpu)+' ms</span><span>'+r.w+' × '+r.h+' · L'+r.level+'</span><span>'+label+' '+fmt(m)+' ms</span>';
+  }
+  plot.onpointermove=e=>{
+    const b=plot.getBoundingClientRect(),t=((e.clientX-b.left)/b.width*1100-68)/1002;
+    pick(Math.max(0,Math.min(a.length-1,Math.round(t*(a.length-1)))));
+  };
+  pick(index);
+  $('traceAnalysis').textContent='时间单位 ms。'+panels.length+' 个阶段中，'+best.name+' 的中位耗时最高，为 '+fmt(best.value)+' ms。记录中切换过 '+changes+' 次档位。金线标出 '+fmt(limit,1)+' ms。初始标记是最慢帧，移动指针查看单帧数据。'+(bench?'已排除 16 帧预热。':'面板不记录等待 GPU 返回的主机时间。');
+}
+async function openTrace(file){
+  const id=++readVersion;
+  const status=$('traceStatus');status.className='';
+  try{
+    if(!file||!file.size||file.size>2*1024*1024)throw new Error('请选择一个大小在 2 MiB 以内的非空 CSV。');
+    const text=await file.text();
+    if(id!==readVersion)return;
+    activeTrace=parseTrace(text);status.textContent=file.name+' · 已读取，未上传。';
+  }catch(error){
+    if(id!==readVersion)return;
+    activeTrace=null;status.textContent=error.message;status.className='bad';$('traceFile').value='';
+  }
+  traceView();
+}
+$('traceFile').onchange=e=>{if(e.target.files[0])openTrace(e.target.files[0])};
+$('fileBox').ondragover=e=>{e.preventDefault();$('fileBox').className='flex drag'};
+$('fileBox').ondragleave=()=>$('fileBox').className='flex';
+$('fileBox').ondrop=e=>{e.preventDefault();$('fileBox').className='flex';$('traceFile').value='';openTrace(e.dataTransfer.files[0])};
+$('removeTrace').onclick=()=>{
+  ++readVersion;activeTrace=null;$('traceFile').value='';$('traceStatus').className='';
+  $('traceStatus').textContent='已清除。可以选择下一份 CSV。';$('localPlot').onpointermove=null;
+  for(const key of ['localPlot','traceNumbers','traceAnalysis','traceFrame'])$(key).replaceChildren();
+  traceView();
+};
+traceView();
+$('divider').oninput=e=>$('wipe').style.setProperty('--split',e.target.value+'%');
+$('showAll').onclick=()=>{showAll=!showAll;stagePanel()};
+$('round').onchange=()=>{round=Number($('round').value);chart()};
+render();
+</script>
+</body></html>

@@ -1,0 +1,338 @@
+{
+  "name": "Aurora",
+  "eye": [
+    7.52,
+    1.6,
+    0.53
+  ],
+  "look": [
+    1.61,
+    0.49,
+    -0.25
+  ],
+  "fov": 37.5,
+  "sun": [
+    -0.6,
+    1,
+    0.55
+  ],
+  "sunColor": [
+    1.7,
+    1.55,
+    1.32
+  ],
+  "ambient": 0.42,
+  "exposure": -0.12,
+  "bloom": 0.065,
+  "fog": 0,
+  "lights": 6,
+  "label": "镜面展厅",
+  "speed": 1.45,
+  "panorama": false,
+  "environment": "studio_small_08_1k.hdr",
+  "sky": {
+    "type": "studio",
+    "horizon": [
+      0.013,
+      0.022,
+      0.036
+    ],
+    "zenith": [
+      0.004,
+      0.007,
+      0.015
+    ]
+  },
+  "indirect": [
+    1,
+    1,
+    1
+  ],
+  "shadowCenter": [
+    1.6,
+    1,
+    -0.25
+  ],
+  "shadowExtent": 5.5,
+  "shadowBudget": 2,
+  "aoRadius": 0.3,
+  "models": [
+    {
+      "path": "FlightHelmet/FlightHelmet.gltf",
+      "name": "领航 · 左盔",
+      "position": [
+        1.91,
+        0.32,
+        0.55
+      ],
+      "rotation": [
+        0,
+        119,
+        0
+      ],
+      "scale": 2.62
+    },
+    {
+      "path": "FlightHelmet/FlightHelmet.gltf",
+      "name": "僚机 · 右盔",
+      "position": [
+        1.38,
+        0.53,
+        -1.13
+      ],
+      "rotation": [
+        0,
+        40,
+        0
+      ],
+      "scale": 2.12,
+      "tint": [
+        0.69,
+        0.83,
+        1
+      ]
+    },
+    {
+      "path": "builtin:pedestal",
+      "name": "左展台",
+      "position": [
+        1.91,
+        -0.02,
+        0.55
+      ],
+      "scale": [
+        1.49,
+        0.34,
+        1.49
+      ]
+    },
+    {
+      "path": "builtin:pedestal",
+      "name": "右展台",
+      "position": [
+        1.38,
+        -0.02,
+        -1.13
+      ],
+      "scale": [
+        1.28,
+        0.55,
+        1.28
+      ]
+    },
+    {
+      "path": "builtin:polished",
+      "name": "抛光地面",
+      "position": [
+        1.6,
+        0,
+        -0.25
+      ],
+      "tint": [
+        1.6,
+        1.75,
+        1.92
+      ]
+    },
+    {
+      "path": "builtin:gallery",
+      "name": "展厅与柔光箱",
+      "position": [
+        0,
+        0,
+        -0.25
+      ],
+      "castsShadow": false
+    }
+  ],
+  "markers": false,
+  "pointLights": [
+    {
+      "name": "暖色主光",
+      "position": [
+        3.2,
+        2.18,
+        2.2
+      ],
+      "color": [
+        1,
+        0.57,
+        0.3
+      ],
+      "intensity": 9.8,
+      "radius": 5.7,
+      "castsShadow": true,
+      "marker": "hidden"
+    },
+    {
+      "name": "冷色补光",
+      "position": [
+        2.8,
+        2.78,
+        -2.34
+      ],
+      "color": [
+        0.25,
+        0.57,
+        1
+      ],
+      "intensity": 12,
+      "radius": 5.6,
+      "castsShadow": true,
+      "marker": "hidden"
+    },
+    {
+      "name": "背光",
+      "position": [
+        -0.4,
+        2.45,
+        0.42
+      ],
+      "color": [
+        0.28,
+        0.61,
+        1
+      ],
+      "intensity": 10,
+      "radius": 4.6,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "顶灯",
+      "position": [
+        1.65,
+        3.9,
+        -0.27
+      ],
+      "color": [
+        0.9,
+        0.93,
+        1
+      ],
+      "intensity": 3.8,
+      "radius": 5.5,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "暖色轮廓灯",
+      "position": [
+        -1.35,
+        1.62,
+        3.17
+      ],
+      "color": [
+        1,
+        0.32,
+        0.1
+      ],
+      "intensity": 5,
+      "radius": 4.1,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "蓝色轮廓灯",
+      "position": [
+        -1.35,
+        1.62,
+        -3.67
+      ],
+      "color": [
+        0.12,
+        0.48,
+        1
+      ],
+      "intensity": 5,
+      "radius": 4.1,
+      "castsShadow": false,
+      "marker": "hidden"
+    }
+  ],
+  "generator": {
+    "type": "orbit",
+    "power": 1
+  },
+  "duration": 6,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [
+        6.56,
+        1.44,
+        2.25
+      ],
+      "look": [
+        1.75,
+        0.58,
+        -0.26
+      ],
+      "fov": 38.5
+    },
+    {
+      "at": 3,
+      "eye": [
+        7.52,
+        1.6,
+        0.53
+      ],
+      "look": [
+        1.61,
+        0.49,
+        -0.25
+      ],
+      "fov": 37.5
+    },
+    {
+      "at": 6,
+      "eye": [
+        6.48,
+        1.33,
+        -2.8
+      ],
+      "look": [
+        1.55,
+        0.57,
+        -0.3
+      ],
+      "fov": 39.8
+    }
+  ],
+  "reflectionProbes": [
+    {
+      "position": [
+        2.93,
+        1.46,
+        1.26
+      ],
+      "center": [
+        2.45,
+        1.85,
+        1.67
+      ],
+      "halfSize": [
+        7.5,
+        3.76,
+        3.45
+      ]
+    },
+    {
+      "position": [
+        3.24,
+        1.63,
+        -1.79
+      ],
+      "center": [
+        2.45,
+        1.85,
+        -1.98
+      ],
+      "halfSize": [
+        7.5,
+        3.76,
+        3.42
+      ]
+    }
+  ]
+}

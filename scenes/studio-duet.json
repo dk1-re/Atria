@@ -1,0 +1,124 @@
+{
+  "name": "StudioPair",
+  "eye": [6.8, 1.7, -0.17],
+  "look": [1.66, 1.14, -0.29],
+  "fov": 35,
+  "sun": [-0.6, 1, 0.55],
+  "sunColor": [1.7, 1.55, 1.32],
+  "ambient": 0.4,
+  "exposure": -0.24,
+  "bloom": 0.048,
+  "fog": 0,
+  "lights": 4,
+  "label": "双盔展台",
+  "speed": 1.45,
+  "panorama": false,
+  "environment": "studio_small_08_1k.hdr",
+  "sky": {
+    "type": "studio",
+    "horizon": [0.013, 0.022, 0.036],
+    "zenith": [0.004, 0.007, 0.015]
+  },
+  "indirect": [1, 1, 1],
+  "shadowCenter": [1.6, 1, -0.25],
+  "shadowExtent": 3.9,
+  "shadowBudget": 2,
+  "aoRadius": 0.3,
+  "models": [
+    {
+      "path": "FlightHelmet/FlightHelmet.gltf",
+      "name": "领航 · 左盔",
+      "position": [1.91, 0.7, 0.55],
+      "rotation": [0, 119, 0],
+      "scale": 2.62
+    },
+    {
+      "path": "FlightHelmet/FlightHelmet.gltf",
+      "name": "僚机 · 右盔",
+      "position": [1.38, 0.93, -1.13],
+      "rotation": [0, 40, 0],
+      "scale": 2.12,
+      "tint": [0.69, 0.83, 1]
+    },
+    {
+      "path": "builtin:pedestal",
+      "name": "左展台",
+      "position": [1.91, -0.02, 0.55],
+      "scale": [1.49, 0.72, 1.49]
+    },
+    {
+      "path": "builtin:pedestal",
+      "name": "右展台",
+      "position": [1.38, -0.02, -1.13],
+      "scale": [1.28, 0.95, 1.28]
+    },
+    {
+      "path": "builtin:ground",
+      "name": "摄影棚地面"
+    }
+  ],
+  "markers": false,
+  "pointLights": [
+    {
+      "name": "暖色主光",
+      "position": [3.2, 2.18, 2.2],
+      "color": [1, 0.57, 0.3],
+      "intensity": 9.8,
+      "radius": 5.7,
+      "castsShadow": true,
+      "marker": "hidden"
+    },
+    {
+      "name": "冷色补光",
+      "position": [2.8, 2.78, -2.34],
+      "color": [0.25, 0.57, 1],
+      "intensity": 12,
+      "radius": 5.6,
+      "castsShadow": true,
+      "marker": "hidden"
+    },
+    {
+      "name": "背光",
+      "position": [-0.4, 2.45, 0.42],
+      "color": [0.28, 0.61, 1],
+      "intensity": 10,
+      "radius": 4.6,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "顶灯",
+      "position": [1.65, 3.9, -0.27],
+      "color": [0.9, 0.93, 1],
+      "intensity": 3.8,
+      "radius": 5.5,
+      "castsShadow": false,
+      "marker": "hidden"
+    }
+  ],
+  "generator": {
+    "type": "orbit",
+    "power": 1
+  },
+  "duration": 6,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [5.75, 2, 1.17],
+      "look": [1.78, 1.63, -0.08],
+      "fov": 33
+    },
+    {
+      "at": 3,
+      "eye": [6.8, 1.7, -0.17],
+      "look": [1.66, 1.14, -0.29],
+      "fov": 40
+    },
+    {
+      "at": 6,
+      "eye": [6, 1.82, -1.43],
+      "look": [1.72, 1.56, -0.37],
+      "fov": 34
+    }
+  ]
+}

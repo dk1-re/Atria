@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Atria 2.0 · 渲染画面对照与显卡实测</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Atria 2.0 首页"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 28H3Z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="21" r="3.2" fill="currentColor"/></svg>ATRIA <span>2.0</span></a>
+<nav><a href="#top">画面</a><a href="#bench">性能</a><a href="#verify">验证</a></nav>
+<div class="driver"><i></i>Intel UHD 770<span> · OpenGL 4.5</span></div></div>
+</header>
+<main id="top" class="wrap">
+<section aria-labelledby="topic">
+<div class="lead">
+<div><div class="kicker" id="edition"></div><h1 id="topic"></h1></div>
+<div id="chapters" class="choices" role="group" aria-label="渲染功能"></div>
+</div>
+<div class="comparison">
+<div class="viewer" id="imageBox">
+<div id="full"><img id="after" alt=""></div><div class="clip" id="partial"><img id="before" alt=""></div>
+<div class="guide" aria-hidden="true"><span>‹ ›</span></div>
+<div class="stamp start"><b>A</b> <span id="left"></span></div>
+<div class="stamp end"><b>B</b> <span id="right"></span></div>
+<input type="range" min="0" max="100" step="1" value="45" id="divider" aria-label="拖动画面分隔线，调整左图占比">
+</div>
+<aside>
+<div id="kind" class="eyebrow"></div>
+<h2 id="caption"></h2><p id="explain"></p>
+<dl id="facts"></dl>
+<div id="mini" hidden><img alt="GPU 剔除结果俯视图" id="miniMap"><p class="legend"><span>● 着色</span><span>● 遮挡</span><span>● 视野外</span></p></div>
+<div class="miniMeta" id="context"></div>
+</aside>
+</div>
+<div class="under">
+<div class="assist">拖动分隔线或使用方向键。<span>两张图取自同一机位。</span></div>
+<div role="group" aria-label="查看画面" class="tools">
+<button id="leftOnly">只看 A</button><button id="midpoint">对半</button><button id="rightOnly">只看 B</button>
+<button id="zoom" aria-pressed="false">放大 2×</button></div>
+</div>
+<div class="textNote" id="detail"></div>
+</section>
+<section id="bench" aria-labelledby="benchTitle">
+<div class="lead"><div><div class="kicker">02 &nbsp; / &nbsp; HARDWARE</div><h2 id="benchTitle">这张显卡能跑多快？</h2></div>
+<div class="choices" id="sizes" role="group" aria-label="测量分辨率"></div>
+</div>
+<div class="benchPanel">
+<div class="matrix">
+<div class="controls">
+<label>场景<select id="scene"><option value="Aurelia">中庭 · 128 盏灯</option><option value="Aurora">展厅 · 6 盏灯</option><option value="Harbor">街区 · 横移</option><option value="HarborStatic">街区 · 固定</option></select></label>
+<label>耗时<select id="metric"><option value="gpu_ms">GPU 中位数</option><option value="gpu_p95_ms">GPU P95</option><option value="cpu_ms">CPU 提交中位数</option><option value="queued_ms">连续渲染均值</option><option value="sync_ms">同步渲染中位数</option></select></label>
+<label>目标<select id="budget"><option value="60">60 帧 / 秒</option><option value="30">30 帧 / 秒</option><option value="120">120 帧 / 秒</option></select></label>
+</div>
+<div id="chart" aria-live="polite"></div>
+<div class="chartLegend"><span><i></i> UHD 770</span><span id="customKey" hidden><i></i> 导入设备</span><span id="budgetKey"></span></div>
+</div>
+<aside class="take">
+<div class="eyebrow">帧预算参考</div>
+<h3 id="target"></h3><p id="finding"></p><p id="method"></p>
+</aside>
+</div>
+<div id="settings"></div>
+<div class="upload">
+<div><strong>在另一台电脑复测</strong><p>运行 <code>benchmark-gpu.cmd</code>，选择 <code>captures\submission\720</code> 或 <code>1080</code> 目录里的 <code>submission.csv</code>。可同时选择两个分辨率的文件，也支持三轮合并后的表格。每次导入会替换上次结果，文件只在本地读取。</p>
+<p id="status" role="status"></p></div>
+<div class="actions"><button type="button" class="primary" id="choose">导入 CSV</button><input type="file" accept=".csv,text/csv" multiple id="upload" hidden><button id="reset" hidden>清除导入</button></div>
+</div>
+<details id="residency">
+<summary>UHD 770 在不同画质下占用多少图形内存？</summary>
+<div class="residentGrid">
+<table>
+<caption>进程图形内存中位数 · MiB</caption>
+<thead><tr><th scope="col">配置</th><th scope="col">镜面展厅</th><th scope="col">日光中庭</th></tr></thead>
+<tbody>__MEMORY_ROWS__</tbody>
+</table>
+<div>
+<strong>30 个独立进程</strong>
+<p>每组用初始机位启动三次，在首张截图完成后读取 DXGI 本地内存段用量。核显使用共享内存，表中的快照无法给出峰值或独显最低显存。</p>
+<p>以上为本机记录，导入计时表不会改变这组数值。要在 Windows 复测，请在工程目录运行以下命令。</p>
+<code>python tools\preset_memory.py --capture captures\preset-memory</code>
+</div>
+</div>
+</details>
+</section>
+<section id="verify" aria-labelledby="verifyTitle">
+<div class="lead"><div><div class="kicker">03 &nbsp; / &nbsp; CHECKS</div><h2 id="verifyTitle">怎样判断有没有漏画？</h2></div></div>
+<div class="proofs" id="proofs"></div>
+<details id="edges">
+<summary>4× MSAA · 截图一样，采样结果为什么会不同？</summary>
+<div class="pixelCase">
+<div class="pixelDiagram">__PIXEL_SVG__</div>
+<div class="pixelInfo">
+<div class="kicker">UHD 770 &nbsp; / &nbsp; 387 × 219 &nbsp; / &nbsp; 4× MSAA</div>
+<h3>四个采样点，只有一个被覆盖</h3>
+<p>图中放大了日光中庭的一个像素。青色三角形覆盖了显卡的 0 号采样点，像素中心却在三角形外。切换取样方法，查看同一镜头重复绘制的结果。</p>
+<div class="edgeOptions" id="edgeOptions" role="group" aria-label="取样方法"></div>
+<div class="pixelResult" aria-live="polite">
+<div class="pixelCounts"><div>重复绘制<b id="edgeFrames"></b></div><div>HDR 差异样本<b id="edgeColors"></b></div><div>RGB 差异像素<b id="edgeRGB"></b></div></div>
+<p id="edgeNote"></p>
+</div>
+<p class="pixelScope">每种方法都先画一帧作为参考，再用 CPU 逐批提交和两种 GPU 提交方式各画 500 次。这里统计的是同一种方法前后有多少差异。多采样合并及色调映射可能让细微的 HDR 变化在截图里消失。</p>
+</div></div>
+</details>
+<details><summary>采样和计时口径</summary>
+<p>内置数据包括三轮独立运行。每轮每档预热 16 帧、测量 24 帧，再预热并连续提交相同轨迹。每档的同步计时合并 72 帧计算，连续渲染取三段均值。导入数据按文件记录的样本数显示。GPU 时间是六段时间戳之和。中位数和 P95 使用排序后向上取整的分位点。CPU 提交含场景准备和驱动调用，不含最后的查询等待。同步计时包括等待，每次只测一帧。</p>
+<p>连续渲染均值来自独立的第二轮。只在整段起止排空 GPU 队列，计时不含截图、界面、交换缓冲或垂直同步。CPU 和 GPU 可以重叠，因此两栏不相加。帧预算线只是参考，达标不保证窗口帧率。内置数据来自同一台 Intel UHD 770，驱动 32.0.101.7088。</p>
+<p>1.7 到 1.9 的画面对照分别记录在对应版本。2.0 实测使用紧凑延迟和 TAA。街区分为固定和横移两组，分别切换绘制提交方式。其余场景在横移时切换反射、阴影和绘制模式。不同版本及不同机位的数字不能用来计算单项提速。</p>
+</details>
+</section>
+</main>
+<footer class="wrap"><b>ATRIA</b><span>2.0.0 &nbsp; / &nbsp; C++20 · GLSL 4.50 &nbsp; / &nbsp; 本地实测</span><a href="#top">回到画面 ↑</a></footer>
+<script id="source" type="application/json">__JSON__</script>
+<script>__JS__</script>
+</body></html>

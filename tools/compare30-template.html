@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Atria 3.0 · 渲染对比实验室</title>
+<style>
+:root{--bg:#091019;--panel:#101b26;--light:#edf5f9;--muted:#aabccc;--line:#293949;--a:#ffbc63;--b:#6ae4cd;--mono:Consolas,"Microsoft YaHei UI",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% -20%,#19334460,transparent 48%),var(--bg);color:var(--light);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+main{margin:0 auto;width:min(1460px,94vw);padding-bottom:42px}
+h1,h2,h3,p{margin:0}h1{font:700 25px/1.1 "Segoe UI",sans-serif;letter-spacing:.06em}h1 em{font-style:normal;color:var(--a)}h2{font-size:clamp(22px,2.15vw,32px);font-weight:600;line-height:1.4}h3{font-size:18px;font-weight:600}
+a{color:var(--b);text-underline-offset:4px}
+header,.brand,nav,.row,.align,.toolbar,.filters,.heading,.legend,.status{display:flex;align-items:center}
+header,.row,.align,.heading{justify-content:space-between;gap:12px}
+header{padding:24px 0 21px}
+.brand{gap:12px}
+.brand>span{border-left:1px solid #486070;color:#c5d7e6;letter-spacing:.04em;padding:0 0 0 18px;margin-left:5px}
+.dim,.small,footer{color:var(--muted)}.small{font-size:13px}
+.code,.tag,.unit,.bar,.chip,.val,td:not(:first-child){font-family:var(--mono);font-variant-numeric:tabular-nums}
+.code,.tag{font-size:13px;letter-spacing:.05em;color:var(--muted)}
+.tag{color:var(--b);line-height:1.4}
+button,select{background:#162432;color:var(--light);border:1px solid #33485b;font:inherit;cursor:pointer;border-radius:8px;padding:8px 14px}
+button:hover,select:hover{border-color:#658597;background:#1d3141}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+nav{gap:5px;border-bottom:1px solid var(--line);overflow-x:auto;padding:4px 0 0;scrollbar-width:thin}
+nav button{position:relative;border:none;color:var(--muted);background:transparent;white-space:nowrap;padding:11px 15px 15px;font-weight:500;border-radius:7px 7px 0 0}
+nav button[aria-pressed=true]{color:var(--light);background:linear-gradient(0deg,#22455355,transparent)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 11px 0;height:3px;background:var(--b)}
+nav span{font:13px var(--mono);margin-right:8px;color:#7592a7}
+nav [aria-pressed=true] span{color:var(--b)}
+.toolbar,.filters{gap:8px;flex-wrap:wrap}
+.toolbar button,.filters button,.toolbar select{padding:6px 11px;font-size:13px;border-radius:6px}
+.toolbar [aria-pressed=true],.filters [aria-pressed=true]{color:#062d2b;background:var(--b);border-color:var(--b)}
+.grid{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(308px,1fr);align-items:stretch;gap:22px;margin:24px 0 21px}
+#stage{position:relative;aspect-ratio:16/9;width:100%;border-radius:11px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 0 0 1px #2e4455;background:#04080b;--split:50%;--zoom:1;--cx:50%;--cy:50%}
+#stage img{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none;transform:scale(var(--zoom));transform-origin:var(--cx) var(--cy)}
+#stage.zoom img{image-rendering:pixelated}
+#leftClip{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#handle{pointer-events:none;position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid white;box-shadow:0 0 8px #0009;transform:translateX(-1px)}
+#handle:after{content:"‹   ›";position:absolute;left:0;top:50%;transform:translate(-50%,-50%);font:600 22px/36px "Segoe UI";display:block;width:38px;height:38px;text-align:center;border:1.5px solid #fff;border-radius:50%;color:#fff;background:#081622dc;box-shadow:0 4px 18px #0008;white-space:pre}
+.chip{position:absolute;top:14px;padding:5px 10px;font-size:13px;background:#08111dd9;border-radius:6px;border:1px solid #32455488;max-width:46%;box-shadow:0 3px 12px #0003;pointer-events:none}
+#lchip{left:14px;color:var(--a)}#rchip{right:14px;color:var(--b)}
+.tools{margin-top:15px;gap:10px;flex-wrap:wrap}
+small{font-size:13px}
+.panel,.evidence{border:1px solid var(--line);background:var(--panel);border-radius:12px}
+.panel{padding:clamp(17px,1.6vw,28px);display:flex;flex-direction:column;gap:13px}
+.panel h2{font-size:clamp(21px,1.8vw,29px)}
+#intro{font-size:14px;line-height:1.75;color:#c4d1df}
+.labels{display:grid;grid-template-columns:1fr;gap:8px;margin:4px 0 0}
+.labels label{display:grid;grid-template-columns:43px minmax(0,1fr);gap:6px;align-items:center}
+.gold{color:var(--a)}.mint{color:var(--b)}
+.labels select{width:100%;font-size:14px;line-height:1.45;min-width:0}
+.fact{margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+.fact strong{font:600 clamp(25px,2.6vw,39px)/1.23 "Segoe UI",sans-serif;color:var(--b);letter-spacing:-.025em;display:block}
+.fact p{font-size:14px;color:var(--muted);margin:4px 0}
+.evidence{padding:20px 23px;margin:18px 0 0;overflow:hidden}
+.tableBox{overflow-x:auto;scrollbar-width:thin}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:var(--muted)}
+th,td{padding:9px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:5px}
+tr:last-child td{border-bottom:0}
+td{color:#dce8ee}tr.l td:first-child{color:var(--a)}tr.r td:first-child{color:var(--b)}
+tr.r{background:linear-gradient(90deg,transparent,#15343180)}
+.evidence .align{margin-bottom:10px}
+.evidence p{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.heading{margin:46px 0 10px;align-items:end}
+.heading .tag{display:block;margin-bottom:6px}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:24px}
+#chart{width:100%;height:auto;display:block;cursor:crosshair;touch-action:pan-y}
+#tick{width:100%;accent-color:var(--b);cursor:pointer}
+#key{padding:9px 16px 14px;border-radius:9px;background:#0b151f}
+#key .row{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+#key .row:last-child{border-bottom:none}
+#key h3{padding:5px 0 9px;font-size:16px}
+#key .val{font-size:16px}
+#means{margin-top:14px}
+#perfPlot .barBack{height:6px;min-width:42px;max-width:270px;border-radius:5px;background:#293d4c}
+#perfPlot i{display:block;height:100%;border-radius:5px;background:var(--b)}
+#perfPlot strong{color:var(--b);font-weight:500}
+.footnote{margin-top:26px;padding:18px 23px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.footnote h3{font-size:15px;color:var(--light);margin-bottom:6px}
+.footnote p{line-height:1.8}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:13px}
+@media(min-width:1250px){.evidence th,.evidence td{padding-top:11px;padding-bottom:11px}.panel{gap:19px}}
+@media(max-width:1030px){main{width:94vw}.grid{grid-template-columns:minmax(0,1fr);gap:16px}.panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 20px}.panel .tag,.panel h2,.panel #intro{grid-column:1}.labels{grid-column:2;grid-row:1/4;align-self:center}.fact{grid-column:1/-1}.fact strong{display:inline-block;margin-right:15px}.fact p{display:inline}.heading{margin-top:34px}.evidence{padding:17px}}
+@media(max-width:710px){header{padding:17px 0 11px}h1{font-size:20px}.brand>span{font-size:14px;padding-left:10px}.brand{gap:7px}.brand svg{width:24px}.code{display:none}nav button{padding:9px 10px 12px;font-size:14px}.grid{margin-top:16px}.chip{font-size:11px;top:9px;padding:4px 7px;max-width:44%}#lchip{left:8px}#rchip{right:8px}#handle:after{width:30px;height:30px;line-height:27px;font-size:17px}.tools .small{font-size:12px}.panel{display:flex}.heading,.row,.align,footer{flex-wrap:wrap}.plot,.footnote{grid-template-columns:1fr;gap:15px}#key{padding:11px 15px}.evidence{padding:14px 12px}th,td{padding:8px 10px}h3{font-size:16px}.toolbar button{padding:6px 10px}.heading{align-items:start}.footnote{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="none" d="M16 2 30 28H2Z" stroke="#ffbc63" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="20" r="3" fill="#ffbc63"/></svg><h1>ATRIA <em>3.0</em></h1><span>渲染对比实验室</span></div><span class="code">OPENGL 4.5　/　VULKAN</span></header>
+<nav id="tabs" aria-label="对比项目"></nav>
+<div class="grid">
+ <section aria-label="可拖动画面对比">
+  <div id="stage" role="slider" aria-label="左右分隔线，按方向键移动，放大后按 Shift 加方向键平移" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+   <img id="right" alt="右图" draggable="false"><div id="leftClip"><img id="left" alt="左图" draggable="false"></div>
+   <span id="lchip" class="chip"></span><span id="rchip" class="chip"></span><div id="handle"></div>
+  </div>
+  <div class="align tools"><span class="small">拖动分隔线或按 ← → 比较，放大后双击重新定位</span><div class="toolbar"><button type="button" id="swap">交换左右</button><button data-zoom="1">全图</button><button data-zoom="2">2×</button><button data-zoom="4">4×</button></div></div>
+ </section>
+ <section class="panel" aria-label="实验说明">
+  <span id="tag" class="tag"></span><h2 id="title"></h2><p id="intro"></p>
+  <div class="labels"><label><span class="gold">左图</span><select id="selectL"></select></label><label><span class="mint">右图</span><select id="selectR"></select></label></div>
+  <div class="fact"><strong id="value"></strong><p id="fact"></p></div>
+ </section>
+</div>
+<section class="evidence"><div class="align"><h3 id="measure"></h3><span class="small" id="resolution"></span></div><div class="tableBox" id="scores"></div><p id="note"></p></section>
+<div class="heading"><div><span class="tag">01　/　TEMPORAL STABILITY</span><h2>移动时，阴影还稳吗？</h2></div><div id="sceneButtons" class="filters"></div></div>
+<section class="evidence">
+ <div class="plot">
+  <div><svg id="chart" viewBox="0 0 810 256" aria-label="五种滤波方法的逐帧可见度 PSNR，单位 dB"></svg><input id="tick" type="range" step="1" min="0" max="47" value="17" aria-label="查看帧"></div>
+  <div id="key"></div>
+ </div>
+ <div class="tableBox" id="means"></div>
+ <p>拖动时间条查看 48 帧中的任一帧。前 36 帧相机横移再返回，后 12 帧停稳。每帧每个采样点用一条日光射线，独立参考取 96 次采样。表中 dB 为逐帧算术平均。帧间残差扣除了参考信号本身的变化，越小越稳定。</p>
+</section>
+<div class="heading"><div><span class="tag">02　/　FRAME TIME</span><h2>同一条轨迹，六种配置</h2></div><div class="toolbar"><select id="scene" aria-label="性能场景"></select><select id="motion" aria-label="相机状态"><option value="moving">移动镜头</option><option value="static">静止镜头</option></select></div></div>
+<section class="evidence">
+ <div id="perfPlot" class="tableBox"></div>
+ <p>同为 1280 × 720 输出、单采样紧凑延迟渲染、间接绘制和自适应 TAA。每种配置预热 16 帧后记录 48 帧。GPU 数值来自时间戳，包含着色与后处理。主机耗时含提交和同步等待。两列会重叠，请勿相加。准备资源、界面和显示交换不计入稳态 GPU 时间。</p>
+</section>
+<section class="footnote small">
+<div><h3>设备和范围</h3><p><span id="device"></span>。主程序在 OpenGL 计算着色器中遍历三角形 BVH，追踪日光阴影和单次镜面反射。屏外二次着色使用简化材质。透明物体与雾仍走光栅路径。</p></div>
+<div><h3>怎样读这些数值</h3><p>比较画质时，PSNR 越高越好，平均绝对误差 MAE 越低越好。RGB、亮度和可见度分属不同信号，分数不可直接横比。不同驱动、场景、后台负载都会影响计时。Vulkan 使用独立程序运行。设备为 <span id="vkDevice"></span>。</p></div>
+</section>
+<footer class="align"><span>ATRIA　/　3.0.0　·　内嵌原始截图和本机测量数据</span><a href="#tabs">回到画面对比 ↑</a></footer>
+</main>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=k=>document.getElementById(k);
+const set=(k,v)=>{$(k).textContent=v};
+const db=JSON.parse($('records').textContent);
+set('device',db.glDevice);set('vkDevice',db.vkDevice);
+const hashes=['reflection','offscreen','shadow','motion','sr','neural','vulkan'];
+const focus=[50,50];
+let currentZoom=1;
+function setFocus(x,y){
+  const view=$('stage').style;
+  focus[0]=Math.min(100,Math.max(0,x));focus[1]=Math.min(100,Math.max(0,y));
+  view.setProperty('--cx',focus[0]+'%');view.setProperty('--cy',focus[1]+'%');
+}
+const pad=x=>String(x).padStart(2,'0');
+const fmt=(v,k=2)=>Number(v).toFixed(k);
+const lineColors=['#c59978','#94a6ca','#ba9df7','#ffbd65','#60e3c9'];
+const filters=['原始单采样','空间滤波','时间累积','时空双边','神经降噪'];
+let page=0,split=50,activeTrack=0;
+function options(el,list){
+  el.replaceChildren();
+  list.forEach((name,i)=>{const op=document.createElement('option');op.value=i;op.textContent=name;el.appendChild(op)});
+}
+function button(parent,label,callback){
+  const b=document.createElement('button');
+  b.textContent=label;b.type='button';b.addEventListener('click',callback);$(parent).appendChild(b);return b;
+}
+function buttons(container,active){
+  [...$(container).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+}
+function grid(id,head,rows,rowClass=()=>'',styleCell=null){
+  const t=document.createElement('table'),h=t.createTHead().insertRow(),body=t.createTBody();
+  head.forEach(v=>{const c=document.createElement('th');c.scope='col';c.textContent=v;h.appendChild(c)});
+  rows.forEach((row,i)=>{
+    const tr=body.insertRow();tr.className=rowClass(i);
+    row.forEach((v,j)=>{const c=tr.insertCell();c.textContent=v;if(styleCell)styleCell(c,i,j,v)});
+  });
+  $(id).replaceChildren(t);
+}
+function moveTo(x){
+  split=Math.max(0,Math.min(100,x));
+  $('stage').style.setProperty('--split',split+'%');
+  $('stage').setAttribute('aria-valuenow',String(Math.round(split)));
+  $('lchip').style.opacity=split<9?0:1;
+  $('rchip').style.opacity=split>91?0:1;
+}
+function zoom(value){
+  const view=$('stage');
+  currentZoom=value;
+  view.style.setProperty('--zoom',value);
+  if(value===1)setFocus(...db.groups[page].focus);
+  view.classList.toggle('zoom',value>1);
+  document.querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.zoom)===value)));
+}
+function showImages(){
+  const g=db.groups[page];
+  const a=Number($('selectL').value),b=Number($('selectR').value);
+  const show=(n,side,k)=>{
+    const [name,img]=g.items[n];$(side).src=db.images[img];$(side).alt=name;set(k,name);
+  };
+  show(a,'left','lchip');show(b,'right','rchip');
+  grid('scores',g.head,g.rows,i=>g.items[b][2]===i?'r':g.items[a][2]===i?'l':'');
+}
+function selectPage(i){
+  page=i;buttons('tabs',page);
+  const g=db.groups[i];
+  for(const k of ['tag','title','intro','value','fact','measure','resolution','note'])set(k,g[k]);
+  for(const [side,index] of [['selectL',g.start[0]],['selectR',g.start[1]]]){
+    options($(side),g.items.map(x=>x[0]));$(side).value=index;
+  }
+  const s=$('stage').style;
+  s.setProperty('aspect-ratio',g.ratio);
+  setFocus(...g.focus);
+  moveTo(50);zoom(g.start[2]);showImages();
+}
+db.groups.forEach((g,i)=>{
+  const b=button('tabs',g.tab,()=>{
+    selectPage(i);
+    try{window.history.replaceState(null,'','#'+hashes[i]);}catch(_){}
+  });
+  const idx=document.createElement('span');idx.textContent=pad(i+1);b.prepend(idx);
+});
+$('selectL').addEventListener('change',showImages);$('selectR').addEventListener('change',showImages);
+$('swap').addEventListener('click',()=>{
+  const a=$('selectL'),b=$('selectR');[a.value,b.value]=[b.value,a.value];showImages();
+});
+document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>zoom(Number(b.dataset.zoom))));
+const stage=$('stage');
+function pointer(e){const r=stage.getBoundingClientRect();moveTo((e.clientX-r.left)/r.width*100)}
+stage.addEventListener('pointerdown',e=>{if(e.button!==0)return;stage.setPointerCapture(e.pointerId);pointer(e)});
+stage.addEventListener('pointermove',e=>{if(stage.hasPointerCapture(e.pointerId))pointer(e)});
+stage.addEventListener('dblclick',e=>{
+  if(currentZoom<=1)return;
+  const r=stage.getBoundingClientRect(),zoomDelta=currentZoom-1;
+  setFocus(focus[0]+(100*(e.clientX-r.left)/r.width-50)/zoomDelta,
+           focus[1]+(100*(e.clientY-r.top)/r.height-50)/zoomDelta);
+  moveTo(50);
+});
+stage.addEventListener('keydown',e=>{
+  if(e.shiftKey&&currentZoom>1&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();
+    setFocus(focus[0]+(e.key==='ArrowRight'?6:e.key==='ArrowLeft'?-6:0),
+             focus[1]+(e.key==='ArrowDown'?6:e.key==='ArrowUp'?-6:0));
+    return;
+  }
+  const actions={ArrowLeft:split-2,ArrowRight:split+2,ArrowUp:split+2,ArrowDown:split-2,Home:0,End:100};
+  if(Object.prototype.hasOwnProperty.call(actions,e.key)){e.preventDefault();moveTo(actions[e.key])}
+});
+
+const sx=i=>52+i*732/47;
+const sy=x=>211-(x-10)*5;
+const svgTag=(name,attrs,text)=>{
+  const elem=document.createElementNS('http://www.w3.org/2000/svg',name);
+  Object.entries(attrs).forEach(([k,v])=>elem.setAttribute(k,v));if(text!==undefined)elem.textContent=text;
+  $('chart').appendChild(elem);return elem;
+};
+function scrub(value){
+  const i=Math.round(Math.max(0,Math.min(47,Number(value))));
+  const source=db.tracks[activeTrack];
+  $('tick').value=i;
+  $('guide').setAttribute('x1',sx(i));$('guide').setAttribute('x2',sx(i));
+  const badge=document.createElement('h3');
+  badge.textContent=['横移','返回','停稳'][i<18?0:i<36?1:2]+'　'+pad(i+1)+' / 48';
+  $('key').replaceChildren(badge);
+  filters.forEach((name,j)=>{
+    const v=source.series[j][i],c=$('p'+j);c.setAttribute('cx',sx(i));c.setAttribute('cy',sy(v));
+    const row=document.createElement('div'),title=document.createElement('span'),val=document.createElement('span');
+    row.className='row';title.textContent=name;title.style.color=lineColors[j];val.className='val';val.textContent=fmt(v)+' dB';
+    row.append(title,val);$('key').appendChild(row);
+  });
+}
+function chart(t){
+  activeTrack=t;buttons('sceneButtons',t);
+  const record=db.tracks[t];$('chart').replaceChildren();
+  const text=(x,y,s,anchor='middle')=>svgTag('text',{x,y,fill:'#aebecf','font-size':14,'font-family':'Consolas,Microsoft YaHei,sans-serif','text-anchor':anchor},s);
+  const line=(x1,y1,x2,y2,color)=>svgTag('line',{x1,y1,x2,y2,stroke:color,'stroke-width':1});
+  svgTag('rect',{x:sx(35.5),y:8,width:sx(47)-sx(35.5),height:204,fill:'#14302f'});
+  [10,20,30,40,50].forEach(v=>{line(52,sy(v),784,sy(v),'#314354');text(40,sy(v)+5,v,'end')});
+  [17.5,35.5].forEach(p=>line(sx(p),8,sx(p),213,'#496574'));
+  ['横移','返回','停稳'].forEach((txt,i)=>text(sx([8.5,26.5,41.5][i]),242,txt));
+  record.series.forEach((a,k)=>svgTag('polyline',{points:a.map((v,i)=>sx(i)+','+sy(v)).join(' '),
+     stroke:lineColors[k],fill:'none','stroke-width':k===4?3.3:1.8,'stroke-linejoin':'round'}));
+  line(0,8,0,214,'#e0eff2').setAttribute('id','guide');
+  lineColors.forEach((color,i)=>svgTag('circle',{id:'p'+i,r:4.5,fill:color,stroke:'#07121a','stroke-width':1.4}));
+  grid('means',['方法','平均 PSNR (dB)','可见度 MAE','帧间残差'],record.mean.map((v,i)=>[filters[i],fmt(v[0]),fmt(v[1],5),fmt(v[2],5)]),i=>i===4?'r':'');
+  scrub($('tick').value);
+}
+db.tracks.forEach((t,i)=>button('sceneButtons',t.name,()=>chart(i)));
+$('tick').addEventListener('input',()=>scrub($('tick').value));
+function graphPointer(e){
+  const r=$('chart').getBoundingClientRect();scrub(((e.clientX-r.left)*810/r.width-52)*47/732);
+}
+$('chart').addEventListener('pointerdown',graphPointer);
+$('chart').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)graphPointer(e)});
+function performanceTable(){
+  const scene=db.frames[Number($('scene').value)],data=scene[$('motion').value];
+  const ceiling=Math.max(...data.map(row=>row[3]));
+  grid('perfPlot',['预设','着色尺寸','射线网格','GPU P50 (ms)','相对耗时','GPU P95 (ms)','CPU 提交 (ms)','主机含等待 (ms)'],
+    data.map(r=>[r[0],r[1],r[2],fmt(r[3]),'',fmt(r[4]),fmt(r[5]),fmt(r[6])]),i=>i===2?'r':'',(c,i,j)=>{
+      if(j!==4)return;
+      const node=document.createElement('div'),bar=document.createElement('i');
+      node.className='barBack';node.style.width='clamp(50px,11vw,180px)';bar.style.width=100*data[i][3]/ceiling+'%';
+      if(i!==2)bar.style.background=i===5?'#ffbc63':'#648296';
+      node.appendChild(bar);c.appendChild(node);
+    });
+}
+options($('scene'),db.frames.map(v=>v.name));$('scene').addEventListener('change',performanceTable);
+$('motion').addEventListener('change',performanceTable);
+function fromHash(){selectPage(Math.max(0,hashes.indexOf(window.location.hash.slice(1))))}
+window.addEventListener('hashchange',fromHash);
+fromHash();chart(0);performanceTable();
+</script>
+</body></html>

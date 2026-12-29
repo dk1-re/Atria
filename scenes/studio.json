@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "startup": "StudioPair",
+  "scenes": [
+    "helmet.json",
+    "alloy.json",
+    "studio-duet.json"
+  ]
+}

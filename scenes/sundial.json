@@ -1,0 +1,199 @@
+{
+  "name": "Sundial",
+  "eye": [
+    2.15,
+    4.38,
+    5.46
+  ],
+  "look": [
+    -0.08,
+    1.18,
+    0.23
+  ],
+  "fov": 38.6,
+  "sun": [
+    0.94,
+    1,
+    0.53
+  ],
+  "sunColor": [
+    7.58,
+    6.2,
+    4.2
+  ],
+  "ambient": 0.18,
+  "exposure": -0.34,
+  "bloom": 0.059,
+  "fog": 0,
+  "lights": 2,
+  "label": "日晷 · 软影",
+  "speed": 1.45,
+  "panorama": false,
+  "environment": "studio_small_08_1k.hdr",
+  "sky": {
+    "type": "studio",
+    "horizon": [
+      0.013,
+      0.022,
+      0.036
+    ],
+    "zenith": [
+      0.004,
+      0.007,
+      0.015
+    ]
+  },
+  "indirect": [
+    0.82,
+    0.97,
+    1.17
+  ],
+  "shadowCenter": [
+    0,
+    1,
+    0
+  ],
+  "shadowExtent": 7.4,
+  "shadowBudget": 0,
+  "aoRadius": 0.31,
+  "models": [
+    {
+      "path": "builtin:knot",
+      "name": "青铜旋结",
+      "position": [
+        0,
+        1.83,
+        0.18
+      ],
+      "spin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        -21,
+        0
+      ],
+      "tint": [
+        7.25,
+        0.41,
+        0.08
+      ]
+    },
+    {
+      "path": "builtin:orbit",
+      "name": "环形展廊",
+      "tint": [
+        1.35,
+        1.22,
+        1.1
+      ]
+    }
+  ],
+  "markers": false,
+  "pointLights": [
+    {
+      "name": "天光",
+      "position": [
+        -2.7,
+        3.6,
+        2.45
+      ],
+      "color": [
+        0.3,
+        0.7,
+        1
+      ],
+      "intensity": 4.9,
+      "radius": 4,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "背光",
+      "position": [
+        0.3,
+        3,
+        -2.1
+      ],
+      "color": [
+        0.33,
+        0.63,
+        1
+      ],
+      "intensity": 3.7,
+      "radius": 4.8,
+      "castsShadow": false,
+      "marker": "hidden"
+    }
+  ],
+  "generator": {
+    "type": "orbit",
+    "power": 1
+  },
+  "duration": 6,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [
+        3.74,
+        3.14,
+        3.5
+      ],
+      "look": [
+        0.5,
+        0.65,
+        0.34
+      ],
+      "fov": 36
+    },
+    {
+      "at": 3,
+      "eye": [
+        2.15,
+        4.38,
+        5.46
+      ],
+      "look": [
+        -0.08,
+        1.18,
+        0.23
+      ],
+      "fov": 38.6
+    },
+    {
+      "at": 6,
+      "eye": [
+        -2.89,
+        3.64,
+        4.01
+      ],
+      "look": [
+        -0.23,
+        0.8,
+        0.05
+      ],
+      "fov": 36
+    }
+  ],
+  "reflectionProbes": [
+    {
+      "position": [
+        0.15,
+        1.84,
+        1.8
+      ],
+      "center": [
+        0,
+        2,
+        -0.9
+      ],
+      "halfSize": [
+        7,
+        4,
+        5.8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.22)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(AtriaSubpasses LANGUAGES CXX)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+add_executable(AtriaVk main.cpp context.hpp render.hpp passes.hpp sculpture.hpp)
+# Also track headers when the localized MSVC include prefix differs between shells.
+set_property(SOURCE main.cpp APPEND PROPERTY OBJECT_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/context.hpp;${CMAKE_CURRENT_SOURCE_DIR}/render.hpp;${CMAKE_CURRENT_SOURCE_DIR}/passes.hpp;${CMAKE_CURRENT_SOURCE_DIR}/sculpture.hpp")
+target_compile_features(AtriaVk PRIVATE cxx_std_17)
+target_include_directories(AtriaVk PRIVATE "../third_party")
+if(MSVC)
+  target_compile_options(AtriaVk PRIVATE /utf-8 /permissive- /EHsc /W3)
+else()
+  target_link_libraries(AtriaVk PRIVATE ${CMAKE_DL_LIBS})
+endif()

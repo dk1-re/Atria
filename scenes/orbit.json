@@ -1,0 +1,218 @@
+{
+  "name": "Orbit",
+  "eye": [
+    0.78,
+    2.77,
+    7.5
+  ],
+  "look": [
+    0,
+    1.35,
+    0.02
+  ],
+  "fov": 36.5,
+  "sun": [
+    -0.62,
+    1,
+    0.57
+  ],
+  "sunColor": [
+    5.9,
+    5.13,
+    4.24
+  ],
+  "ambient": 0.3,
+  "exposure": -0.48,
+  "bloom": 0.059,
+  "fog": 0,
+  "lights": 4,
+  "label": "环廊 · 旋结",
+  "speed": 1.45,
+  "panorama": false,
+  "environment": "studio_small_08_1k.hdr",
+  "sky": {
+    "type": "studio",
+    "horizon": [
+      0.013,
+      0.022,
+      0.036
+    ],
+    "zenith": [
+      0.004,
+      0.007,
+      0.015
+    ]
+  },
+  "indirect": [
+    0.82,
+    0.97,
+    1.17
+  ],
+  "shadowCenter": [
+    0,
+    1,
+    0
+  ],
+  "shadowExtent": 7.4,
+  "shadowBudget": 0,
+  "aoRadius": 0.31,
+  "models": [
+    {
+      "path": "builtin:knot",
+      "name": "青铜旋结",
+      "position": [
+        0,
+        1.83,
+        0.18
+      ],
+      "spin": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "path": "builtin:orbit",
+      "name": "环形展廊"
+    }
+  ],
+  "markers": false,
+  "pointLights": [
+    {
+      "name": "琥珀轮廓",
+      "position": [
+        -2.8,
+        2.5,
+        0.3
+      ],
+      "color": [
+        1,
+        0.54,
+        0.22
+      ],
+      "intensity": 5.4,
+      "radius": 5.7,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "靛蓝反光",
+      "position": [
+        3,
+        2,
+        -1.24
+      ],
+      "color": [
+        0.12,
+        0.57,
+        1
+      ],
+      "intensity": 6.1,
+      "radius": 6.4,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "高位柔光",
+      "position": [
+        0.31,
+        3.6,
+        1.9
+      ],
+      "color": [
+        0.77,
+        0.91,
+        1
+      ],
+      "intensity": 5.5,
+      "radius": 4.7,
+      "castsShadow": false,
+      "marker": "hidden"
+    },
+    {
+      "name": "背墙光带",
+      "position": [
+        -0.4,
+        1.8,
+        -4.4
+      ],
+      "color": [
+        0.075,
+        0.42,
+        0.97
+      ],
+      "intensity": 9.8,
+      "radius": 6.7,
+      "castsShadow": false,
+      "marker": "hidden"
+    }
+  ],
+  "generator": {
+    "type": "orbit",
+    "power": 1
+  },
+  "duration": 8,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [
+        -3.52,
+        1.42,
+        5.5
+      ],
+      "look": [
+        0,
+        1.49,
+        0.05
+      ],
+      "fov": 35
+    },
+    {
+      "at": 3.6,
+      "eye": [
+        0.33,
+        2.5,
+        7.46
+      ],
+      "look": [
+        0,
+        1.35,
+        0.08
+      ],
+      "fov": 36.9
+    },
+    {
+      "at": 8,
+      "eye": [
+        3.63,
+        2.13,
+        5.42
+      ],
+      "look": [
+        0,
+        1.55,
+        0.07
+      ],
+      "fov": 31.4
+    }
+  ],
+  "reflectionProbes": [
+    {
+      "position": [
+        0.15,
+        1.84,
+        1.8
+      ],
+      "center": [
+        0,
+        2,
+        -0.9
+      ],
+      "halfSize": [
+        7,
+        4,
+        5.8
+      ]
+    }
+  ]
+}

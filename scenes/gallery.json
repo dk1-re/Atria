@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "startup": "Embers",
+  "scenes": [
+    "day.json",
+    "night.json",
+    "helmet.json",
+    "alloy.json",
+    "duet.json",
+    "embers.json"
+  ]
+}

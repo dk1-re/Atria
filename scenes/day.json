@@ -1,0 +1,119 @@
+{
+  "name": "Aurelia",
+  "eye": [8.37, 1.45, 0.24],
+  "look": [-1.7, 2.62, -0.29],
+  "fov": 61,
+  "sun": [-0.68, 1, -0.221],
+  "sunColor": [9.8, 7.85, 5.4],
+  "ambient": 0.44,
+  "exposure": 0.15,
+  "bloom": 0.07,
+  "fog": 0.038,
+  "lights": 128,
+  "label": "日光中庭",
+  "speed": 3.05,
+  "panorama": true,
+  "environment": "venice_sunset_1k.hdr",
+  "sky": {
+    "type": "gradient",
+    "horizon": [2.45, 2.19, 1.91],
+    "zenith": [0.28, 0.59, 0.94],
+    "sunDisc": [5, 3, 1],
+    "mix": 0.43
+  },
+  "indirect": [1, 1, 1],
+  "shadowCenter": [-0.5, 3, 0],
+  "shadowExtent": 15.5,
+  "shadowBudget": 2,
+  "aoRadius": 0.58,
+  "models": [
+    {
+      "path": "Sponza/Sponza.gltf",
+      "name": "中庭"
+    }
+  ],
+  "markers": true,
+  "pointLights": [
+    {
+      "name": "火盆 1",
+      "position": [3.9, 1.24, -1.757],
+      "color": [1, 0.325, 0.063],
+      "intensity": 2.4,
+      "radius": 4.65,
+      "castsShadow": true,
+      "marker": "flame",
+      "flicker": true
+    },
+    {
+      "name": "火盆 2",
+      "position": [3.9, 1.24, 1.148],
+      "color": [1, 0.325, 0.063],
+      "intensity": 2.4,
+      "radius": 4.65,
+      "castsShadow": true,
+      "marker": "flame",
+      "flicker": true
+    },
+    {
+      "name": "火盆 3",
+      "position": [-4.95, 1.24, -1.757],
+      "color": [1, 0.325, 0.063],
+      "intensity": 2.4,
+      "radius": 4.65,
+      "castsShadow": true, "marker": "flame",
+      "flicker": true
+    },
+    {
+      "name": "火盆 4",
+      "position": [-4.95, 1.24, 1.148],
+      "color": [1, 0.325, 0.063],
+      "intensity": 2.4,
+      "radius": 4.65,
+      "castsShadow": true, "marker": "flame",
+      "flicker": true
+    },
+    {"name": "廊柱 1", "position": [-9.25, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 2", "position": [-9.25, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 3", "position": [-5.75, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 4", "position": [-5.75, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 5", "position": [-2.25, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 6", "position": [-2.25, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 7", "position": [1.25, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 8", "position": [1.25, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 9", "position": [4.75, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 10", "position": [4.75, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 11", "position": [8.25, 2.6, -3.14], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "廊柱 12", "position": [8.25, 2.6, 2.56], "color": [1, 0.49, 0.15], "intensity": 1.1, "radius": 3.85, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 1", "position": [-9.25, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 2", "position": [-9.25, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 3", "position": [-5.75, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 4", "position": [-5.75, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 5", "position": [-2.25, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 6", "position": [-2.25, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 7", "position": [1.25, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 8", "position": [1.25, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 9", "position": [4.75, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 10", "position": [4.75, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 11", "position": [8.25, 5.73, -2.87], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"},
+    {"name": "上层 12", "position": [8.25, 5.73, 2.29], "color": [0.15, 0.48, 1], "intensity": 1.1, "radius": 4.6, "castsShadow": false, "marker": "hidden"}
+  ],
+  "generator": {
+    "type": "swarm",
+    "power": 0.16
+  },
+  "duration": 5.5,
+  "tour": [
+    {
+      "at": 0,
+      "eye": [8.65, 1.28, 0.21],
+      "look": [-2.15, 2.14, -0.62],
+      "fov": 59
+    },
+    {
+      "at": 5.5,
+      "eye": [4, 2.31, -0.64],
+      "look": [-2.15, 4.54, -0.09],
+      "fov": 65
+    }
+  ]
+}
