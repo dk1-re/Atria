@@ -1,0 +1,38 @@
+#include "common.glsl"
+#include "packing.glsl"
+layout(binding=0) uniform sampler2D inputMap;
+layout(binding=1) uniform sampler2D guideMap;
+layout(binding=2) uniform sampler2D normalRough;
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0,rgba16f) writeonly uniform image2D target;
+uniform int uStride,uAxis;
+ivec2 pixel(ivec2 p){return min(p*uStride+uStride/2,ivec2(uViewport)-1);}
+vec3 viewAt(ivec2 p,float d){return viewPosition((vec2(pixel(p))+.5)/uViewport,d);}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),size=textureSize(inputMap,0);
+    if(any(greaterThanEqual(p,size)))return;
+    vec4 center=texelFetch(inputMap,p,0);
+    if(center.a==0.){imageStore(target,p,center);return;}
+    vec4 g=texelFetch(guideMap,p,0);
+    vec4 r=texelFetch(normalRough,pixel(p),0);
+    uvec2 code=uvec2(round(r.xy*65535.));
+    float rough=uPacked?float(((code.x&15u)<<4u)|(code.y&15u))/255.:r.w;
+    float range=abs(center.w);
+    float sigma=clamp(rough*rough*float(size.y)*.135*range/(range+g.w),.44,2.45);
+    vec3 point=viewAt(p,g.w);
+    vec3 normal=mat3(uView)*g.xyz;
+    vec3 sum=center.rgb;
+    float count=1.;
+    for(int i=-4;i<=4;i++){
+        if(i==0)continue;
+        ivec2 q=clamp(p+(uAxis==0?ivec2(i,0):ivec2(0,i)),ivec2(0),size-1);
+        vec4 s=texelFetch(guideMap,q,0);
+        float plane=abs(dot(viewAt(q,s.w)-point,normal));
+        float w=(1.-smoothstep(.0015,.012,plane/max(.65,g.w)))*smoothstep(.86,.996,dot(s.xyz,g.xyz));
+        vec4 sampleValue=texelFetch(inputMap,q,0);
+        if(sampleValue.w==0.)continue;
+        w*=exp(-.5*float(i*i)/(sigma*sigma));
+        sum+=w*sampleValue.rgb;count+=w;
+    }
+    imageStore(target,p,vec4(sum/count,center.a));
+}

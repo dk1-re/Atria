@@ -1,0 +1,38 @@
+#include "ray_surface.glsl"
+layout(binding=2) uniform sampler2D filterMap;
+layout(binding=3) uniform sampler2D guideMap;
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0,rgba16f) writeonly uniform image2D rayLight;
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,ivec2(uViewport))))return;
+    float d=texelFetch(depthMap,p,0).r;
+    vec4 outValue=vec4(0);
+    if(d<1.){
+        if(uStride==1){
+            outValue=vec4(texelFetch(filterMap,p,0).xyz,1.);
+        }else{
+            vec2 pc=toGrid((vec2(p)+.5)/uViewport);
+            ivec2 base=ivec2(floor(pc)),size=textureSize(guideMap,0);
+            vec2 f=fract(pc);float z=linearZ(d);
+            vec3 n=geometryAt(p);
+            vec3 localNormal=mat3(uView)*n;
+            vec3 position=viewPosition((vec2(p)+.5)/uViewport,z);
+            for(int j=0;j<2;++j)for(int i=0;i<2;++i){
+                ivec2 q=clamp(base+ivec2(i,j),ivec2(0),size-1);
+                vec4 g=texelFetch(guideMap,q,0);
+                float w=(i==0?1.-f.x:f.x)*(j==0?1.-f.y:f.y);
+                w*=smoothstep(.71,.95,dot(n,g.xyz));
+                // The same receding plane may span a large range of z. Reject
+                // by distance to its tangent plane instead of by raw z.
+                vec3 from=viewPosition((vec2(sourcePixel(q))+.5)/uViewport,g.w);
+                w*=1.-smoothstep(.0015,.012,abs(dot(from-position,localNormal))/max(.65,z));
+                outValue+=w*vec4(texelFetch(filterMap,q,0).xyz,1.);
+            }
+            outValue.xyz/=max(.0001,outValue.w);
+        }
+    }
+    // Alpha is the surviving footprint. Blending falls back to the shadow
+    // map on thin foreground edges with no corresponding low-res receiver.
+    imageStore(rayLight,p,outValue);
+}

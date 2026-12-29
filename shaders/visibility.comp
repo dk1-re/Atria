@@ -1,0 +1,64 @@
+#include "draw_stream.glsl"
+layout(local_size_x=64) in;
+struct Command {uint count,instances,first;int baseVertex;uint baseInstance;};
+layout(std430,binding=1) writeonly buffer DrawCommands { Command commands[]; };
+layout(std430,binding=2) buffer CandidatesState { uint state[]; };
+layout(binding=0) uniform sampler2D depthChain;
+uniform mat4 uVP;
+uniform int uCount,uLevels;
+uniform bool uColor;
+bool visible(mat4 clip,vec3 lo,vec3 hi){
+    mat4 rows=transpose(clip);
+    for(int i=0;i<3;++i)for(int side=-1;side<=1;side+=2){
+        vec4 plane=rows[3]+rows[i]*float(side);
+        vec3 p=mix(lo,hi,greaterThanEqual(plane.xyz,vec3(0.)));
+        if(dot(plane.xyz,p)+plane.w<-.001)return false;
+    }
+    return true;
+}
+bool hidden(mat4 clip,vec3 lo,vec3 hi){
+    // The prepass already contains the complete frustum-visible scene.
+    // Boxes crossing the eye/near plane cannot be bounded by perspective division.
+    vec2 minimum=vec2(1.),maximum=vec2(0.);
+    float nearest=1.;
+    for(int i=0;i<8;i++){
+        vec3 p=vec3((i&1)!=0?hi.x:lo.x,(i&2)!=0?hi.y:lo.y,(i&4)!=0?hi.z:lo.z);
+        vec4 q=clip*vec4(p,1.);
+        if(q.w<=.0001||q.z<=-q.w||any(isnan(q))||any(isinf(q)))return false;
+        vec3 a=.5+.5*q.xyz/q.w;
+        minimum=min(minimum,a.xy);maximum=max(maximum,a.xy);
+        nearest=min(nearest,a.z);
+    }
+    vec2 viewport=vec2(textureSize(depthChain,0));
+    minimum=clamp(minimum-1.5/viewport,0.,1.);
+    maximum=clamp(maximum+1.5/viewport,0.,1.);
+    if(any(greaterThanEqual(minimum,maximum)))return false;
+    vec2 width=(maximum-minimum)*viewport;
+    int level=clamp(int(floor(log2(max(1.,max(width.x,width.y))))),0,uLevels-1);
+    ivec2 extent=textureSize(depthChain,level);
+    ivec2 low=clamp(ivec2(floor(minimum*vec2(extent))),ivec2(0),extent-1);
+    ivec2 high=clamp(ivec2(floor(maximum*vec2(extent))),ivec2(0),extent-1);
+    // Every overlapped cell must entirely precede the nearest possible corner.
+    // Sky, incomplete MSAA coverage, equal Z, and depth uncertainty all keep it.
+    for(int y=low.y;y<=high.y;y++)for(int x=low.x;x<=high.x;x++){
+        float farthest=texelFetch(depthChain,ivec2(x,y),level).g;
+        if(nearest<=farthest+.000003)return false;
+    }
+    return true;
+}
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=uint(uCount))return;
+    mat4 clip=uVP*packets[i].world;
+    vec3 lo=packets[i].low.xyz,hi=packets[i].high.xyz;
+    uvec4 m=packets[i].draw;
+    uint flag;
+    if(!uColor)flag=visible(clip,lo,hi)?1u:0u;
+    else {
+        flag=state[i];
+        if(flag==1u&&uLevels>0&&hidden(clip,lo,hi))flag=2u;
+    }
+    state[i]=flag;
+    uint at=uColor?uint(uCount)+m.w:i;
+    commands[at]=Command(m.x,uint(flag==1u),m.y,0,i);
+}

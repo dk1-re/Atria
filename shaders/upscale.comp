@@ -1,0 +1,102 @@
+// 2x single-image super-resolution in display space. The 4 phases are
+// ordered by increasing x, then y, in native bottom-left texture coordinates.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D lowImage;
+layout(binding=0,rgba8) writeonly uniform image2D result;
+#ifdef REFERENCE_MLP
+layout(std430,binding=3) readonly buffer Parameters { vec4 w[]; };
+#else
+layout(std140,binding=3) uniform Parameters { vec4 w[357]; };
+#endif
+uniform int uMode;
+const vec3 luma=vec3(.25,.5,.25);
+vec3 pixel(ivec2 p){
+    return texelFetch(lowImage,clamp(p,ivec2(0),textureSize(lowImage,0)-1),0).rgb;
+}
+vec4 leaky(vec4 x){return max(x,x*.125);}
+vec4 predict(ivec2 p){
+    float center=dot(pixel(p),luma);
+    float x[25],energy=0.;
+    for(int i=0;i<25;++i){
+        float d=dot(pixel(p+ivec2(i%5-2,i/5-2)),luma)-center;
+        x[i]=d;energy+=d*d;
+    }
+    float scale=sqrt(energy/25.+.000625);
+    // The training distribution contains many flat patches. Constant areas
+    // must stay constant even in very dark skies.
+    if(energy<1.e-8)return vec4(center);
+#ifdef REFERENCE_MLP
+    vec4 a[8],b[4];
+    for(int j=0;j<8;++j)a[j]=w[200+j];
+    for(int i=0;i<25;++i){
+        float feature=i==12?center*2.-1.:x[i]/scale;
+        for(int j=0;j<8;++j)a[j]+=feature*w[i*8+j];
+    }
+    for(int j=0;j<4;++j)b[j]=w[336+j];
+    for(int i=0;i<8;++i){
+        vec4 v=leaky(a[i]);
+        for(int k=0;k<4;++k)for(int j=0;j<4;++j)b[j]+=v[k]*w[208+i*16+k*4+j];
+    }
+    vec4 y=w[356];
+    for(int i=0;i<4;++i){
+        vec4 v=leaky(b[i]);
+        for(int k=0;k<4;++k)y+=v[k]*w[340+i*4+k];
+    }
+#else
+    // Fixed tensor dimensions let the compiler keep all accumulators in
+    // registers. All increments are in the same order as the CPU reference.
+    vec4 a[8],b[4];
+    for(int j=0;j<8;++j)a[j]=w[200+j];
+#define FIRST(I) { float val=I==12?center*2.-1.:x[I]/scale; \
+        a[0]+=val*w[I*8+0]; a[1]+=val*w[I*8+1]; \
+        a[2]+=val*w[I*8+2]; a[3]+=val*w[I*8+3]; \
+        a[4]+=val*w[I*8+4]; a[5]+=val*w[I*8+5]; \
+        a[6]+=val*w[I*8+6]; a[7]+=val*w[I*8+7]; }
+
+    FIRST(0) FIRST(1) FIRST(2) FIRST(3) FIRST(4)
+    FIRST(5) FIRST(6) FIRST(7) FIRST(8) FIRST(9)
+    FIRST(10) FIRST(11) FIRST(12) FIRST(13) FIRST(14)
+    FIRST(15) FIRST(16) FIRST(17) FIRST(18) FIRST(19)
+    FIRST(20) FIRST(21) FIRST(22) FIRST(23) FIRST(24)
+#undef FIRST
+    for(int j=0;j<4;++j)b[j]=w[336+j];
+#define SECOND(I,K) { float val=v[K]; \
+        b[0]+=val*w[208+I*16+K*4];   b[1]+=val*w[209+I*16+K*4]; \
+        b[2]+=val*w[210+I*16+K*4];   b[3]+=val*w[211+I*16+K*4]; }
+#define ROW(I) { vec4 v=leaky(a[I]); SECOND(I,0) SECOND(I,1) SECOND(I,2) SECOND(I,3) }
+    ROW(0) ROW(1) ROW(2) ROW(3) ROW(4) ROW(5) ROW(6) ROW(7)
+#undef ROW
+#undef SECOND
+    vec4 y=w[356];
+#define LAST(I) { vec4 v=leaky(b[I]); \
+        y+=v.x*w[340+I*4]; y+=v.y*w[341+I*4]; y+=v.z*w[342+I*4]; y+=v.w*w[343+I*4]; }
+    LAST(0) LAST(1) LAST(2) LAST(3)
+#undef LAST
+#endif
+    return clamp(center+y*scale,0.,1.);
+}
+vec4 cubic(float x){
+    float x2=x*x,x3=x2*x;
+    return .5*vec4(-x+2.*x2-x3,2.-5.*x2+3.*x3,x+4.*x2-3.*x3,-x2+x3);
+}
+vec3 catmullRom(vec2 pos){
+    ivec2 base=ivec2(floor(pos));
+    vec4 cx=cubic(fract(pos.x)),cy=cubic(fract(pos.y));
+    vec3 c=vec3(0);
+    for(int y=0;y<4;++y)for(int x=0;x<4;++x)c+=pixel(base+ivec2(x-1,y-1))*(cx[x]*cy[y]);
+    return c;
+}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,textureSize(lowImage,0))))return;
+    vec4 prediction=vec4(0);
+    if(uMode==3)prediction=predict(p);
+    for(int i=0;i<4;++i){
+        ivec2 dst=p*2+ivec2(i&1,i>>1);
+        if(any(greaterThanEqual(dst,imageSize(result))))continue;
+        vec2 pos=(vec2(dst)+.5)*.5;
+        vec3 c=uMode==2?catmullRom(pos-.5):textureLod(lowImage,pos/vec2(textureSize(lowImage,0)),0.).rgb;
+        if(uMode==3)c+=prediction[i]-dot(c,luma);
+        imageStore(result,dst,vec4(clamp(c,0.,1.),1.));
+    }
+}

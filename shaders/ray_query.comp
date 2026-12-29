@@ -1,0 +1,19 @@
+#include "ray_bvh.glsl"
+#include "ray_closest.glsl"
+layout(local_size_x=64) in;
+struct TestRay {vec4 p,d;};
+layout(std430,binding=5) readonly buffer Tests { TestRay rays[]; };
+layout(std430,binding=6) writeonly buffer Hits { uint hits[]; };
+uniform int uCount;
+uniform bool uDistanceTest;
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=uint(uCount))return;
+    TestRay r=rays[i];
+    if(uDistanceTest){
+        Closest h=traceClosest(r.p.xyz,r.d.xyz,uint(r.d.w),r.p.w);
+        hits[i]=floatBitsToUint(h.face<0?-1.:h.uvDistance.z);
+        return;
+    }
+    hits[i]=occluded(r.p.xyz,r.d.xyz,r.p.w,uint(r.d.w))?1u:0u;
+}

@@ -1,0 +1,50 @@
+#include "common.glsl"
+#define WRITE_BOUNDS
+#include "grid.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+#ifdef MULTISAMPLE
+layout(binding=0) uniform sampler2DMS cameraZ;
+#else
+layout(binding=0) uniform sampler2D cameraZ;
+#endif
+// One workgroup owns the entire depth column. Contention is local to this
+// 24 x 15 screen partition. Bounds are overwritten even if no fragment hits.
+shared uint minZ[GRID_Z],maxZ[GRID_Z],minX[GRID_Z],maxX[GRID_Z],minY[GRID_Z],maxY[GRID_Z];
+void addPoint(ivec2 p,float d) {
+    if(d>=1.)return;
+    float z=linearZ(d);
+    uint k=clusterAt((vec2(p)+.5)/uViewport,z).z;
+    atomicMin(minZ[k],floatBitsToUint(d));atomicMax(maxZ[k],floatBitsToUint(d));
+    atomicMin(minX[k],uint(p.x));atomicMax(maxX[k],uint(p.x));
+    atomicMin(minY[k],uint(p.y));atomicMax(maxY[k],uint(p.y));
+}
+void main(){
+    uint lane=gl_LocalInvocationIndex;
+    if(lane<grid.z) {
+        minZ[lane]=minX[lane]=minY[lane]=0xffffffffu;
+        maxZ[lane]=maxX[lane]=maxY[lane]=0u;
+    }
+    barrier();
+    ivec2 g=ivec2(grid.xy),tile=ivec2(gl_WorkGroupID.xy);
+    ivec2 low=(tile*2*ivec2(uViewport)+g-1)/(2*g);
+    ivec2 high=((tile+1)*2*ivec2(uViewport)+g-1)/(2*g);
+    for(int y=low.y+int(gl_LocalInvocationID.y);y<high.y;y+=8)
+    for(int x=low.x+int(gl_LocalInvocationID.x);x<high.x;x+=8) {
+        ivec2 pixel=ivec2(x,y);
+#ifdef MULTISAMPLE
+        for(int i=0;i<textureSamples(cameraZ);i++)addPoint(pixel,texelFetch(cameraZ,pixel,i).r);
+#else
+        addPoint(pixel,texelFetch(cameraZ,pixel,0).r);
+#endif
+    }
+    barrier();
+    if(lane>=grid.z)return;
+    uint id=flatID(uvec3(gl_WorkGroupID.xy,lane));
+    if(minZ[lane]>maxZ[lane]){
+        spans[id].low=vec4(1.);spans[id].high=vec4(0.);return;
+    }
+    float a=linearZ(max(0.,uintBitsToFloat(minZ[lane])-.0000008));
+    float b=linearZ(min(1.,uintBitsToFloat(maxZ[lane])+.0000008));
+    spans[id].low=vec4(minX[lane],minY[lane],max(0.,a-.0003),1.);
+    spans[id].high=vec4(maxX[lane]+1u,maxY[lane]+1u,b+.0003,1.);
+}

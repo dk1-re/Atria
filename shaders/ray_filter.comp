@@ -1,0 +1,103 @@
+// The training and inference paths share the identical feature code.
+// No clean shadow value is available while these descriptors are generated.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D samples;
+layout(binding=1) uniform sampler2D geometry;
+layout(binding=0,rgba16f) writeonly uniform image2D outputMap;
+#ifdef REFERENCE_MLP
+layout(std430,binding=3) readonly buffer Network { vec4 weights[]; };
+#else
+layout(std140,binding=3) uniform Network { vec4 weights[105]; };
+#endif
+layout(std430,binding=4) writeonly buffer Capture { vec4 features[]; };
+uniform int uFilter;
+uniform bool uCapture;
+uniform vec3 uSun;
+uniform float uSpread;
+vec4 leaky(vec4 v){return max(v*.125,v);}
+float predict(vec4 x[4]){
+    vec4 a[4],b[2];
+    for(int i=0;i<4;++i)a[i]=weights[64+i];
+    for(int i=0;i<4;++i)for(int k=0;k<4;++k)
+        for(int j=0;j<4;++j)a[j]+=x[i][k]*weights[i*16+k*4+j];
+    b[0]=weights[100];b[1]=weights[101];
+    for(int i=0;i<4;++i){
+        vec4 v=leaky(a[i]);
+        for(int k=0;k<4;++k)for(int j=0;j<2;++j)b[j]+=v[k]*weights[68+i*8+k*2+j];
+    }
+    float error=weights[104].x+dot(leaky(b[0]),weights[102])+dot(leaky(b[1]),weights[103]);
+    float support=clamp(x[2].x*16.,1.,16.);
+    return clamp(.62*x[0].y+.38*x[0].w+error*inversesqrt(support),0.,1.);
+}
+#ifndef REFERENCE_MLP
+// Check all 25 history values, including pixels that geometry rejection
+// might drop. Nine overlapping 2x2 gathers cover the clamped 5x5 footprint.
+// A uniform superset guarantees a constant learned output.
+bool flatPatch(ivec2 p,ivec2 extent,float expected){
+    vec2 uv=vec2(p)/vec2(extent);
+    vec4 v=vec4(expected);
+#define COVER(I,J) all(equal(textureGatherOffset(samples,uv,ivec2(I,J),1),v))
+    return COVER(-1,-1)&&COVER(1,-1)&&COVER(2,-1)&&
+           COVER(-1,1)&&COVER(1,1)&&COVER(2,1)&&
+           COVER(-1,2)&&COVER(1,2)&&COVER(2,2);
+#undef COVER
+}
+#endif
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),size=textureSize(samples,0);
+    if(any(greaterThanEqual(p,size)))return;
+    vec4 center=texelFetch(samples,p,0),guide=texelFetch(geometry,p,0);
+#ifndef REFERENCE_MLP
+    if(!uCapture&&uFilter==4&&(center.y==0.||center.y==1.)&&flatPatch(p,size,center.y)){
+        imageStore(outputMap,p,vec4(center.xy,min(1.,center.z/16.),center.w));return;
+    }
+#endif
+    float filtered=uFilter==1?center.x:center.y;
+    if(guide.w>0.&&(uCapture||uFilter==2||uFilter>=4)){
+        vec3 close=vec3(0),wide=vec3(0);
+        vec2 slope=vec2(0);
+        float m2=0.,lo=1.,hi=0.,stability=0.;
+        for(int j=-2;j<=2;++j)for(int i=-2;i<=2;++i){
+            ivec2 q=clamp(p+ivec2(i,j),ivec2(0),size-1);
+            vec4 g=texelFetch(geometry,q,0);
+            if(g.w<=0.)continue;
+            float w=smoothstep(.78,.976,dot(g.xyz,guide.xyz));
+            w*=1.-smoothstep(.003,.033,abs(g.w-guide.w)/max(.8,guide.w));
+            if(w<.005)continue;
+            w*=float((3-abs(i))*(3-abs(j)));
+            vec2 s=texelFetch(samples,q,0).xy;
+            wide+=vec3(s,1.)*w;
+            slope+=(s.y-center.y)*vec2(i,j)*w;
+            m2+=s.y*s.y*w;
+            lo=min(lo,s.y);hi=max(hi,s.y);
+            stability+=abs(s.x-s.y)*w;
+            if(max(abs(i),abs(j))<=1)close+=vec3(s,1.)*w;
+        }
+        // Centre is valid and contributes nine, even at the screen border.
+        close.xy/=max(close.z,.001);wide.xy/=max(wide.z,.001);
+        float deviation=sqrt(max(0.,m2/max(.001,wide.z)-wide.y*wide.y));
+        vec4 x[4];
+        x[0]=vec4(center.xy,close.xy);
+        x[1]=vec4(wide.xy,lo,hi);
+        x[2]=vec4(min(center.z/16.,1.),wide.z/81.,length(slope)/max(.001,wide.z),deviation);
+        x[3]=vec4(stability/max(.001,wide.z),center.w,max(0.,dot(guide.xyz,uSun)),uSpread*4.);
+        if(uCapture){
+            int i=(p.x+p.y*size.x)*4;
+            for(int j=0;j<4;++j)features[i+j]=x[j];
+        }
+        if(uFilter==2)filtered=clamp(wide.x,0.,1.);
+        if(uFilter==5)filtered=clamp(close.y,0.,1.);
+        if(uFilter==4){
+#ifdef REFERENCE_MLP
+            filtered=predict(x);
+            // Preserve uniform fully lit and umbra regions exactly.
+            if(lo==hi&&(lo==0.||hi==1.))filtered=lo;
+#else
+            // The reference overwrites the network result for these pixels.
+            if(lo==hi&&(lo==0.||hi==1.))filtered=lo;
+            else filtered=predict(x);
+#endif
+        }
+    }
+    imageStore(outputMap,p,vec4(center.x,filtered,min(1.,center.z/16.),center.w));
+}

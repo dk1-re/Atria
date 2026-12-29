@@ -1,0 +1,35 @@
+layout(local_size_x=8,local_size_y=8) in;
+#ifdef MULTISAMPLE
+layout(binding=0) uniform sampler2DMS sourceZ;
+#else
+layout(binding=0) uniform sampler2D sourceZ;
+#endif
+layout(rg32f,binding=0) readonly uniform image2D prior;
+layout(rg32f,binding=1) writeonly uniform image2D target;
+uniform int uLevel;
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),dst=imageSize(target);
+    if(any(greaterThanEqual(p,dst)))return;
+    if(uLevel==0){
+        float d=texelFetch(sourceZ,p,0).r;
+        vec2 z=vec2(d);
+#ifdef MULTISAMPLE
+        for(int s=1;s<textureSamples(sourceZ);s++){
+            float other=texelFetch(sourceZ,p,s).r;
+            z=vec2(min(z.x,other),max(z.y,other));
+        }
+#endif
+        imageStore(target,p,vec4(z,0.,0.));
+        return;
+    }
+    // Cover every texel with nonzero overlap in normalized coordinates.
+    // For odd dimensions two adjacent parents can share a child.
+    ivec2 src=imageSize(prior);
+    ivec2 low=p*src/dst,high=((p+1)*src+dst-1)/dst;
+    vec2 bounds=vec2(1.,0.);
+    for(int y=low.y;y<high.y;y++)for(int x=low.x;x<high.x;x++){
+        vec2 d=imageLoad(prior,ivec2(x,y)).rg;
+        bounds=vec2(min(bounds.x,d.x),max(bounds.y,d.y));
+    }
+    imageStore(target,p,vec4(bounds,0.,0.));
+}

@@ -1,0 +1,31 @@
+// Readback for offline tests only. Preserve each half-float component of the
+// multisample HDR buffer before the hardware blit can conceal a sample swap.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform usampler2DMS ownerMap;
+layout(binding=1) uniform sampler2DMS depthMap;
+layout(binding=2) uniform sampler2DMS litMap;
+layout(binding=3) uniform sampler2DMS materialMap;
+layout(std430,binding=3) writeonly buffer Results {uvec4 records[];};
+uniform int uY,uLayout;
+void main(){
+    ivec2 local=ivec2(gl_GlobalInvocationID.xy);
+    ivec2 xy=local+ivec2(0,uY);
+    ivec2 size=textureSize(ownerMap);
+    if(any(greaterThanEqual(xy,size)))return;
+    int base=4*(local.y*size.x+local.x);
+    for(int lane=0;lane<4;++lane) {
+        uint owner=texelFetch(ownerMap,xy,lane).r;
+        float z=texelFetch(depthMap,xy,lane).r;
+        vec3 rgb=texelFetch(litMap,xy,lane).rgb;
+        bool valid=(owner!=0u)==(z<1.)&&z>=0.&&z<=1.&&!any(isnan(rgb))&&!any(isinf(rgb));
+        if(uLayout!=0){
+            vec4 n=texelFetch(materialMap,xy,lane);
+            uvec2 code=uvec2(round(clamp(n.xy,0.,1.)*65535.));
+            uint rough=((code.x&15u)<<4u)|(code.y&15u);
+            bool written=uLayout==1?(abs(dot(n.xyz,n.xyz)-1.)<.004&&n.w>=.059):rough>=15u;
+            valid=valid&&(owner!=0u?written:all(equal(n.xy,vec2(0.))));
+        }
+        records[base+lane]=uvec4(owner,floatBitsToUint(z),packHalf2x16(rgb.rg),
+                                 packHalf2x16(vec2(rgb.b,valid?0.:1.)));
+    }
+}

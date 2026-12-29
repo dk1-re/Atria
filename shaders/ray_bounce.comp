@@ -1,0 +1,113 @@
+#include "common.glsl"
+#include "decode.glsl"
+#include "ray_bvh.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D depthMap;
+layout(binding=1) uniform sampler2D geoMap;
+layout(binding=3) uniform usampler2D ownerMap;
+layout(binding=4) uniform sampler2D albedoMetal;
+layout(binding=5) uniform samplerCube environmentMap;
+layout(binding=6) uniform samplerCube irradiance;
+layout(binding=7) uniform sampler2DArray atlas;
+layout(binding=8) uniform sampler2DShadow sunDepth;
+layout(binding=9) uniform sampler2D normalMap;
+layout(binding=10) uniform sampler2D emission;
+layout(binding=11) uniform sampler2D opaqueFrame;
+layout(binding=0,rgba16f) writeonly uniform image2D radiance;
+layout(binding=1,rgba16f) writeonly uniform image2D guide;
+struct Metadata {uvec4 texcoord,normal;};
+struct SurfaceInfo {vec4 baseMetal,emitRough;uvec4 maps;};
+layout(std430,binding=5) readonly buffer Details { Metadata detail[]; };
+layout(std430,binding=6) readonly buffer Materials { SurfaceInfo materials[]; };
+layout(std430,binding=7) readonly buffer Tints { vec4 tints[]; };
+uniform int uStride;
+uniform mat4 uSunVP;
+uniform vec3 uSun,uSunColor,uIndirect;
+uniform float uAmbient;
+uniform bool uShadows;
+
+#include "ray_closest.glsl"
+vec3 readMap(uint layer,vec2 uv,float level){
+    if(layer==0xffffffffu)return vec3(1.);
+    vec3 value=textureLod(atlas,vec3(uv,float(layer&0x7fffffffu)),level).rgb;
+    if((layer&0x80000000u)!=0u)
+        value=mix(value/12.92,pow((value+.055)/1.055,vec3(2.4)),greaterThan(value,vec3(.04045)));
+    return value;
+}
+vec3 unpackNormal(uint xy){return decodeNormal(unpackSnorm2x16(xy)*.5+.5);}
+float sunAt(vec3 p,vec3 n){
+    if(!uShadows)return 1.;
+    vec3 d=(uSunVP*vec4(p+.006*n,1.)).xyz*.5+.5;
+    if(any(lessThan(d,vec3(0)))||any(greaterThan(d,vec3(1))))return 1.;
+    return textureLod(sunDepth,vec3(d.xy,d.z-.00025),0.);
+}
+// The primary lighting buffer can supply exact visible hits. For a point
+// outside the view, reconstruct its material at the barycentric coordinates
+// and shade a single bounce with the sun, shadow map, IBL and emission.
+vec4 incoming(Closest h,vec3 o,vec3 d,float rough){
+    Obj object=objects[h.instance];
+    vec3 point=o+d*h.uvDistance.z;
+    vec4 clip=uVP*vec4(point,1.);
+    vec2 screen=clip.xy/max(clip.w,.0001)*.5+.5;
+    bool inView=clip.w>0.&&all(lessThan(abs(clip.xyz),vec3(clip.w)));
+    float footprint=max(1.,rough*rough*min(32.,h.uvDistance.z*7.));
+    if(inView){
+        ivec2 px=clamp(ivec2(screen*uViewport),ivec2(0),ivec2(uViewport)-1);
+        float delta=abs(linearZ(texelFetch(depthMap,px,0).r)-clip.w);
+        uint token=object.range.z+uint(faces[h.face].p.w);
+        if(delta<max(.005,clip.w*.0015)||texelFetch(ownerMap,px,0).r==token)
+            return vec4(textureLod(opaqueFrame,screen,log2(footprint)).rgb,1.);
+    }
+    Metadata m=detail[h.face];
+    SurfaceInfo s=materials[m.texcoord.w];
+    vec3 w=vec3(1.-h.uvDistance.x-h.uvDistance.y,h.uvDistance.xy);
+    vec2 uv=unpackHalf2x16(m.texcoord.x)*w.x+unpackHalf2x16(m.texcoord.y)*w.y+unpackHalf2x16(m.texcoord.z)*w.z;
+    vec3 n=unpackNormal(m.normal.x)*w.x+unpackNormal(m.normal.y)*w.y+unpackNormal(m.normal.z)*w.z;
+    n=normalize(transpose(mat3(object.toLocal))*n);
+    if(dot(n,d)>0.)n=-n;
+    float level=.67*log2(footprint);
+    vec3 tint=tints[object.range.w&0x7fffffffu].rgb;
+    vec3 albedo=s.baseMetal.xyz*tint*readMap(s.maps.x,uv,level);
+    vec3 emit=s.emitRough.xyz*tint*readMap(s.maps.y,uv,level);
+    vec3 mr=readMap(s.maps.z,uv,level);
+    float metal=mr.b*s.baseMetal.a,materialRough=clamp(s.emitRough.w*mr.g,.06,1.);
+    vec3 diffuse=albedo*(1.-metal);
+    vec3 fresnel=mix(vec3(.04),albedo,metal);
+    float nv=sat(dot(-d,n)),nl=sat(dot(n,uSun));
+    fresnel+=(1.-fresnel)*pow(1.-nv,5.);
+    vec3 lit=textureLod(irradiance,n,0.).rgb*diffuse*(1.-fresnel);
+    lit+=textureLod(environmentMap,reflect(d,n),materialRough*7.).rgb*fresnel;
+    vec3 halfDir=uSun-d;
+    float spec=pow(sat(dot(n,halfDir)*inversesqrt(max(.00001,dot(halfDir,halfDir)))),mix(80.,4.,materialRough));
+    vec3 direct=(diffuse/PI+spec*fresnel)*uSunColor*nl*sunAt(point,n);
+    return vec4(max(vec3(0),lit*uAmbient*uIndirect+emit+direct),inView?.5:-1.);
+}
+void main(){
+    ivec2 q=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(q,imageSize(radiance))))return;
+    ivec2 p=min(q*uStride+uStride/2,ivec2(uViewport)-1);
+    vec2 uv=(vec2(p)+.5)/uViewport;
+    float depth=texelFetch(depthMap,p,0).r;
+    vec4 value=vec4(0),surface=vec4(0);
+    if(depth<1.){
+        vec3 base,n,geo;float rough,ao,fade;
+        decodeSurface(texelFetch(albedoMetal,p,0),texelFetch(normalMap,p,0),texelFetch(emission,p,0),
+                      texelFetch(geoMap,p,0),base,n,geo,rough,ao,fade);
+        float z=linearZ(depth);
+        vec3 view=viewPosition(uv,z);
+        vec3 cameraRay=transpose(mat3(uView))*view;
+        vec3 d=reflect(normalize(cameraRay),n);
+        if(rough<.68&&dot(d,geo)>.002){
+            surface=vec4(n,z);
+            vec3 world=uEye+cameraRay+geo*max(.00065,.00015*z);
+            Closest h=traceClosest(world,d,texelFetch(ownerMap,p,0).r,min(2048.,max(32.,2.*uClip.y)));
+            if(h.face>=0){
+                value=incoming(h,world,d,rough);
+                value.a=sign(value.a)*h.uvDistance.z;
+                if(any(isnan(value))||any(isinf(value)))value=vec4(0.);
+            }
+        }
+    }
+    imageStore(guide,q,surface);
+    imageStore(radiance,q,clamp(value,vec4(0,0,0,-2048),vec4(500,500,500,2048)));
+}

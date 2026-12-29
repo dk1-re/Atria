@@ -1,0 +1,112 @@
+#include "ray_surface.glsl"
+#include "ray_bvh.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=3) uniform usampler2D ownerMap;
+layout(binding=4) uniform sampler2D lastSample;
+layout(binding=5) uniform sampler2D lastGeo;
+layout(binding=0,rgba16f) uniform image2D estimate;
+layout(binding=1,rgba16f) writeonly uniform image2D surface;
+uniform mat4 uOldVP;
+uniform float uSpread,uDistance;
+uniform int uSampleCount,uBase,uRefCount,uTimeIndex,uAge,uCap;
+
+uint hash32(uint a){
+    a^=a>>16u;a*=0x7feb352du;a^=a>>15u;a*=0x846ca68bu;return a^(a>>16u);
+}
+float random01(uint a){return float(hash32(a)>>8u)*(1./16777216.);}
+struct MovingReceiver {uvec4 range;mat4 toOldWorld;vec4 sphere;};
+layout(std430,binding=5) readonly buffer Moved { MovingReceiver receiver[]; };
+uniform int uReceivers;
+// Reproject the winning instance using its previous transform. Limit the
+// lifetime of old shadows wherever a moving caster's swept bound can occlude
+// the sun disk. Unaffected receivers retain a longer integration window.
+vec3 historyAt(vec3 world,vec3 normal,uint owner){
+    if(uAge==0)return vec3(0.);
+    int cap=uCap;
+    vec4 previous=vec4(world,1);
+    if(uReceivers>0){
+        int left=0,right=uReceivers;
+        while(left<right){
+            int i=(left+right)/2;
+            if(receiver[i].range.y<owner)left=i+1;
+            else right=i;
+        }
+        if(left<uReceivers&&owner>=receiver[left].range.x){
+            previous=receiver[left].toOldWorld*previous;
+            cap=4;
+        }
+        if(uReceivers>8)cap=4;
+        else for(int i=0;i<uReceivers;++i){
+            if(receiver[i].range.z==0u)continue;
+            vec4 sphere=receiver[i].sphere;
+            vec3 v=sphere.xyz-world;
+            float t=max(0.,dot(v,uSun));
+            vec3 lateral=v-t*uSun;
+            float r=sphere.w+t*uSpread;
+            if(dot(lateral,lateral)<r*r)cap=4;
+        }
+    }
+    vec4 old=uOldVP*previous;
+    if(old.w<=0.)return vec3(0.);
+    vec2 pc=toGrid(old.xy/old.w*.5+.5);
+    ivec2 start=ivec2(floor(pc)),extent=textureSize(lastGeo,0);
+    vec2 f=fract(pc);vec3 sum=vec3(0.);
+    for(int j=0;j<2;++j)for(int i=0;i<2;++i){
+        ivec2 p=start+ivec2(i,j);
+        if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,extent)))continue;
+        vec4 g=texelFetch(lastGeo,p,0);
+        float weight=(i==0?1.-f.x:f.x)*(j==0?1.-f.y:f.y);
+        if(g.w<=0.||dot(normal,g.xyz)<.89||abs(g.w-old.w)>max(.012,.017*old.w))continue;
+        sum+=vec3(texelFetch(lastSample,p,0).yz,1.)*weight;
+    }
+    if(sum.z<.18)return vec3(0.);
+    sum.xy/=sum.z;
+    // Ignore motion inconsistent with the reprojected footprint.
+    sum.y=min(sum.y*sum.z,float(cap-1));
+    return sum;
+}
+void main(){
+    ivec2 q=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(q,imageSize(estimate))))return;
+    ivec2 p=sourcePixel(q);
+    float depth=texelFetch(depthMap,p,0).r;
+    if(depth>=1.){
+        imageStore(estimate,q,vec4(float(max(1,uRefCount)),1.,0.,0.));
+        if(uRefCount==0)imageStore(surface,q,vec4(0.));
+        return;
+    }
+    vec3 n=geometryAt(p);
+    vec2 uv=(vec2(p)+.5)/uViewport;
+    float z=linearZ(depth);
+    vec3 world=uEye+transpose(mat3(uView))*viewPosition(uv,z);
+    uint owner=texelFetch(ownerMap,p,0).r;
+    vec3 origin=world+n*(.00038+z*.000064);
+    vec3 a=normalize(cross(uSun,abs(uSun.y)<.96?vec3(0,1,0):vec3(1,0,0)));
+    vec3 b=cross(uSun,a);
+    uint id=uint(q.x)+uint(q.y)*uint(imageSize(estimate).x);
+    vec2 shift=vec2(random01(id+7103u),random01(id+94707u));
+    float light=0.;
+    for(int j=0;j<uSampleCount;++j){
+        int index=uBase+j;
+        vec2 xi;
+        if(uRefCount>0){
+            xi=vec2((float(index)+.5)/float(uRefCount),fract(.61803399*float(index)+random01(id+813117u)));
+        }else{
+            int seq=(index+uTimeIndex*uSampleCount)%8192;
+            xi=fract(shift+(float(seq)+.5)*vec2(.754877666,.569840296));
+        }
+        float phase=xi.y*(2.*PI),radius=sqrt(xi.x)*uSpread;
+        vec3 dir=normalize(uSun+radius*(a*cos(phase)+b*sin(phase)));
+        if(dot(n,dir)>0.&&!occluded(origin,dir,uDistance,owner))light+=1.;
+    }
+    if(uRefCount>0){
+        float total=uBase==0?0.:imageLoad(estimate,q).r;
+        imageStore(estimate,q,vec4(total+light,0,0,0));return;
+    }
+    light/=float(uSampleCount);
+    vec3 old=historyAt(world,n,owner);
+    float age=old.y+1.;
+    float accumulated=mix(light,old.x,old.y/age);
+    imageStore(estimate,q,vec4(light,accumulated,age,old.z));
+    imageStore(surface,q,vec4(n,min(65504.,z)));
+}

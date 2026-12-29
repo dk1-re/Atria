@@ -1,0 +1,69 @@
+#include "common.glsl"
+#define WRITE_GRID
+#include "grid.glsl"
+#include "tile.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+#ifdef MULTISAMPLE
+layout(binding=0) uniform sampler2DMS zMap;
+#else
+layout(binding=0) uniform sampler2D zMap;
+#endif
+shared uint loBits,hiBits;
+shared uint visible[(MAX_LIGHTS+31)/32];
+void includeDepth(float d) {
+    if(d<1.) {
+        // Window depths are nonnegative. Their uint representations sort identically.
+        atomicMin(loBits,floatBitsToUint(d));
+        atomicMax(hiBits,floatBitsToUint(d));
+    }
+}
+void main(){
+    uint lane=gl_LocalInvocationIndex;
+    ivec2 tile=ivec2(gl_WorkGroupID.xy);
+    uint id=uint(tile.x+tileGrid().x*tile.y);
+    if(lane==0u){loBits=floatBitsToUint(1.);hiBits=0u;}
+    for(uint j=lane;j<uint(visible.length());j+=64u)visible[j]=0u;
+    barrier();
+    ivec2 first=tileBegin(tile),end=tileBegin(tile+1);
+    for(int y=first.y+int(gl_LocalInvocationID.y);y<end.y;y+=8)
+    for(int x=first.x+int(gl_LocalInvocationID.x);x<end.x;x+=8) {
+#ifdef MULTISAMPLE
+        for(int s=0;s<textureSamples(zMap);s++)includeDepth(texelFetch(zMap,ivec2(x,y),s).r);
+#else
+        includeDepth(texelFetch(zMap,ivec2(x,y),0).r);
+#endif
+    }
+    barrier();
+    if(loBits>hiBits) {
+        if(lane==0u){counts[id]=0u;intervals[id]=vec2(1.,0.);}
+        return;
+    }
+    // Expand by several D24 steps before linearising. A fragment outside this
+    // interval (e.g. centre extrapolation at an MSAA edge) uses all lights.
+    float z0=linearZ(max(0.,uintBitsToFloat(loBits)-.0000008));
+    float z1=linearZ(min(1.,uintBitsToFloat(hiBits)+.0000008));
+    vec2 band=vec2(max(0.,z0-.0003),z1+.0003);
+    if(lane==0u)intervals[id]=band;
+    vec2 low=(2.*vec2(first)/uViewport-1.-2.*uJitter)*uTanHalf;
+    vec2 high=(2.*vec2(end)/uViewport-1.-2.*uJitter)*uTanHalf;
+    vec2 lr=sqrt(1.+low*low),hr=sqrt(1.+high*high);
+    for(uint k=lane;k<uint(uLightCount);k+=64u) {
+        vec3 p=lights[k].view.xyz;
+        float r=lights[k].sphere.w+.0001,z=-p.z;
+        if(z+r<band.x||z-r>band.y)continue;
+        if(any(lessThan(p.xy,low*z-r*lr))||any(greaterThan(p.xy,high*z+r*hr)))continue;
+        atomicOr(visible[k>>5u],1u<<(k&31u));
+    }
+    barrier();
+    // An unordered atomic append changes summation order and rounding. Rank
+    // set bits by their original light index, then store the first 256 IDs.
+    uint prefix=0u;
+    uint words=(uint(uLightCount)+31u)/32u;
+    for(uint j=0u;j<min(words,lane);++j)prefix+=uint(bitCount(visible[j]));
+    if(lane==63u)counts[id]=prefix+uint(bitCount(visible[63]));
+    uint mask=visible[lane];
+    while(mask!=0u&&prefix<limit) {
+        lightIDs[id*limit+prefix]=lane*32u+uint(findLSB(mask));
+        prefix++;mask&=mask-1u;
+    }
+}

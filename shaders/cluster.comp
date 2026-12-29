@@ -1,0 +1,58 @@
+#include "common.glsl"
+#define WRITE_GRID
+#include "grid.glsl"
+// One invocation owns a cluster. Writers never share a counter or an index region.
+// A conservative bounding box may admit an extra light but must not lose a true hit.
+#ifdef COMPACT
+layout(local_size_x=64) in;
+#else
+layout(local_size_x=4,local_size_y=3,local_size_z=4) in;
+#endif
+void main() {
+#ifdef COMPACT
+    uint id=gl_GlobalInvocationID.x;
+    if(id>=min(total,uint(uSlots)))return;
+    uint logical=activeIDs[id];
+    uvec3 c=uvec3(logical%grid.x,(logical/grid.x)%grid.y,logical/(grid.x*grid.y));
+#else
+    uvec3 c=gl_GlobalInvocationID;
+    if(any(greaterThanEqual(c,grid))) return;
+    uint id=flatID(c);
+#endif
+#ifdef OCCUPIED
+    Span span=spans[id];
+    if(span.high.w<.5){counts[id]=0u;return;}
+    vec2 z=vec2(span.low.z,span.high.z);
+    vec2 low=((span.low.xy/uViewport-uJitter)*2.-1.)*uTanHalf;
+    vec2 high=((span.high.xy/uViewport-uJitter)*2.-1.)*uTanHalf;
+#else
+    vec2 z=cellPlanes(c.z);
+    vec2 low=((vec2(c.xy)/vec2(grid.xy)-uJitter)*2.-1.)*uTanHalf;
+    vec2 high=((vec2(c.xy+1u)/vec2(grid.xy)-uJitter)*2.-1.)*uTanHalf;
+#endif
+#ifdef PLANES
+    vec2 lowScale=sqrt(1.+low*low),highScale=sqrt(1.+high*high);
+#endif
+    vec3 lo=vec3(min(low*z.x,low*z.y),-z.y);
+    vec3 hi=vec3(max(high*z.x,high*z.y),-z.x);
+    uint count=0u;
+    for(uint i=0u;i<uint(uLightCount);i++){
+        vec3 p=lights[i].view.xyz;
+        vec3 delta=p-clamp(p,lo,hi);
+        float r=lights[i].sphere.w+.0001;
+        if(dot(delta,delta)<=r*r) {
+#ifdef PLANES
+            // Additional conservative side-plane tests remove false AABB hits.
+            if(any(lessThan(p.xy,low*(-p.z)-r*lowScale))||
+               any(greaterThan(p.xy,high*(-p.z)+r*highScale)))continue;
+#endif
+            if(count<limit) lightIDs[id*limit+count]=i;
+            count++;
+        }
+    }
+    // Keep the true count. If count > limit the fragment shader scans all lights.
+    counts[id]=count;
+#ifdef COMPACT
+    cellInfo[logical]=(count<<16u)|id;
+#endif
+}

@@ -1,0 +1,42 @@
+#include "common.glsl"
+#define BUILD_ACTIVE
+#include "grid.glsl"
+// Each column publishes a 64-bit occupancy mask. Only set bits request a
+// physical list. Allocation order is immaterial; light order within a list is fixed.
+layout(local_size_x=8,local_size_y=8) in;
+#ifdef MULTISAMPLE
+layout(binding=0) uniform sampler2DMS zMap;
+#else
+layout(binding=0) uniform sampler2D zMap;
+#endif
+shared uint flags[2];
+void mark(float depth) {
+    if(depth>=1.)return;
+    uint z=clusterAt(vec2(0.),linearZ(depth)).z;
+    atomicOr(flags[z>>5u],1u<<(z&31u));
+}
+void main(){
+    uint k=gl_LocalInvocationIndex;
+    if(k<2u)flags[k]=0u;
+    barrier();
+    ivec2 g=ivec2(grid.xy),xy=ivec2(gl_WorkGroupID.xy);
+    ivec2 low=(xy*2*ivec2(uViewport)+g-1)/(2*g);
+    ivec2 high=((xy+1)*2*ivec2(uViewport)+g-1)/(2*g);
+    for(int y=low.y+int(gl_LocalInvocationID.y);y<high.y;y+=8)
+    for(int x=low.x+int(gl_LocalInvocationID.x);x<high.x;x+=8) {
+#ifdef MULTISAMPLE
+        for(int i=0;i<textureSamples(zMap);i++)mark(texelFetch(zMap,ivec2(x,y),i).r);
+#else
+        mark(texelFetch(zMap,ivec2(x,y),0).r);
+#endif
+    }
+    barrier();
+    uint logical=flatID(uvec3(gl_WorkGroupID.xy,k));
+    // Empty, numerically mismatched or unallocated cells always scan all lights.
+    // Never read an old mapping left over from another frame.
+    cellInfo[logical]=0xffffffffu;
+    if((flags[k>>5u]&(1u<<(k&31u)))!=0u) {
+        uint slot=atomicAdd(total,1u);
+        if(slot<uint(uSlots))activeIDs[slot]=logical;
+    }
+}
