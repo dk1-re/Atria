@@ -1,0 +1,32 @@
+Atria 3.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 10 scenes; startup Orbit
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+static / raster | median GPU 16.7633 ms | P95 17.2882 ms | host incl. wait 17.7063 ms
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 201.614 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+static / shadows | median GPU 22.6974 ms | P95 24.7663 ms | host incl. wait 23.824 ms
+Reflected materials | 25 surfaces | 45 texture layers | 24122352 bytes
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 266.769 ms cold build
+static / balanced | median GPU 32.5918 ms | P95 35.6516 ms | host incl. wait 33.7724 ms
+static / quality | median GPU 68.8665 ms | P95 72.483 ms | host incl. wait 70.1763 ms
+Render target 640x360 samples=1
+static / linear2x | median GPU 19.67 ms | P95 21.403 ms | host incl. wait 20.7343 ms
+Model sr | 1428 parameters | 25 -> 32 -> 16 -> 4
+static / neural2x | median GPU 25.0012 ms | P95 26.2173 ms | host incl. wait 26.189 ms
+Render target 1280x720 samples=1
+moving / raster | median GPU 19.2208 ms | P95 20.4199 ms | host incl. wait 20.1893 ms
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 173.302 ms cold build
+Model visibility-residual | 417 parameters | 16 -> 16 -> 8 -> 1
+moving / shadows | median GPU 24.9083 ms | P95 26.9469 ms | host incl. wait 25.794 ms
+Reflected materials | 25 surfaces | 45 texture layers | 24122352 bytes
+Ray acceleration | 1 meshes | 262266 triangles | 163505 nodes | cutout maps 3 | 242.188 ms cold build
+moving / balanced | median GPU 35.3361 ms | P95 40.773 ms | host incl. wait 36.4193 ms
+moving / quality | median GPU 70.7143 ms | P95 76.5979 ms | host incl. wait 71.729 ms
+Render target 640x360 samples=1
+moving / linear2x | median GPU 19.0952 ms | P95 21.2097 ms | host incl. wait 20.093 ms
+moving / neural2x | median GPU 24.8201 ms | P95 26.6228 ms | host incl. wait 25.9173 ms
+PASS static and moving presets
+GL errors: 0
