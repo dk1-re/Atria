@@ -1,0 +1,16 @@
+/build/
+/bin/
+/captures/
+/assets/Sponza/
+.vs/
+*.user
+*.vcxproj*
+*.obj
+*.pdb
+*.raw
+*.rgba
+*.zip
+__pycache__/
+*.pyc
+.env
+.env.*
