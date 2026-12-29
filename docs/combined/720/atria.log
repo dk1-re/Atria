@@ -1,0 +1,32 @@
+Atria 1.6.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+default 128 forward_box   GPU 12.896 ms | P95 14.668
+default 128 forward_fine   GPU 12.759 ms | P95 14.128
+default 128 quality_box   GPU 10.518 ms | P95 11.892
+default 128 quality_fine   GPU 10.559 ms | P95 11.585
+default 128 packed_box   GPU 10.431 ms | P95 11.479
+default 128 packed_fine   GPU 10.408 ms | P95 11.679
+default 1024 forward_box   GPU 38.335 ms | P95 39.897
+default 1024 forward_fine   GPU 36.197 ms | P95 37.883
+default 1024 quality_box   GPU 25.875 ms | P95 27.107
+default 1024 quality_fine   GPU 23.701 ms | P95 24.794
+default 1024 packed_box   GPU 25.833 ms | P95 27.492
+default 1024 packed_fine   GPU 23.638 ms | P95 24.632
+overhead 128 forward_box   GPU 11.141 ms | P95 11.746
+overhead 128 forward_fine   GPU 10.978 ms | P95 12.261
+overhead 128 quality_box   GPU 9.533 ms | P95 11.344
+overhead 128 quality_fine   GPU 9.474 ms | P95 10.829
+overhead 128 packed_box   GPU 9.429 ms | P95 10.581
+overhead 128 packed_fine   GPU 9.308 ms | P95 10.517
+overhead 1024 forward_box   GPU 31.485 ms | P95 32.445
+overhead 1024 forward_fine   GPU 28.179 ms | P95 29.573
+overhead 1024 quality_box   GPU 22.490 ms | P95 23.898
+overhead 1024 quality_fine   GPU 20.086 ms | P95 21.089
+overhead 1024 packed_box   GPU 22.414 ms | P95 23.625
+overhead 1024 packed_fine   GPU 19.971 ms | P95 21.027
+PASS 12 matched-precision pairs, 576 timed frames
+GL errors: 0

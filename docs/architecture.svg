@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+<title id="title">Atria 1.6.1 帧架构</title>
+<desc id="desc">四条管线共享场景、阴影与深度。逐灯、分块、分簇在前向阶段直接着色。延迟路径写入四张材质附件，从深度重建位置后着色。镜片都走前向路径，最后合成并输出。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111f30"/><stop offset="1" stop-color="#090f17"/></linearGradient>
+ <linearGradient id="top" x2="1" y2="0"><stop stop-color="#60e2cf"/><stop offset="1" stop-color="#e6ba75"/></linearGradient>
+ <marker id="end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7a96af"/></marker>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:#f0f5f9;font-size:22px}
+ .body{fill:#b3c4d5;font-size:21px}.mono{font:600 19px Consolas,monospace;letter-spacing:1.6px;fill:#99adbf}
+ .title{font-size:30px;font-weight:650}.section{font-size:24px;font-weight:700}
+ .gold{fill:#ffbf69}.teal{fill:#67e1ce}.box{fill:#172737;stroke:#2c4255;stroke-width:1.5}
+ .edge{fill:none;stroke:#7a96af;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#end)}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="5" fill="url(#top)"/>
+<g transform="translate(72 45)"><path d="M0 31 17 0 34 31Z" stroke="#ffbf69" fill="none" stroke-width="3"/><circle cx="17" cy="22" r="4" fill="#ffbf69"/></g>
+<text x="125" y="72" style="font-size:28px;letter-spacing:4px;font-weight:700">ATRIA</text>
+<text x="252" y="72" class="mono">1.6.1　 /　 FRAME ARCHITECTURE</text><text x="1528" y="72" text-anchor="end" class="mono">C++20　 /　 OPENGL 4.5　 /　 GLSL</text>
+<text x="72" y="156" style="font-size:54px;font-weight:700">同一份场景，四条渲染路径</text>
+<text x="72" y="203" class="body">阴影缓存和深度预绘确定可见表面，筛灯结果可供前向与延迟路径使用。每帧选择一条路径。</text>
+<g transform="translate(72 250)">
+<rect width="337" height="155" rx="16" class="box"/>
+<text x="22" y="46" class="mono gold">01</text><text x="68" y="47" class="section">场景与阴影</text>
+<text x="22" y="90" class="body">glTF 实例与材质</text><text x="22" y="125" class="body">日光深度 · 点光按面缓存</text>
+<path d="M337 78H367" class="edge"/></g>
+<g transform="translate(445 250)">
+<rect width="337" height="155" rx="16" class="box"/>
+<text x="22" y="46" class="mono gold">02</text><text x="68" y="47" class="section">深度预绘</text>
+<text x="22" y="90" class="body">D24S8 · 镂空裁剪</text><text x="22" y="125" class="body">R32UI 记录每个样本的归属</text>
+<path d="M337 78H367" class="edge"/></g>
+<g transform="translate(818 250)">
+<rect width="337" height="155" rx="16" class="box"/>
+<text x="22" y="46" class="mono gold">03</text><text x="68" y="47" class="section">计算着色器筛灯</text>
+<text x="22" y="90" class="body">逐灯路径跳过此阶段</text><text x="22" y="125" class="body">分块或分簇 · SSBO 列表</text>
+<path d="M337 78H367" class="edge"/></g>
+<g transform="translate(1191 250)">
+<rect width="337" height="155" rx="16" class="box"/>
+<text x="22" y="46" class="mono gold">04</text><text x="68" y="47" class="section">环境光遮蔽与雾</text>
+<text x="22" y="90" class="body">半分辨率 SSAO 与模糊</text><text x="22" y="125" class="body">体积雾采样日光阴影</text>
+</g>
+<path d="M1360 405V438H49V730H66" class="edge"/><path d="M49 545H66" class="edge"/><circle cx="49" cy="545" r="5.5" fill="#91adc5"/>
+<rect x="72" y="467" width="965" height="155" rx="16" fill="#142d33" stroke="#295053"/>
+<rect x="72" y="652" width="965" height="155" rx="16" fill="#2a2827" stroke="#57452e"/>
+<g transform="translate(98 467)">
+ <text y="44" class="mono teal">A　 /　 FORWARD</text><text y="93" class="title">直接前向着色</text>
+ <text y="128" class="body">1× + FXAA 或 4× MSAA</text>
+ <path d="M282 26V129" stroke="#36565c"/>
+ <text x="311" y="46" class="section teal">逐灯　 /　 分块前向　 /　 分簇前向</text>
+ <text x="311" y="88" class="body">深度相等测试通过后，采样材质并执行 PBR 计算。</text>
+ <text x="311" y="125" class="body">三维分簇可选紧凑存储，按可见深度层分配列表。</text>
+</g>
+<g transform="translate(98 652)">
+ <text y="44" class="mono gold">B　 /　 DEFERRED</text><text y="93" class="title">分簇延迟着色</text>
+ <text y="128" class="body">1× + FXAA 或 4× MSAA</text>
+ <path d="M282 26V129" stroke="#57452e"/>
+ <text x="311" y="46" class="section gold">四张材质附件　→　深度重建　→　全屏光照</text>
+ <text x="311" y="88" class="body">每样本 32 B 或 16 B，复用场景深度。</text>
+ <text x="311" y="125" class="body">光照时只绑定 HDR 颜色附件，避免读写同一深度纹理。</text>
+</g>
+<path d="M1037 545H1074V730H1037" fill="none" stroke="#7a96af" stroke-width="2.5"/><path d="M1074 637H1104" class="edge"/><circle cx="1074" cy="637" r="5.5" fill="#91adc5"/>
+<g transform="translate(1111 467)">
+ <rect width="417" height="340" rx="16" class="box"/>
+ <text x="30" y="48" class="mono gold">05　 /　 COMPOSITE</text>
+ <text x="30" y="102" class="title">透明与后处理</text>
+ <text x="30" y="152" class="body">镜片按深度排序，前向混合</text>
+ <text x="30" y="193" class="body">绘制光源标记，按需解析多采样</text>
+ <text x="30" y="234" class="body">泛光金字塔 · 抗锯齿 · 雾合成</text>
+ <path d="M30 265H387" stroke="#354b5d"/>
+ <text x="30" y="307" class="section">色调映射 → sRGB 输出</text>
+</g>
+<path d="M72 851H1528" stroke="#354757"/>
+<text x="72" y="899" class="section teal">一致性检查</text>
+<text x="73" y="939" class="body">前向结果对照逐灯参考。延迟先对照相同材质精度下的逐灯光照，再统计与前向的像素误差。</text>
+<text x="1528" text-anchor="end" y="898" class="mono">GPU TIMESTAMPS　 /　 6 STAGES</text>
+</svg>

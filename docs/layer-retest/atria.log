@@ -1,0 +1,40 @@
+Atria 1.6.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Layer experiment: 1280x720 time 1.25 s, no markers, first plane 1
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+default 128 log | 904145 surfaces, near 0 | candidates 12.38 p95 18 | overflow 0
+default 128 first | 904145 surfaces, near 0 | candidates 11.51 p95 17 | overflow 0
+default 512 log | 904145 surfaces, near 0 | candidates 36.04 p95 57 | overflow 0
+default 512 first | 904145 surfaces, near 0 | candidates 32.86 p95 51 | overflow 0
+default 1024 log | 904145 surfaces, near 0 | candidates 71.34 p95 111 | overflow 0
+default 1024 first | 904145 surfaces, near 0 | candidates 64.77 p95 98 | overflow 0
+Render target 1280x720 samples=4
+Render target 1280x720 samples=1
+near 128 log | 921600 surfaces, near 381079 | candidates 12.28 p95 19 | overflow 0
+near 128 first | 921600 surfaces, near 381079 | candidates 12.11 p95 17 | overflow 0
+near 512 log | 921600 surfaces, near 381079 | candidates 36.67 p95 70 | overflow 0
+near 512 first | 921600 surfaces, near 381079 | candidates 38.63 p95 59 | overflow 0
+near 1024 log | 921600 surfaces, near 381079 | candidates 66.07 p95 129 | overflow 0
+near 1024 first | 921600 surfaces, near 381079 | candidates 70.30 p95 105 | overflow 0
+Render target 1280x720 samples=4
+Render target 1280x720 samples=1
+corridor 128 log | 913234 surfaces, near 0 | candidates 11.48 p95 18 | overflow 0
+corridor 128 first | 913234 surfaces, near 0 | candidates 10.74 p95 16 | overflow 0
+corridor 512 log | 913234 surfaces, near 0 | candidates 33.99 p95 55 | overflow 0
+corridor 512 first | 913234 surfaces, near 0 | candidates 30.68 p95 49 | overflow 0
+corridor 1024 log | 913234 surfaces, near 0 | candidates 65.32 p95 109 | overflow 0
+corridor 1024 first | 913234 surfaces, near 0 | candidates 58.83 p95 98 | overflow 0
+Render target 1280x720 samples=4
+Render target 1280x720 samples=1
+overhead 128 log | 921600 surfaces, near 177 | candidates 11.45 p95 18 | overflow 0
+overhead 128 first | 921600 surfaces, near 177 | candidates 10.48 p95 16 | overflow 0
+overhead 512 log | 921600 surfaces, near 177 | candidates 32.79 p95 59 | overflow 0
+overhead 512 first | 921600 surfaces, near 177 | candidates 29.52 p95 49 | overflow 0
+overhead 1024 log | 921600 surfaces, near 177 | candidates 62.44 p95 109 | overflow 0
+overhead 1024 first | 921600 surfaces, near 177 | candidates 55.90 p95 94 | overflow 0
+Render target 1280x720 samples=4
+PASS 32 image comparisons, 2880 timed frames
+GL errors: 0

@@ -1,0 +1,143 @@
+Atria 1.6.1 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=4
+studio-4 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+studio-4 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+studio-4 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio 4 clustered   GPU 7.810 ms | P95 9.911
+studio 4 quality_full   GPU 14.579 ms | P95 16.570
+studio 4 quality_shared   GPU 10.514 ms | P95 12.762
+studio 4 quality_adaptive   GPU 10.843 ms | P95 13.037
+studio 4 compact_full   GPU 14.317 ms | P95 16.396
+studio 4 compact_shared   GPU 10.213 ms | P95 12.211
+studio 4 compact_adaptive   GPU 10.377 ms | P95 12.814
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+default-128 box quality_full | forward p99 4 full p99 0 | changed mixed 0, sky 0
+default-128 box quality_shared | forward p99 1 full p99 2 | changed mixed 0, sky 0
+default-128 box quality_adaptive | forward p99 2 full p99 2 | changed mixed 0, sky 0
+default-128 box compact_full | forward p99 4 full p99 0 | changed mixed 0, sky 0
+default-128 box compact_shared | forward p99 2 full p99 2 | changed mixed 0, sky 0
+default-128 box compact_adaptive | forward p99 2 full p99 2 | changed mixed 0, sky 0
+default 128 clustered   GPU 18.742 ms | P95 21.102
+default 128 quality_full   GPU 32.716 ms | P95 33.831
+default 128 quality_shared   GPU 25.842 ms | P95 27.644
+default 128 quality_adaptive   GPU 26.921 ms | P95 28.883
+default 128 compact_full   GPU 31.849 ms | P95 32.788
+default 128 compact_shared   GPU 24.943 ms | P95 26.845
+default 128 compact_adaptive   GPU 25.892 ms | P95 27.734
+default-1024 box quality_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+default-1024 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+default-1024 box quality_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+default-1024 box compact_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+default-1024 box compact_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+default-1024 box compact_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+default 1024 clustered   GPU 54.214 ms | P95 58.649
+default 1024 quality_full   GPU 89.680 ms | P95 91.979
+default 1024 quality_shared   GPU 66.785 ms | P95 70.948
+default 1024 quality_adaptive   GPU 68.760 ms | P95 71.061
+default 1024 compact_full   GPU 89.129 ms | P95 90.754
+default 1024 compact_shared   GPU 66.187 ms | P95 70.587
+default 1024 compact_adaptive   GPU 68.425 ms | P95 71.788
+near-128 box quality_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+near-128 box quality_shared | forward p99 1 full p99 2 | changed mixed 0, sky 0
+near-128 box quality_adaptive | forward p99 1 full p99 2 | changed mixed 0, sky 0
+near-128 box compact_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+near-128 box compact_shared | forward p99 2 full p99 2 | changed mixed 0, sky 0
+near-128 box compact_adaptive | forward p99 2 full p99 2 | changed mixed 0, sky 0
+near 128 clustered   GPU 15.433 ms | P95 18.289
+near 128 quality_full   GPU 31.714 ms | P95 33.071
+near 128 quality_shared   GPU 20.336 ms | P95 22.533
+near 128 quality_adaptive   GPU 21.281 ms | P95 24.025
+near 128 compact_full   GPU 30.873 ms | P95 32.863
+near 128 compact_shared   GPU 19.929 ms | P95 22.741
+near 128 compact_adaptive   GPU 20.630 ms | P95 22.166
+near-1024 box quality_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+near-1024 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+near-1024 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+near-1024 box compact_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+near-1024 box compact_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+near-1024 box compact_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+near 1024 clustered   GPU 42.717 ms | P95 44.680
+near 1024 quality_full   GPU 86.981 ms | P95 89.608
+near 1024 quality_shared   GPU 51.273 ms | P95 53.423
+near 1024 quality_adaptive   GPU 53.118 ms | P95 54.978
+near 1024 compact_full   GPU 86.870 ms | P95 88.336
+near 1024 compact_shared   GPU 50.825 ms | P95 52.992
+near 1024 compact_adaptive   GPU 52.900 ms | P95 56.326
+corridor-128 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+corridor-128 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-128 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-128 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+corridor-128 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-128 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor 128 clustered   GPU 17.417 ms | P95 19.727
+corridor 128 quality_full   GPU 30.427 ms | P95 32.510
+corridor 128 quality_shared   GPU 23.659 ms | P95 25.391
+corridor 128 quality_adaptive   GPU 24.236 ms | P95 26.017
+corridor 128 compact_full   GPU 29.534 ms | P95 31.523
+corridor 128 compact_shared   GPU 22.952 ms | P95 24.959
+corridor 128 compact_adaptive   GPU 23.853 ms | P95 25.514
+corridor-1024 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+corridor-1024 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+corridor-1024 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+corridor 1024 clustered   GPU 49.788 ms | P95 53.334
+corridor 1024 quality_full   GPU 81.836 ms | P95 83.354
+corridor 1024 quality_shared   GPU 60.083 ms | P95 62.054
+corridor 1024 quality_adaptive   GPU 61.336 ms | P95 63.118
+corridor 1024 compact_full   GPU 81.549 ms | P95 83.748
+corridor 1024 compact_shared   GPU 59.482 ms | P95 61.547
+corridor 1024 compact_adaptive   GPU 60.849 ms | P95 62.617
+overhead-128 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+overhead-128 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-128 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-128 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+overhead-128 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-128 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead 128 clustered   GPU 15.398 ms | P95 17.443
+overhead 128 quality_full   GPU 29.010 ms | P95 30.469
+overhead 128 quality_shared   GPU 21.737 ms | P95 23.307
+overhead 128 quality_adaptive   GPU 21.895 ms | P95 24.080
+overhead 128 compact_full   GPU 28.368 ms | P95 29.852
+overhead 128 compact_shared   GPU 20.860 ms | P95 22.844
+overhead 128 compact_adaptive   GPU 21.248 ms | P95 23.316
+overhead-1024 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+overhead-1024 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+overhead-1024 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+overhead 1024 clustered   GPU 42.739 ms | P95 44.539
+overhead 1024 quality_full   GPU 77.426 ms | P95 79.648
+overhead 1024 quality_shared   GPU 54.007 ms | P95 56.034
+overhead 1024 quality_adaptive   GPU 54.300 ms | P95 56.353
+overhead 1024 compact_full   GPU 77.391 ms | P95 78.915
+overhead 1024 compact_shared   GPU 53.504 ms | P95 55.477
+overhead 1024 compact_adaptive   GPU 53.776 ms | P95 56.707
+glass-128 box quality_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+glass-128 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+glass-128 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+glass-128 box compact_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+glass-128 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+glass-128 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+glass 128 clustered   GPU 20.905 ms | P95 23.083
+glass 128 quality_full   GPU 35.584 ms | P95 37.800
+glass 128 quality_shared   GPU 28.847 ms | P95 30.511
+glass 128 quality_adaptive   GPU 29.325 ms | P95 30.666
+glass 128 compact_full   GPU 35.084 ms | P95 36.545
+glass 128 compact_shared   GPU 28.019 ms | P95 29.476
+glass 128 compact_adaptive   GPU 28.474 ms | P95 30.668
+PASS 60 MSAA comparisons, 0 all-light references, 2940 timed frames
+GL errors: 0

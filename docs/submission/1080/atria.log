@@ -1,0 +1,29 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+builtin:building: 144 vertices, 84 triangles, 2 maps
+builtin:avenue: 11784 vertices, 5892 triangles, 2 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1920x1080 samples=1
+Harbor street cpu | track 0 | depth + color 509 + 509 | CPU 11.806 GPU 23.8353 queued 28.2281 ms | retained 509/953
+Harbor street mdi | track 0 | depth + color 2 + 2 | CPU 0.865 GPU 24.8403 queued 26.4613 ms | retained 509/953
+Harbor street hiz | track 0 | depth + color 2 + 2 | CPU 0.8476 GPU 25.7555 queued 28.8097 ms | retained 287/953
+Harbor street cpu | track 1 | depth + color 509 + 509 | CPU 1.9207 GPU 29.7036 queued 32.6863 ms | retained 509/953
+Harbor street mdi | track 1 | depth + color 2 + 2 | CPU 0.8175 GPU 29.3346 queued 32.8466 ms | retained 509/953
+Harbor street hiz | track 1 | depth + color 2 + 2 | CPU 0.8718 GPU 30.3047 queued 32.7445 ms | retained 287/953
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+Aurora base mdi | track 1 | depth + color 7 + 17 | CPU 1.9078 GPU 29.2982 queued 32.6007 ms | retained 44/44
+Local probes 2 | faces 12 | size 128 | bake 1
+Aurora balanced mdi | track 1 | depth + color 7 + 17 | CPU 2.5458 GPU 34.5358 queued 37.8794 ms | retained 44/44
+Aurora high hiz | track 1 | depth + color 7 + 17 | CPU 2.1546 GPU 85.4574 queued 92.5508 ms | retained 44/44
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Aurelia base mdi | track 1 | depth + color 6 + 25 | CPU 2.3326 GPU 43.9874 queued 48.3172 ms | retained 86/103
+Local probes 1 | faces 6 | size 128 | bake 2
+Aurelia balanced mdi | track 1 | depth + color 6 + 25 | CPU 1.8357 GPU 47.5669 queued 51.1826 ms | retained 86/103
+Aurelia high hiz | track 1 | depth + color 6 + 25 | CPU 2.1476 GPU 96.3212 queued 97.7394 ms | retained 82/103
+PASS GPU frustum, indirect commands and Hi-Z
+GL errors: 0

@@ -1,0 +1,24 @@
+Atria 1.7.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 389x223 samples=1
+first | motion 0 / 59395 max error 0.00893602 px, 0.0318393 m | rejected 86747 weight 0
+static | motion 0 / 59682 max error 0.00756414 px, 0.0306021 m | rejected 0 weight 0.926378
+rigid | motion 6864 / 59507 max error 0.016585 px, 0.0318393 m | rejected 8320 weight 0.574254
+camera | motion 59005 / 59146 max error 0.00919521 px, 0.0315917 m | rejected 7744 weight 0.427198
+Render target 391x227 samples=1
+Render target 389x223 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Render target 389x223 samples=1
+Jittered light lists 0 MAE 0
+Jittered light lists 1 MAE 0
+Jittered light lists 2 MAE 0
+Jittered light lists 3 MAE 0
+Jittered light lists 4 MAE 0
+Jittered light lists 5 MAE 0
+PASS temporal tests
+GL errors: 0

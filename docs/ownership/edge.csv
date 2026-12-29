@@ -1,0 +1,4 @@
+variant,width,height,default_512_depth,default_512_probe,unshaded_x,unshaded_y,d24s8_word,normal_x,normal_y,normal_z,corridor_128_changed,corridor_128_rgb_peak,corridor_128_hdr_peak
+early_stencil,389,223,85072,85071,232,85,4271654145,0,0,0,0,0,0
+late_stencil,389,223,85072,,,,,,,,3,4,0.00689697265625
+primitive_owner,389,223,85072,85072,,,,,,,0,0,0

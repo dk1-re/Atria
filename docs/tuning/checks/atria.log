@@ -1,0 +1,41 @@
+Atria 1.5.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 389x223 samples=1
+Checked default 128 1x
+Checked default 512 1x
+Checked default 1024 1x
+Render target 389x223 samples=4
+Checked default 512 4x
+Render target 389x223 samples=1
+Checked near 128 1x
+Checked near 512 1x
+Checked near 1024 1x
+Render target 389x223 samples=4
+Checked near 512 4x
+Render target 389x223 samples=1
+Checked corridor 128 1x
+Checked corridor 512 1x
+Checked corridor 1024 1x
+Render target 389x223 samples=4
+Checked corridor 512 4x
+Render target 389x223 samples=1
+Checked overhead 128 1x
+Checked overhead 512 1x
+Checked overhead 1024 1x
+Render target 389x223 samples=4
+Checked overhead 512 4x
+Render target 389x223 samples=1
+Checked stress 2048 1x
+Checked limited 512 1x
+Checked unlit 0 1x
+Checked sky 128 1x
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Checked glass 30 1x
+Render target 389x223 samples=4
+Checked glass 30 4x
+PASS 110 image tests, 85 pixel probes, 0 timed frames
+GL errors: 0

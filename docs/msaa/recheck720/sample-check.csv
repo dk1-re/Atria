@@ -1,0 +1,2 @@
+width,height,layout,lighting,pruning,lights,samples_checked,covered_samples,surface_errors,light_errors
+1280,720,quality,full,compact,512,3686400,3686400,0,0

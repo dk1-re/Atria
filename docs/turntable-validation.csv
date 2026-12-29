@@ -1,0 +1,3 @@
+scene,lights,width,height,samples,peak,overflow,mean_candidates,changed_pixels,max_srgb_delta,mean_srgb_delta,max_hdr_delta
+1,2,640,360,1,2,0,0.961806,0,0,0,0
+1,2,640,360,4,2,0,0.961806,0,0,0,0

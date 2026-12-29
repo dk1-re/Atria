@@ -1,0 +1,11 @@
+scene,variant,total_pixels,changed_pixels,mean_srgb,max_srgb,over_1
+Aurelia,1.0.1,921600,2,7.233796296296296e-07,1,0
+Aurelia,legacy,921600,0,0.0,0,0
+Afterglow,1.0.1,921600,3,1.0850694444444444e-06,1,0
+Afterglow,legacy,921600,0,0.0,0,0
+Flight,1.0.1,921600,1,3.616898148148148e-07,1,0
+Flight,legacy,921600,0,0.0,0,0
+Flight,Embedded,921600,0,0.0,0,0
+Flight,External,921600,0,0.0,0,0
+Alloy,1.0.1,921600,0,0.0,0,0
+Alloy,legacy,921600,0,0.0,0,0

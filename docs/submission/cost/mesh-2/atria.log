@@ -1,0 +1,24 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 3 scenes; startup StudioPair
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 1280x720 samples=4
+studio-4 box quality_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+studio-4 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_full | forward p99 1 full p99 0 | changed mixed 0, sky 0
+studio-4 box compact_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+studio 4 clustered   GPU 11.922 ms | P95 15.826
+studio 4 quality_full   GPU 16.157 ms | P95 20.892
+studio 4 quality_shared   GPU 11.734 ms | P95 15.909
+studio 4 quality_adaptive   GPU 11.975 ms | P95 16.078
+studio 4 compact_full   GPU 16.222 ms | P95 20.239
+studio 4 compact_shared   GPU 11.608 ms | P95 15.471
+studio 4 compact_adaptive   GPU 12.442 ms | P95 16.017
+PASS 6 MSAA comparisons, 0 all-light references, 336 timed frames
+GL errors: 0

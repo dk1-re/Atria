@@ -1,0 +1,186 @@
+Atria 1.6.1 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 389x223 samples=4
+studio-4 box quality_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+studio-4 box quality_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+studio-4 box quality_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+studio-4 box compact_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+studio-4 box compact_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+default-128 box quality_full | forward p99 19 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+default-128 box quality_shared | forward p99 12 full p99 6 | changed mixed 0, sky 0
+default-128 box quality_adaptive | forward p99 18 full p99 1 | changed mixed 0, sky 0
+default-128 box compact_full | forward p99 19 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+default-128 box compact_shared | forward p99 12 full p99 6 | changed mixed 0, sky 0
+default-128 box compact_adaptive | forward p99 18 full p99 1 | changed mixed 0, sky 0
+default-1024 box quality_full | forward p99 11 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+default-1024 box quality_shared | forward p99 9 full p99 3 | changed mixed 0, sky 0
+default-1024 box quality_adaptive | forward p99 11 full p99 1 | changed mixed 0, sky 0
+default-1024 box compact_full | forward p99 11 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+default-1024 box compact_shared | forward p99 9 full p99 3 | changed mixed 0, sky 0
+default-1024 box compact_adaptive | forward p99 11 full p99 1 | changed mixed 0, sky 0
+near-128 box quality_full | forward p99 13 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+near-128 box quality_shared | forward p99 5 full p99 8 | changed mixed 0, sky 0
+near-128 box quality_adaptive | forward p99 13 full p99 1 | changed mixed 0, sky 0
+near-128 box compact_full | forward p99 13 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+near-128 box compact_shared | forward p99 5 full p99 8 | changed mixed 0, sky 0
+near-128 box compact_adaptive | forward p99 13 full p99 1 | changed mixed 0, sky 0
+near-1024 box quality_full | forward p99 10 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+near-1024 box quality_shared | forward p99 5 full p99 5 | changed mixed 0, sky 0
+near-1024 box quality_adaptive | forward p99 10 full p99 1 | changed mixed 0, sky 0
+near-1024 box compact_full | forward p99 10 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+near-1024 box compact_shared | forward p99 5 full p99 5 | changed mixed 0, sky 0
+near-1024 box compact_adaptive | forward p99 10 full p99 1 | changed mixed 0, sky 0
+corridor-128 box quality_full | forward p99 5 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+corridor-128 box quality_shared | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-128 box quality_adaptive | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-128 box compact_full | forward p99 5 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+corridor-128 box compact_shared | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-128 box compact_adaptive | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box quality_full | forward p99 5 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+corridor-1024 box quality_shared | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box quality_adaptive | forward p99 5 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box compact_full | forward p99 5 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+corridor-1024 box compact_shared | forward p99 4 full p99 1 | changed mixed 0, sky 0
+corridor-1024 box compact_adaptive | forward p99 5 full p99 1 | changed mixed 0, sky 0
+overhead-128 box quality_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+overhead-128 box quality_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+overhead-128 box quality_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+overhead-128 box compact_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+overhead-128 box compact_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+overhead-128 box compact_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box quality_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+overhead-1024 box quality_shared | forward p99 3 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box quality_adaptive | forward p99 3 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box compact_full | forward p99 3 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+overhead-1024 box compact_shared | forward p99 3 full p99 1 | changed mixed 0, sky 0
+overhead-1024 box compact_adaptive | forward p99 3 full p99 1 | changed mixed 0, sky 0
+glass-128 box quality_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+glass-128 box quality_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+glass-128 box quality_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+glass-128 box compact_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+glass-128 box compact_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+glass-128 box compact_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+stress-2048 box quality_full | forward p99 8 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+stress-2048 box quality_shared | forward p99 7 full p99 2 | changed mixed 0, sky 0
+stress-2048 box quality_adaptive | forward p99 8 full p99 1 | changed mixed 0, sky 0
+stress-2048 box compact_full | forward p99 8 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+stress-2048 box compact_shared | forward p99 7 full p99 2 | changed mixed 0, sky 0
+stress-2048 box compact_adaptive | forward p99 8 full p99 1 | changed mixed 0, sky 0
+unlit-0 box quality_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+unlit-0 box quality_shared | forward p99 1 full p99 1 | changed mixed 0, sky 0
+unlit-0 box quality_adaptive | forward p99 1 full p99 1 | changed mixed 0, sky 0
+unlit-0 box compact_full | forward p99 2 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+unlit-0 box compact_shared | forward p99 2 full p99 1 | changed mixed 0, sky 0
+unlit-0 box compact_adaptive | forward p99 2 full p99 1 | changed mixed 0, sky 0
+embers-30 box quality_full | forward p99 26 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+embers-30 box quality_shared | forward p99 12 full p99 14 | changed mixed 0, sky 0
+embers-30 box quality_adaptive | forward p99 26 full p99 0 | changed mixed 0, sky 0
+embers-30 box compact_full | forward p99 26 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+embers-30 box compact_shared | forward p99 12 full p99 14 | changed mixed 0, sky 0
+embers-30 box compact_adaptive | forward p99 26 full p99 0 | changed mixed 0, sky 0
+variant-512 frustum quality_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 frustum quality_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 frustum quality_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+variant-512 frustum compact_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 frustum compact_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 frustum compact_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+lens-128 frustum quality_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 frustum quality_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 frustum quality_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+lens-128 frustum compact_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 frustum compact_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 frustum compact_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+variant-512 visible quality_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 visible quality_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 visible quality_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+variant-512 visible compact_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 visible compact_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 visible compact_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+lens-128 visible quality_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 visible quality_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 visible quality_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+lens-128 visible compact_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 visible compact_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 visible compact_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+variant-512 compact quality_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 compact quality_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 compact quality_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+variant-512 compact compact_full | forward p99 15 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+variant-512 compact compact_shared | forward p99 11 full p99 5 | changed mixed 0, sky 0
+variant-512 compact compact_adaptive | forward p99 15 full p99 1 | changed mixed 0, sky 0
+lens-128 compact quality_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 compact quality_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 compact quality_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+lens-128 compact compact_full | forward p99 7 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+lens-128 compact compact_shared | forward p99 6 full p99 3 | changed mixed 0, sky 0
+lens-128 compact compact_adaptive | forward p99 7 full p99 2 | changed mixed 0, sky 0
+limited-128 compact quality_full | forward p99 19 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+limited-128 compact quality_shared | forward p99 12 full p99 6 | changed mixed 0, sky 0
+limited-128 compact quality_adaptive | forward p99 18 full p99 1 | changed mixed 0, sky 0
+limited-128 compact compact_full | forward p99 19 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+limited-128 compact compact_shared | forward p99 12 full p99 6 | changed mixed 0, sky 0
+limited-128 compact compact_adaptive | forward p99 18 full p99 1 | changed mixed 0, sky 0
+sky-0 box quality_full | forward p99 0 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+sky-0 box quality_shared | forward p99 0 full p99 0 | changed mixed 0, sky 0
+sky-0 box quality_adaptive | forward p99 0 full p99 0 | changed mixed 0, sky 0
+sky-0 box compact_full | forward p99 0 full p99 0 | changed mixed 0, sky 0
+Classification S8 | stencil bits 8 depth bits 0
+sky-0 box compact_shared | forward p99 0 full p99 0 | changed mixed 0, sky 0
+sky-0 box compact_adaptive | forward p99 0 full p99 0 | changed mixed 0, sky 0
+Render target 391x229 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Classification D24S8 | stencil bits 8 depth bits 24
+PASS D24S8 classification fallback, identical surface and HDR samples
+Render target 389x223 samples=1
+Render target 389x223 samples=4
+PASS 126 MSAA comparisons, 126 all-light references, 0 timed frames
+GL errors: 0

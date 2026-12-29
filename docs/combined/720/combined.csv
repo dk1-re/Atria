@@ -1,0 +1,13 @@
+view,lights,base,fine,width,height,active,overflow,changed,max_srgb_delta,mean_srgb_delta,max_hdr_delta
+default,128,forward_box,forward_fine,1280,720,3123,0,0,0,0,0
+default,128,quality_box,quality_fine,1280,720,3123,0,0,0,0,0
+default,128,packed_box,packed_fine,1280,720,3123,0,0,0,0,0
+default,1024,forward_box,forward_fine,1280,720,3123,0,0,0,0,0
+default,1024,quality_box,quality_fine,1280,720,3123,0,0,0,0,0
+default,1024,packed_box,packed_fine,1280,720,3123,0,0,0,0,0
+overhead,128,forward_box,forward_fine,1280,720,2848,0,0,0,0,0
+overhead,128,quality_box,quality_fine,1280,720,2848,0,0,0,0,0
+overhead,128,packed_box,packed_fine,1280,720,2848,0,0,0,0,0
+overhead,1024,forward_box,forward_fine,1280,720,2848,0,0,0,0,0
+overhead,1024,quality_box,quality_fine,1280,720,2848,0,0,0,0,0
+overhead,1024,packed_box,packed_fine,1280,720,2848,0,0,0,0,0

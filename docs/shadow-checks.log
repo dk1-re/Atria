@@ -1,0 +1,57 @@
+Atria 1.3.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 640x360 samples=1
+budget0 | 0 maps, 0 faces, 0 depth draws, lenses 1
+OpenGL vendor: Intel
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:76694 usage 1136902144 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:123307 usage 1136902144 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:110781 usage 1136902144 status 0
+Memory sample requires agreement from 3 matching adapter(s)
+budget2 | 2 maps, 12 faces, 454 depth draws, lenses 1
+budget4 | 4 maps, 24 faces, 793 depth draws, lenses 1
+static | 4 maps, 0 faces, 0 depth draws, lenses 1
+radiance | 4 maps, 0 faces, 0 depth draws, lenses 1
+camera | 4 maps, 0 faces, 0 depth draws, lenses 1
+lights512 | 4 maps, 0 faces, 0 depth draws, lenses 1
+source | 4 maps, 6 faces, 220 depth draws, lenses 1
+radius | 4 maps, 6 faces, 165 depth draws, lenses 1
+demote | 3 maps, 18 faces, 557 depth draws, lenses 1
+promote | 4 maps, 24 faces, 667 depth draws, lenses 1
+one_light | 1 maps, 6 faces, 220 depth draws, lenses 1
+no_lights | 0 maps, 0 faces, 0 depth draws, lenses 1
+disabled | 0 maps, 0 faces, 0 depth draws, lenses 1
+left | 4 maps, 24 faces, 777 depth draws, lenses 1
+right | 4 maps, 8 faces, 336 depth draws, lenses 1
+uncast | 4 maps, 6 faces, 209 depth draws, lenses 1
+Old position cleared 74933 depth texels; new position occluded 64440
+returned | 4 maps, 6 faces, 294 depth draws, lenses 1
+outside_range | 4 maps, 6 faces, 209 depth draws, lenses 0
+enter_range | 4 maps, 6 faces, 292 depth draws, lenses 1
+cross_0 | 4 maps, 6 faces, 292 depth draws, lenses 1
+cross_1 | 4 maps, 7 faces, 311 depth draws, lenses 1
+cross_2 | 4 maps, 7 faces, 314 depth draws, lenses 1
+cross_3 | 4 maps, 7 faces, 322 depth draws, lenses 1
+cross_4 | 4 maps, 8 faces, 351 depth draws, lenses 1
+cross_5 | 4 maps, 7 faces, 316 depth draws, lenses 1
+cross_6 | 4 maps, 7 faces, 313 depth draws, lenses 1
+cross_7 | 4 maps, 7 faces, 308 depth draws, lenses 1
+cross_8 | 4 maps, 6 faces, 294 depth draws, lenses 1
+behind_camera | 4 maps, 7 faces, 324 depth draws, lenses 0
+offscreen_removed | 4 maps, 7 faces, 223 depth draws, lenses 0
+Visible pixels shadowed by off-screen casters: 24360
+offscreen_moved | 4 maps, 7 faces, 317 depth draws, lenses 0
+Render target 640x360 samples=4
+msaa | 4 maps, 7 faces, 308 depth draws, lenses 1
+inspection | 4 maps, 0 faces, 0 depth draws, lenses 1
+whole_transition | 4 maps, 12 faces, 451 depth draws, lenses 1
+whole_motion | 4 maps, 12 faces, 446 depth draws, lenses 1
+faces_transition | 4 maps, 12 faces, 445 depth draws, lenses 1
+faces_motion | 4 maps, 7 faces, 315 depth draws, lenses 1
+inside | 4 maps, 6 faces, 217 depth draws, lenses 1
+PASS 39 shadow cases, every depth texel and RGBA channel matched forced redraw
+GL errors: 0

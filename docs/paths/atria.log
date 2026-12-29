@@ -1,0 +1,79 @@
+Atria 1.4.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+Checked default 128 1x
+default 128 forward   GPU 34.863 ms | P95 37.946
+default 128 grid   GPU 15.699 ms | P95 19.699
+default 128 tile16   GPU 15.328 ms | P95 18.105
+default 128 clustered   GPU 12.929 ms | P95 15.799
+Checked default 512 1x
+default 512 forward   GPU 121.770 ms | P95 125.070
+default 512 grid   GPU 31.015 ms | P95 32.708
+default 512 tile16   GPU 31.089 ms | P95 32.814
+default 512 clustered   GPU 21.778 ms | P95 24.206
+Checked default 1024 1x
+default 1024 forward   GPU 238.266 ms | P95 244.477
+default 1024 grid   GPU 57.907 ms | P95 61.971
+default 1024 tile16   GPU 56.939 ms | P95 59.741
+default 1024 clustered   GPU 37.947 ms | P95 40.866
+Render target 1280x720 samples=4
+Checked default 512 4x
+Render target 1280x720 samples=1
+Checked near 128 1x
+near 128 forward   GPU 30.074 ms | P95 32.019
+near 128 grid   GPU 13.334 ms | P95 15.499
+near 128 tile16   GPU 13.316 ms | P95 15.491
+near 128 clustered   GPU 11.120 ms | P95 13.106
+Checked near 512 1x
+near 512 forward   GPU 104.960 ms | P95 109.014
+near 512 grid   GPU 26.109 ms | P95 29.552
+near 512 tile16   GPU 26.717 ms | P95 31.308
+near 512 clustered   GPU 19.829 ms | P95 22.305
+Checked near 1024 1x
+near 1024 forward   GPU 202.663 ms | P95 207.499
+near 1024 grid   GPU 46.158 ms | P95 48.971
+near 1024 tile16   GPU 47.566 ms | P95 49.935
+near 1024 clustered   GPU 32.091 ms | P95 34.068
+Render target 1280x720 samples=4
+Checked near 512 4x
+Render target 1280x720 samples=1
+Checked corridor 128 1x
+corridor 128 forward   GPU 34.037 ms | P95 36.108
+corridor 128 grid   GPU 14.555 ms | P95 17.146
+corridor 128 tile16   GPU 14.191 ms | P95 16.750
+corridor 128 clustered   GPU 11.548 ms | P95 14.279
+Checked corridor 512 1x
+corridor 512 forward   GPU 116.601 ms | P95 125.006
+corridor 512 grid   GPU 28.850 ms | P95 30.472
+corridor 512 tile16   GPU 29.508 ms | P95 31.818
+corridor 512 clustered   GPU 20.284 ms | P95 22.447
+Checked corridor 1024 1x
+corridor 1024 forward   GPU 224.430 ms | P95 228.002
+corridor 1024 grid   GPU 51.848 ms | P95 53.251
+corridor 1024 tile16   GPU 51.605 ms | P95 53.410
+corridor 1024 clustered   GPU 34.647 ms | P95 35.344
+Render target 1280x720 samples=4
+Checked corridor 512 4x
+Render target 1280x720 samples=1
+Checked overhead 128 1x
+overhead 128 forward   GPU 30.980 ms | P95 32.260
+overhead 128 grid   GPU 13.106 ms | P95 14.434
+overhead 128 tile16   GPU 12.964 ms | P95 14.202
+overhead 128 clustered   GPU 10.592 ms | P95 11.776
+Checked overhead 512 1x
+overhead 512 forward   GPU 108.166 ms | P95 110.216
+overhead 512 grid   GPU 24.660 ms | P95 25.961
+overhead 512 tile16   GPU 24.864 ms | P95 25.509
+overhead 512 clustered   GPU 18.894 ms | P95 19.844
+Checked overhead 1024 1x
+overhead 1024 forward   GPU 210.946 ms | P95 213.017
+overhead 1024 grid   GPU 43.703 ms | P95 45.598
+overhead 1024 tile16   GPU 44.917 ms | P95 46.707
+overhead 1024 clustered   GPU 30.501 ms | P95 31.888
+Render target 1280x720 samples=4
+Checked overhead 512 4x
+PASS 64 image tests, 48 pixel probes, 1920 timed frames
+GL errors: 0

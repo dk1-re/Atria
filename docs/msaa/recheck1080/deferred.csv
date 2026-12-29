@@ -1,0 +1,2 @@
+view,lights,mode,pruning,width,height,samples,color_bytes,depth_bytes,material_bytes_per_pixel,covered,glass_draws,overflow,changed_pixels,mean_srgb_delta,p95_srgb,p99_srgb,max_srgb_delta,pixels_over4,hdr_rmse,max_hdr_delta,light_changed,light_srgb_peak,light_srgb_mean,light_hdr_peak
+custom,128,compact,box,1920,1080,4,132710400,33177600,64,2034403,0,0,623122,0.162978716564,1,1,233,6703,0.0530089700394,107.25,0,0,0,0

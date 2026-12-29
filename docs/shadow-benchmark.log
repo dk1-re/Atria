@@ -1,0 +1,33 @@
+Atria 1.2.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+OpenGL vendor: Intel
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:76694 usage 1153290240 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:123307 usage 1153290240 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:110781 usage 1153290240 status 0
+Memory sample requires agreement from 3 matching adapter(s)
+static / 0 / cube | faces 0.00 point ms 0.001 P95 0.001
+static / 0 / faces | faces 0.00 point ms 0.001 P95 0.001
+moving / 0 / cube | faces 0.00 point ms 0.001 P95 0.001
+moving / 0 / faces | faces 0.00 point ms 0.001 P95 0.001
+offscreen / 0 / cube | faces 0.00 point ms 0.001 P95 0.001
+offscreen / 0 / faces | faces 0.00 point ms 0.001 P95 0.001
+static / 2 / cube | faces 0.00 point ms 0.001 P95 0.001
+static / 2 / faces | faces 0.00 point ms 0.001 P95 0.001
+moving / 2 / cube | faces 11.71 point ms 5.025 P95 6.265
+moving / 2 / faces | faces 6.54 point ms 3.330 P95 4.131
+offscreen / 2 / cube | faces 11.71 point ms 5.028 P95 6.209
+offscreen / 2 / faces | faces 6.54 point ms 3.328 P95 4.032
+static / 4 / cube | faces 0.00 point ms 0.001 P95 0.001
+static / 4 / faces | faces 0.00 point ms 0.001 P95 0.001
+moving / 4 / cube | faces 11.71 point ms 5.032 P95 6.215
+moving / 4 / faces | faces 6.54 point ms 3.335 P95 4.038
+offscreen / 4 / cube | faces 11.71 point ms 5.018 P95 9.237
+offscreen / 4 / faces | faces 6.54 point ms 3.323 P95 3.857
+PASS 738 shadow frames
+GL errors: 0

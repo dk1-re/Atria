@@ -1,0 +1,12 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+Completed 1x stability: 96 fixed and 16 moving camera comparisons
+Render target 1280x720 samples=4
+Completed 4x stability: 96 fixed and 16 moving camera comparisons
+Stability: 224 checks, 0 failures
+PASS masked geometry, stationary and moving, 1x and 4x MSAA
+GL errors: 0

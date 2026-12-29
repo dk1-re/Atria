@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="456" viewBox="0 0 420 456" role="img" aria-labelledby="title desc">
+<title id="title">四倍多采样下的像素 212, 108</title>
+<desc id="desc">青色三角形覆盖零号采样点，像素中心位于三角形外。小圆点位置来自本机 OpenGL 查询。</desc>
+<rect width="420" height="456" rx="16" fill="#0b141d"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, sans-serif" fill="#b7c9d5" font-size="14">
+<path d="M72 0v456M348 0v456M0 40h420M0 316h420" fill="none" stroke="#314959" stroke-dasharray="4 5"/>
+<rect x="72" y="40" width="276" height="276" stroke="#708a9a" fill="#152331"/>
+<path d="M72 178h276M210 40v276" stroke="#334859" stroke-dasharray="2 6"/>
+<text x="72" y="26">1 px</text><text x="348" y="26" text-anchor="end">(212, 108)</text>
+<polygon points="176.171,202.155 162.713,384.863 208.282,428.429" fill="#45c9b7" fill-opacity=".28" stroke="#73ddc6" stroke-width="2.4"/>
+<path d="M203 171l14 14m0 -14l-14 14" stroke="#f5be68" stroke-width="3"/>
+<text x="228" y="182" fill="#f5be68">像素中心</text>
+<g transform="translate(175.5 281.5)"><circle r="16" stroke="#73ddc6" fill="none"/><circle r="11" fill="#73ddc6" stroke="#aec7d6"/><text y="4.4" text-anchor="middle" font-size="13" font-weight="700" fill="#092b28">0</text></g><g transform="translate(313.5 212.5)"><circle r="11" fill="#1c3040" stroke="#aec7d6"/><text y="4.4" text-anchor="middle" font-size="13" font-weight="700" fill="#e9f2fa">1</text></g><g transform="translate(106.5 143.5)"><circle r="11" fill="#1c3040" stroke="#aec7d6"/><text y="4.4" text-anchor="middle" font-size="13" font-weight="700" fill="#e9f2fa">2</text></g><g transform="translate(244.5 74.5)"><circle r="11" fill="#1c3040" stroke="#aec7d6"/><text y="4.4" text-anchor="middle" font-size="13" font-weight="700" fill="#e9f2fa">3</text></g>
+<path d="M198 366h36" stroke="#73ddc6"/>
+<text x="242" y="371" fill="#73ddc6">图元 131079</text>
+<text x="242" y="394">面积 0.0585 px²</text>
+<text x="72" y="434" font-size="12">UHD 770   /   4× MSAA</text>
+</g></svg>

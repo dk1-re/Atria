@@ -1,0 +1,19 @@
+Atria 1.7.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1920x1080 samples=1
+AA static none | 22.0269 ms | RGB MAE 1.32878 RMSE 3.83696 temporal delta 0
+AA static fxaa | 22.9388 ms | RGB MAE 1.21634 RMSE 3.37683 temporal delta 0
+AA static taa | 28.5626 ms | RGB MAE 0.698138 RMSE 1.88999 temporal delta 0.222102
+Render target 1920x1080 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+AA static msaa | 50.3622 ms | RGB MAE 1.1961 RMSE 3.4096 temporal delta 0
+AA moving msaa | 49.6232 ms | RGB MAE 1.1961 RMSE 3.4096 temporal delta 7.29536
+Render target 1920x1080 samples=1
+AA moving taa | 33.0002 ms | RGB MAE 1.37425 RMSE 3.57669 temporal delta 6.68526
+AA moving fxaa | 21.7626 ms | RGB MAE 1.21634 RMSE 3.37683 temporal delta 7.00229
+AA moving none | 21.4635 ms | RGB MAE 1.32878 RMSE 3.83696 temporal delta 7.37873
+PASS AA comparison
+GL errors: 0

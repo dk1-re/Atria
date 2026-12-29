@@ -1,0 +1,12 @@
+Atria 1.6.1 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=4
+PASS 3686400 sample comparisons, 3686400 opaque
+custom,512,quality,compact RGB mean 0.0919 p99 2 peak 83 HDR RMS 0.02053 | list peak 0
+PASS deferred light list against full resolve
+GL errors: 0

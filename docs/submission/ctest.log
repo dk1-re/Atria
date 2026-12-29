@@ -1,0 +1,79 @@
+Start  1: gallery_switch
+ 1/36 Test  #1: gallery_switch ...................   Passed   34.90 sec
+      Start  2: gpu_submission
+ 2/36 Test  #2: gpu_submission ...................   Passed   40.30 sec
+      Start  3: invalid_draw
+ 3/36 Test  #3: invalid_draw .....................   Passed    0.01 sec
+      Start  4: invalid_draw_legacy
+ 4/36 Test  #4: invalid_draw_legacy ..............   Passed    0.01 sec
+      Start  5: cascaded_sun
+ 5/36 Test  #5: cascaded_sun .....................   Passed   20.04 sec
+      Start  6: invalid_cascade
+ 6/36 Test  #6: invalid_cascade ..................   Passed    0.05 sec
+      Start  7: reflections
+ 7/36 Test  #7: reflections ......................   Passed   13.39 sec
+      Start  8: invalid_ssr
+ 8/36 Test  #8: invalid_ssr ......................   Passed    0.01 sec
+      Start  9: temporal
+ 9/36 Test  #9: temporal .........................   Passed   21.07 sec
+      Start 10: invalid_taa
+10/36 Test #10: invalid_taa ......................   Passed    0.01 sec
+      Start 11: projection
+11/36 Test #11: projection .......................   Passed    0.19 sec
+      Start 12: scene_files
+12/36 Test #12: scene_files ......................   Passed    0.33 sec
+      Start 13: scene_instances
+13/36 Test #13: scene_instances ..................   Passed   28.12 sec
+      Start 14: sample_ownership
+14/36 Test #14: sample_ownership .................   Passed   11.79 sec
+      Start 15: msaa
+15/36 Test #15: msaa .............................   Passed   59.36 sec
+      Start 16: studio_msaa_full
+16/36 Test #16: studio_msaa_full .................   Passed   10.77 sec
+      Start 17: studio_msaa_adaptive
+17/36 Test #17: studio_msaa_adaptive .............   Passed   11.35 sec
+      Start 18: invalid_rate
+18/36 Test #18: invalid_rate .....................   Passed    0.01 sec
+      Start 19: invalid_rate_path
+19/36 Test #19: invalid_rate_path ................   Passed    0.01 sec
+      Start 20: invalid_coverage
+20/36 Test #20: invalid_coverage .................   Passed    0.01 sec
+      Start 21: deferred
+21/36 Test #21: deferred .........................   Passed   26.51 sec
+      Start 22: invalid_deferred_samples
+22/36 Test #22: invalid_deferred_samples .........   Passed    0.01 sec
+      Start 23: invalid_gbuffer
+23/36 Test #23: invalid_gbuffer ..................   Passed    0.01 sec
+      Start 24: pruning
+24/36 Test #24: pruning ..........................   Passed   39.59 sec
+      Start 25: path_comparison
+25/36 Test #25: path_comparison ..................   Passed   32.87 sec
+      Start 26: layer_profile
+26/36 Test #26: layer_profile ....................   Passed   19.14 sec
+      Start 27: local_shadows
+27/36 Test #27: local_shadows ....................   Passed   33.38 sec
+      Start 28: single_scene
+28/36 Test #28: single_scene .....................   Passed   12.58 sec
+      Start 29: studio_quality
+29/36 Test #29: studio_quality ...................   Passed    9.93 sec
+      Start 30: studio_packed
+30/36 Test #30: studio_packed ....................   Passed   11.61 sec
+      Start 31: gpu
+31/36 Test #31: gpu ..............................   Passed   15.51 sec
+      Start 32: face_stability
+32/36 Test #32: face_stability ...................   Passed   61.58 sec
+      Start 33: controls
+33/36 Test #33: controls .........................   Passed   35.15 sec
+      Start 34: invalid_light_count
+34/36 Test #34: invalid_light_count ..............   Passed    0.32 sec
+      Start 35: invalid_scene_index
+35/36 Test #35: invalid_scene_index ..............   Passed    7.94 sec
+      Start 36: invalid_first_slice
+36/36 Test #36: invalid_first_slice ..............   Passed    7.79 sec
+
+100% tests passed, 0 tests failed out of 36
+
+Label Time Summary:
+studio    = 265.72 sec*proc (25 tests)
+
+Total Test time (real) = 565.92 sec

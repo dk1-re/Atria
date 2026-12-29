@@ -1,0 +1,5 @@
+samples,path,frames,median_ms,p95_ms
+1,reference,14,124.545,126.974
+1,clustered,14,21.7187,26.9609
+4,reference,14,158.937,166.458
+4,clustered,14,37.347,41.1391

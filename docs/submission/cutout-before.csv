@@ -1,0 +1,2 @@
+case,path,samples,frame,mode,candidates,frustum,occluded,retained,triangles,depth_calls,color_calls,glass_calls,checked_samples,changed_pixels,rgb_peak,hdr_peak
+cutout-msaa,deferred,4,0,mdi,103,17,0,86,252930,6,25,0,339012,1,2,0.00151825

@@ -1,0 +1,61 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+Render target 810x540 samples=1
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 608x405 samples=1
+builtin:spheres: 84175 vertices, 161280 triangles, 0 maps
+Render target 608x405 samples=4
+Render target 486x324 samples=4
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Render target 1280x720 samples=1
+Render target 730x456 samples=1
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+builtin:spheres: 84175 vertices, 161280 triangles, 0 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Gallery reloaded: 6 scenes
+Render target 1280x720 samples=1
+Render target 1280x720 samples=4
+Render target 1280x720 samples=1
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Render target 1280x720 samples=1
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Gallery reloaded: 1 scenes
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Gallery reloaded: 1 scenes
+Local probes 2 | faces 12 | size 128 | bake 1
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Gallery reloaded: 1 scenes
+Render target 1280x720 samples=1
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Render target 1280x720 samples=1
+builtin:building: 144 vertices, 84 triangles, 2 maps
+builtin:avenue: 11784 vertices, 5892 triangles, 2 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Gallery reloaded: 1 scenes
+Render target 1280x720 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Render target 1280x720 samples=1
+PASS UI smoke: scenes, inspector, shadow lab, layer panel, edits, export, drafts, reload, drop, resize, 4x MSAA, forward/deferred, G-buffer, tour, capture, temporal AA, SSR + probes, sun cascades, PCSS + contact, indirect submission
+GL errors: 0

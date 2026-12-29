@@ -1,0 +1,374 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+GPU audit street | deferred 1x | frames 1
+builtin:building: 144 vertices, 84 triangles, 2 maps
+builtin:avenue: 11784 vertices, 5892 triangles, 2 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 387x219 samples=1
+GPU audit street-msaa | deferred 4x | frames 1
+Render target 387x219 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+GPU audit cross-street | deferred 1x | frames 1
+Render target 387x219 samples=1
+GPU audit near-clip | deferred 1x | frames 1
+GPU audit skyline | deferred 1x | frames 1
+GPU audit empty | deferred 1x | frames 1
+GPU audit glass | forward 1x | frames 1
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+GPU audit glass | forward 4x | frames 1
+Render target 387x219 samples=4
+GPU audit glass | tiled 1x | frames 1
+Render target 387x219 samples=1
+GPU audit glass | tiled 4x | frames 1
+Render target 387x219 samples=4
+GPU audit glass | clustered 1x | frames 1
+Render target 387x219 samples=1
+GPU audit bounds | clustered 1x | frames 1
+GPU audit classic | clustered 1x | frames 1
+GPU audit glass | clustered 4x | frames 1
+Render target 387x219 samples=4
+GPU audit bounds | clustered 4x | frames 1
+GPU audit classic | clustered 4x | frames 1
+GPU audit glass | deferred 1x | frames 1
+Render target 387x219 samples=1
+GPU audit bounds | deferred 1x | frames 1
+GPU audit classic | deferred 1x | frames 1
+GPU audit glass | deferred 4x | frames 1
+Render target 387x219 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+GPU audit bounds | deferred 4x | frames 1
+GPU audit classic | deferred 4x | frames 1
+GPU audit motion | deferred 1x | frames 9
+Render target 387x219 samples=1
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+GPU audit motion | deferred 1x | frames 9
+PASS 300 camera and rigid motion replays of 9 frames, both GPU paths
+GPU audit depth-tie | deferred 4x | frames 1
+Render target 387x219 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+GPU audit combined | deferred 1x | frames 4
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+Render target 387x219 samples=1
+Local probes 2 | faces 12 | size 128 | bake 1
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Local probes 2 | faces 12 | size 128 | bake 2
+PASS direct GPU topology transitions, including 44 to 103 candidates
+GPU audit cutout | deferred 1x | frames 1
+GPU audit cutout-msaa | deferred 4x | frames 1
+Render target 387x219 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+PASS 500 edge replays of day on CPU, MDI and Hi-Z
+Render target 389x223 samples=4
+PASS 500 edge replays of night on CPU, MDI and Hi-Z
+GPU audit | 76 comparisons | 12034926 samples | 675 occluded batches | no lost winners
+Render target 387x219 samples=1
+Harbor street cpu | track 0 | depth + color 509 + 509 | CPU 1.7507 GPU 1.31524 queued 3.5949 ms | retained 509/953
+Harbor street mdi | track 0 | depth + color 2 + 2 | CPU 0.5138 GPU 1.41149 queued 4.18847 ms | retained 509/953
+Harbor street hiz | track 0 | depth + color 2 + 2 | CPU 0.921 GPU 1.5822 queued 2.8193 ms | retained 332/953
+Harbor street cpu | track 1 | depth + color 509 + 509 | CPU 1.8213 GPU 1.88464 queued 5.07313 ms | retained 509/953
+Harbor street mdi | track 1 | depth + color 2 + 2 | CPU 0.5959 GPU 1.66639 queued 4.99713 ms | retained 509/953
+Harbor street hiz | track 1 | depth + color 2 + 2 | CPU 0.7525 GPU 1.71948 queued 4.91623 ms | retained 332/953
+PASS GPU frustum, indirect commands and Hi-Z
+GL errors: 0

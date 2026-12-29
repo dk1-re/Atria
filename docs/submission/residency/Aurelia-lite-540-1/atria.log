@@ -1,0 +1,18 @@
+Atria 2.0.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Aurora
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 960x540 samples=1
+Render path: deferred | cells: 12960
+G-buffer compact | bytes 8294400
+frame.png | 87 draws, 128 lights | 22.6327 ms
+Aurelia: 1 enabled instances, 1 resources, 69 textures, 0 transparent draws, 2 point shadows
+OpenGL vendor: Intel
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:76694 usage 827895808 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:123307 usage 827895808 status 0
+DXGI candidate: Intel(R) UHD Graphics 770 | 0:110781 usage 827895808 status 0
+Memory sample requires agreement from 3 matching adapter(s)
+DXGI local process bytes: 827895808
+Redrawn faces 12, draws 353, D24 bytes 5308416
+GL errors: 0

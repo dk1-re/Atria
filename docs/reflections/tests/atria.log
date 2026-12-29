@@ -1,0 +1,34 @@
+Atria 1.8.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Hi-Z 1x1 | 1 depth intervals checked
+Hi-Z 1x31 | 57 depth intervals checked
+Hi-Z 37x1 | 71 depth intervals checked
+Hi-Z 16x16 | 341 depth intervals checked
+Hi-Z 63x39 | 3216 depth intervals checked
+Hi-Z 513x257 | 175532 depth intervals checked
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+builtin:polished: 4 vertices, 2 triangles, 0 maps
+builtin:gallery: 3864 vertices, 1932 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 389x223 samples=1
+Local probes 2 | faces 12 | size 128 | bake 1
+Hi-Z 389x223 | 115318 depth intervals checked
+SSR hierarchical vs level 0 | hits 32452 / 32452 | steps 30.146 / 111.054 | lost 0 changed 0 RGB MAE 0
+72-step cap | hits 31066 / 32452 | reached cap without hit 5281
+Render target 391x227 samples=1
+Render target 389x223 samples=1
+Local probes 2 | faces 12 | size 128 | bake 2
+quality off | hits 0 fallback 0 RGB delta 0 GPU 1.36698 ms
+quality ssr | hits 31009 fallback 0 RGB delta 13.4232 GPU 2.82344 ms
+Local probes 2 | faces 12 | size 128 | bake 3
+quality probes | hits 0 fallback 78411 RGB delta 23.1939 GPU 1.57602 ms
+quality hybrid | hits 31009 fallback 48222 RGB delta 24.39 GPU 2.92224 ms
+compact off | hits 0 fallback 0 RGB delta 0 GPU 1.36692 ms
+compact ssr | hits 31016 fallback 0 RGB delta 13.4348 GPU 2.78434 ms
+Local probes 2 | faces 12 | size 128 | bake 4
+compact probes | hits 0 fallback 78410 RGB delta 23.2059 GPU 1.55506 ms
+compact hybrid | hits 31016 fallback 48211 RGB delta 24.3988 GPU 2.86151 ms
+PASS local probes + screen reflections
+GL errors: 0

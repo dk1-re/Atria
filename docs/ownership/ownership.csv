@@ -1,0 +1,15 @@
+path,samples,bytes_per_material,width,height,red,green,mixed,center_red,invalid,lighting,samples_checked,bad_samples
+forward,1,0,129,81,5184,5265,0,0,0,standard,0,0
+tiled,1,0,129,81,5184,5265,0,0,0,standard,0,0
+clustered,1,0,129,81,5184,5265,0,0,0,standard,0,0
+deferred,1,32,129,81,5184,5265,0,0,0,standard,0,0
+deferred,1,16,129,81,5184,5265,0,0,0,standard,0,0
+forward,4,0,129,81,5184,5184,81,0.5,0,standard,41796,0
+tiled,4,0,129,81,5184,5184,81,0.5,0,standard,41796,0
+clustered,4,0,129,81,5184,5184,81,0.5,0,standard,41796,0
+deferred,4,32,129,81,5184,5184,81,0.5,0,full,41796,0
+deferred,4,16,129,81,5184,5184,81,0.5,0,full,41796,0
+deferred,4,32,129,81,5184,5184,81,0.5,0,shared,41796,0
+deferred,4,16,129,81,5184,5184,81,0.5,0,shared,41796,0
+deferred,4,32,129,81,5184,5184,81,0.5,0,adaptive,41796,0
+deferred,4,16,129,81,5184,5184,81,0.5,0,adaptive,41796,0

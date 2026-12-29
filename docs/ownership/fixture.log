@@ -1,0 +1,9 @@
+Atria 1.6.1 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 129x81 samples=1
+Render target 129x81 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+PASS 14 equal-depth cutout tests at 1x/4x, overlapping instances, subpixel edge
+GL errors: 0

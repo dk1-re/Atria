@@ -1,0 +1,65 @@
+Atria 1.6.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+builtin:spheres: 84175 vertices, 161280 triangles, 0 maps
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 389x223 samples=1
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+default,128,quality,box RGB mean 0.0122 p99 1 peak 10 HDR RMS 0.00021 | list peak 0
+default,128,compact,box RGB mean 0.1087 p99 1 peak 29 HDR RMS 0.00125 | list peak 0
+default,512,quality,box RGB mean 0.0142 p99 1 peak 16 HDR RMS 0.00025 | list peak 0
+default,512,compact,box RGB mean 0.1406 p99 1 peak 32 HDR RMS 0.00145 | list peak 0
+default,1024,quality,box RGB mean 0.0148 p99 1 peak 9 HDR RMS 0.00028 | list peak 0
+default,1024,compact,box RGB mean 0.1607 p99 1 peak 17 HDR RMS 0.00175 | list peak 0
+near,128,quality,box RGB mean 0.0155 p99 1 peak 28 HDR RMS 0.00066 | list peak 0
+near,128,compact,box RGB mean 0.1584 p99 1 peak 27 HDR RMS 0.00455 | list peak 0
+near,512,quality,box RGB mean 0.0159 p99 1 peak 15 HDR RMS 0.00077 | list peak 0
+near,512,compact,box RGB mean 0.1785 p99 1 peak 40 HDR RMS 0.00459 | list peak 0
+near,1024,quality,box RGB mean 0.0166 p99 1 peak 13 HDR RMS 0.00073 | list peak 0
+near,1024,compact,box RGB mean 0.1913 p99 1 peak 26 HDR RMS 0.00462 | list peak 0
+corridor,128,quality,box RGB mean 0.0107 p99 1 peak 10 HDR RMS 0.00021 | list peak 0
+corridor,128,compact,box RGB mean 0.1151 p99 1 peak 85 HDR RMS 0.00150 | list peak 0
+corridor,512,quality,box RGB mean 0.0120 p99 1 peak 9 HDR RMS 0.00024 | list peak 0
+corridor,512,compact,box RGB mean 0.1366 p99 1 peak 15 HDR RMS 0.00161 | list peak 0
+corridor,1024,quality,box RGB mean 0.0130 p99 1 peak 7 HDR RMS 0.00025 | list peak 0
+corridor,1024,compact,box RGB mean 0.1558 p99 1 peak 23 HDR RMS 0.00178 | list peak 0
+overhead,128,quality,box RGB mean 0.0103 p99 1 peak 10 HDR RMS 0.00007 | list peak 0
+overhead,128,compact,box RGB mean 0.1293 p99 1 peak 20 HDR RMS 0.00042 | list peak 0
+overhead,512,quality,box RGB mean 0.0120 p99 1 peak 6 HDR RMS 0.00009 | list peak 0
+overhead,512,compact,box RGB mean 0.1509 p99 1 peak 27 HDR RMS 0.00057 | list peak 0
+overhead,1024,quality,box RGB mean 0.0137 p99 1 peak 23 HDR RMS 0.00013 | list peak 0
+overhead,1024,compact,box RGB mean 0.1723 p99 1 peak 21 HDR RMS 0.00088 | list peak 0
+glass,30,quality,box RGB mean 0.0146 p99 1 peak 15 HDR RMS 0.00064 | list peak 0
+glass,30,compact,box RGB mean 0.1425 p99 1 peak 19 HDR RMS 0.00140 | list peak 0
+stress,2048,quality,box RGB mean 0.0160 p99 1 peak 19 HDR RMS 0.00034 | list peak 0
+stress,2048,compact,box RGB mean 0.1759 p99 1 peak 113 HDR RMS 0.00225 | list peak 0
+unlit,0,quality,box RGB mean 0.0028 p99 0 peak 7 HDR RMS 0.00003 | list peak 0
+unlit,0,compact,box RGB mean 0.0298 p99 1 peak 16 HDR RMS 0.00007 | list peak 0
+sky,128,quality,box RGB mean 0.0000 p99 0 peak 0 HDR RMS 0.00000 | list peak 0
+sky,128,compact,box RGB mean 0.0000 p99 0 peak 0 HDR RMS 0.00000 | list peak 0
+alloy,4,quality,box RGB mean 0.0144 p99 1 peak 5 HDR RMS 0.02194 | list peak 0
+alloy,4,compact,box RGB mean 0.1391 p99 1 peak 19 HDR RMS 0.01265 | list peak 0
+embers,30,quality,box RGB mean 0.0155 p99 1 peak 12 HDR RMS 0.00163 | list peak 0
+embers,30,compact,box RGB mean 0.1407 p99 1 peak 44 HDR RMS 0.00841 | list peak 0
+variant,512,quality,frustum RGB mean 0.0142 p99 1 peak 16 HDR RMS 0.00025 | list peak 0
+variant,512,compact,frustum RGB mean 0.1406 p99 1 peak 32 HDR RMS 0.00145 | list peak 0
+lens,30,quality,frustum RGB mean 0.0146 p99 1 peak 15 HDR RMS 0.00064 | list peak 0
+lens,30,compact,frustum RGB mean 0.1425 p99 1 peak 19 HDR RMS 0.00140 | list peak 0
+variant,512,quality,visible RGB mean 0.0142 p99 1 peak 16 HDR RMS 0.00025 | list peak 0
+variant,512,compact,visible RGB mean 0.1406 p99 1 peak 32 HDR RMS 0.00145 | list peak 0
+lens,30,quality,visible RGB mean 0.0146 p99 1 peak 15 HDR RMS 0.00064 | list peak 0
+lens,30,compact,visible RGB mean 0.1425 p99 1 peak 19 HDR RMS 0.00140 | list peak 0
+variant,512,quality,compact RGB mean 0.0142 p99 1 peak 16 HDR RMS 0.00025 | list peak 0
+variant,512,compact,compact RGB mean 0.1406 p99 1 peak 32 HDR RMS 0.00145 | list peak 0
+lens,30,quality,compact RGB mean 0.0146 p99 1 peak 15 HDR RMS 0.00064 | list peak 0
+lens,30,compact,compact RGB mean 0.1425 p99 1 peak 19 HDR RMS 0.00140 | list peak 0
+limited,192,quality,compact RGB mean 0.0125 p99 1 peak 18 HDR RMS 0.00024 | list peak 0
+limited,192,compact,compact RGB mean 0.1146 p99 1 peak 31 HDR RMS 0.00126 | list peak 0
+Render target 391x229 samples=1
+Render target 389x223 samples=4
+PASS 50 material pairs and light-list references, 0 timed frames
+GL errors: 0

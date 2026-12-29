@@ -1,0 +1,13 @@
+method,mode,frames,different_surfaces,different_materials,different_sample_colors,different_rgb_pixels,hdr_peak,rgb_peak
+pixel_center,cpu,500,0,4,4,4,0.00195312,2
+pixel_center,mdi,500,0,0,0,0,0.0,0
+pixel_center,hiz,500,0,0,0,0,0.0,0
+centroid,cpu,500,0,3,3,0,0.000312805,0
+centroid,mdi,500,0,0,0,0,0.0,0
+centroid,hiz,500,0,0,0,0,0.0,0
+sample,cpu,500,0,1,1,0,0.000427246,0
+sample,mdi,500,0,0,0,0,0.0,0
+sample,hiz,500,0,0,0,0,0.0,0
+mesh,cpu,500,0,0,0,0,0.0,0
+mesh,mdi,500,0,0,0,0,0.0,0
+mesh,hiz,500,0,0,0,0,0.0,0

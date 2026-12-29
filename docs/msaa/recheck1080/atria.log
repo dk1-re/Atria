@@ -1,0 +1,11 @@
+Atria 1.6.1 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1920x1080 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+PASS 8294400 sample comparisons, 8137350 opaque
+custom,128,compact,box RGB mean 0.1630 p99 1 peak 233 HDR RMS 0.05301 | list peak 0
+PASS deferred light list against full resolve
+GL errors: 0

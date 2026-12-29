@@ -1,0 +1,16 @@
+Atria 1.9.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+Sun fixed contact 0 | moving 0 GPU 13.485 ms | average refreshed layers 0 | delta 0
+Sun csm contact 0 | moving 0 GPU 17.4474 ms | average refreshed layers 0 | delta 0.662031
+Sun pcss contact 0 | moving 0 GPU 17.8472 ms | average refreshed layers 0 | delta 0.908682
+Sun pcss contact 1 | moving 0 GPU 19.7667 ms | average refreshed layers 0 | delta 0.930557
+Sun fixed contact 0 | moving 1 GPU 17.092 ms | average refreshed layers 0 | delta 0
+Sun csm contact 0 | moving 1 GPU 21.2784 ms | average refreshed layers 1.75 | delta 0.638804
+Sun pcss contact 0 | moving 1 GPU 22.3651 ms | average refreshed layers 1.75 | delta 0.887952
+Sun pcss contact 1 | moving 1 GPU 24.4643 ms | average refreshed layers 1.75 | delta 0.903967
+PASS stabilized cascades, PCSS + contact shadows
+GL errors: 0

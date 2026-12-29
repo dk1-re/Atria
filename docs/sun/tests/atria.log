@@ -1,0 +1,33 @@
+Atria 1.9.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+builtin:ground: 4 vertices, 2 triangles, 0 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+IBL prefiltered: studio_small_08_1k.hdr
+Render target 513x289 samples=1
+PCSS at 0.17 m, 1.25 deg | 1037 receiver px | radius 4.92674 mm
+PCSS at 1.45 m, 1.25 deg | 2123 receiver px | radius 41.773 mm
+PCSS at 1.45 m, 0.45 deg | 1672 receiver px | radius 15.0418 mm
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+Contact pixels 1031
+Render target 513x289 samples=4
+Render target 513x289 samples=1
+Render target 513x289 samples=4
+Render target 513x289 samples=1
+Render target 513x289 samples=4
+Render target 513x289 samples=1
+Render target 513x289 samples=4
+Classification S8 | stencil bits 8 depth bits 0
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 389x223 samples=1
+Sun fixed contact 0 | moving 0 GPU 2.21395 ms | average refreshed layers 0 | delta 0
+Sun csm contact 0 | moving 0 GPU 2.6092 ms | average refreshed layers 0 | delta 0.625551
+Sun pcss contact 0 | moving 0 GPU 2.7418 ms | average refreshed layers 0 | delta 0.872311
+Sun pcss contact 1 | moving 0 GPU 3.01434 ms | average refreshed layers 0 | delta 0.885498
+Sun fixed contact 0 | moving 1 GPU 2.45362 ms | average refreshed layers 0 | delta 0
+Sun csm contact 0 | moving 1 GPU 5.43546 ms | average refreshed layers 1.66667 | delta 0.606165
+Sun pcss contact 0 | moving 1 GPU 5.52011 ms | average refreshed layers 1.66667 | delta 0.853893
+Sun pcss contact 1 | moving 1 GPU 5.75208 ms | average refreshed layers 1.66667 | delta 0.863653
+PASS stabilized cascades, PCSS + contact shadows
+GL errors: 0

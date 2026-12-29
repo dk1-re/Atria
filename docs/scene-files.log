@@ -1,0 +1,32 @@
+Atria 1.3.0 | OpenGL 4.5
+Rejected overwriting an export | The export file already exists
+Rejected /models | test.json, scene 1: Expected a nonempty models array
+Rejected /models/0/path | test.json, scene 1: models[0] Missing resource in assets/: ../shaders/scene.vert
+Rejected /models/0/path | test.json, scene 1: models[0] Missing resource in assets/: missing.gltf
+Rejected /models/0/path | test.json, scene 1: models[0] Model must be .gltf or .glb: studio_small_08_1k.hdr
+Rejected /models/0/position | test.json, scene 1: models[0] position requires exactly three components
+Rejected /models/1/scale | test.json, scene 1: models[1] 僚机 · 右盔 has zero or tiny scale
+Rejected /models/0/rotaion | test.json, scene 1: models[0] Unknown field rotaion
+Rejected /models/2/visible | test.json, scene 1: models[2] [json.exception.type_error.302] type must be boolean, but is number
+Rejected /pointLights/0/radius | test.json, scene 1: pointLights[0] radius out of range
+Rejected /pointLights/2/color | test.json, scene 1: pointLights[2] color component out of range
+Rejected /pointLights/0/marker | test.json, scene 1: pointLights[0] Unknown light marker glow
+Rejected /lights | test.json, scene 1: lights must be an in-range integer
+Rejected light count without a generator | test.json, scene 1: lights must be an in-range integer
+Rejected /shadowBudget | test.json, scene 1: shadowBudget must be an in-range integer
+Rejected /firstSlice | test.json, scene 1: firstSlice must be 0 or strictly between near and far
+Rejected /firstSlice | test.json, scene 1: firstSlice must be 0 or strictly between near and far
+Rejected /near | test.json, scene 1: Check camera target and near/far planes
+Rejected /far | test.json, scene 1: Check camera target and near/far planes
+Rejected /fov | test.json, scene 1: fov out of range
+Rejected /eye | test.json, scene 1: Check camera target and near/far planes
+Rejected /sun | test.json, scene 1: Sun direction must be nonzero
+Rejected /generator/type | test.json, scene 1: Unknown generator random
+Rejected /name | test.json, scene 1: Scene name must be an ASCII project ID (use label for display text)
+Rejected /environment | test.json, scene 1: Missing resource in assets/: absent.hdr
+Rejected /tour/1/at | test.json, scene 1: Expected increasing tour key times
+Rejected duplicate identifier | test.json, scene 2: Duplicate scene name EmptyLighting
+Rejected wrong startup | Unknown startup scene Missing
+Rejected wrong version | version must be an in-range integer
+Rejected broken JSON | test.json - [json.exception.parse_error.101] parse error at line 1, column 2: syntax error while parsing object key - invalid literal; last read: '{b'; expected string literal
+PASS transforms, independent bounds, compatibility, export and 30 rejection cases

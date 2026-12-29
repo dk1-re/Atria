@@ -1,0 +1,96 @@
+Atria 1.6.0 | OpenGL 4.5
+Intel(R) UHD Graphics 770 / 4.5.0 - Build 32.0.101.7088
+Gallery: 6 scenes; startup Embers
+Sponza/Sponza.gltf: 192496 vertices, 262267 triangles, 69 maps
+IBL prefiltered: venice_sunset_1k.hdr
+Render target 1280x720 samples=1
+default,128,quality,box RGB mean 0.0112 p99 1 peak 64 HDR RMS 0.00057 | list peak 0
+default,128,compact,box RGB mean 0.1091 p99 1 peak 63 HDR RMS 0.00570 | list peak 0
+default 128 forward   GPU 34.989 ms | P95 37.210
+default 128 tile16   GPU 15.385 ms | P95 16.544
+default 128 clustered   GPU 12.897 ms | P95 14.115
+default 128 quality   GPU 10.606 ms | P95 12.004
+default 128 compact   GPU 10.432 ms | P95 12.314
+default,512,quality,box RGB mean 0.0132 p99 1 peak 27 HDR RMS 0.00077 | list peak 0
+default,512,compact,box RGB mean 0.1431 p99 1 peak 95 HDR RMS 0.00654 | list peak 0
+default 512 forward   GPU 119.917 ms | P95 150.547
+default 512 tile16   GPU 30.869 ms | P95 31.901
+default 512 clustered   GPU 22.403 ms | P95 23.634
+default 512 quality   GPU 16.628 ms | P95 18.791
+default 512 compact   GPU 16.459 ms | P95 18.186
+default,1024,quality,box RGB mean 0.0143 p99 1 peak 27 HDR RMS 0.00085 | list peak 0
+default,1024,compact,box RGB mean 0.1618 p99 1 peak 74 HDR RMS 0.00690 | list peak 0
+default 1024 forward   GPU 233.515 ms | P95 236.726
+default 1024 tile16   GPU 55.588 ms | P95 57.779
+default 1024 clustered   GPU 38.193 ms | P95 39.544
+default 1024 quality   GPU 25.942 ms | P95 27.257
+default 1024 compact   GPU 26.043 ms | P95 27.157
+near,128,quality,box RGB mean 0.0138 p99 1 peak 102 HDR RMS 0.00188 | list peak 0
+near,128,compact,box RGB mean 0.1584 p99 1 peak 132 HDR RMS 0.00826 | list peak 0
+near 128 forward   GPU 30.230 ms | P95 31.492
+near 128 tile16   GPU 13.702 ms | P95 15.139
+near 128 clustered   GPU 11.606 ms | P95 13.328
+near 128 quality   GPU 10.426 ms | P95 11.650
+near 128 compact   GPU 10.319 ms | P95 12.896
+near,512,quality,box RGB mean 0.0153 p99 1 peak 94 HDR RMS 0.00188 | list peak 0
+near,512,compact,box RGB mean 0.1808 p99 1 peak 131 HDR RMS 0.00828 | list peak 0
+near 512 forward   GPU 102.504 ms | P95 136.533
+near 512 tile16   GPU 26.912 ms | P95 28.664
+near 512 clustered   GPU 20.408 ms | P95 22.654
+near 512 quality   GPU 16.959 ms | P95 21.339
+near 512 compact   GPU 16.891 ms | P95 20.616
+near,1024,quality,box RGB mean 0.0156 p99 1 peak 78 HDR RMS 0.00189 | list peak 0
+near,1024,compact,box RGB mean 0.1930 p99 1 peak 78 HDR RMS 0.00954 | list peak 0
+near 1024 forward   GPU 198.878 ms | P95 204.164
+near 1024 tile16   GPU 45.980 ms | P95 49.174
+near 1024 clustered   GPU 32.394 ms | P95 34.021
+near 1024 quality   GPU 25.208 ms | P95 26.277
+near 1024 compact   GPU 25.090 ms | P95 26.594
+corridor,128,quality,box RGB mean 0.0106 p99 1 peak 50 HDR RMS 0.00930 | list peak 0
+corridor,128,compact,box RGB mean 0.1149 p99 1 peak 97 HDR RMS 0.02132 | list peak 0
+corridor 128 forward   GPU 34.949 ms | P95 35.880
+corridor 128 tile16   GPU 14.560 ms | P95 15.839
+corridor 128 clustered   GPU 12.024 ms | P95 13.422
+corridor 128 quality   GPU 9.984 ms | P95 11.684
+corridor 128 compact   GPU 9.855 ms | P95 11.115
+corridor,512,quality,box RGB mean 0.0119 p99 1 peak 45 HDR RMS 0.00930 | list peak 0
+corridor,512,compact,box RGB mean 0.1365 p99 1 peak 46 HDR RMS 0.02133 | list peak 0
+corridor 512 forward   GPU 119.327 ms | P95 124.307
+corridor 512 tile16   GPU 29.853 ms | P95 31.197
+corridor 512 clustered   GPU 21.016 ms | P95 23.349
+corridor 512 quality   GPU 15.681 ms | P95 17.280
+corridor 512 compact   GPU 15.539 ms | P95 16.859
+corridor,1024,quality,box RGB mean 0.0132 p99 1 peak 40 HDR RMS 0.00930 | list peak 0
+corridor,1024,compact,box RGB mean 0.1565 p99 1 peak 67 HDR RMS 0.02145 | list peak 0
+corridor 1024 forward   GPU 233.072 ms | P95 241.310
+corridor 1024 tile16   GPU 52.287 ms | P95 56.829
+corridor 1024 clustered   GPU 35.625 ms | P95 38.006
+corridor 1024 quality   GPU 24.006 ms | P95 25.554
+corridor 1024 compact   GPU 23.957 ms | P95 26.591
+overhead,128,quality,box RGB mean 0.0097 p99 1 peak 39 HDR RMS 0.00060 | list peak 0
+overhead,128,compact,box RGB mean 0.1280 p99 1 peak 44 HDR RMS 0.00217 | list peak 0
+overhead 128 forward   GPU 32.557 ms | P95 36.121
+overhead 128 tile16   GPU 13.421 ms | P95 16.678
+overhead 128 clustered   GPU 11.137 ms | P95 12.573
+overhead 128 quality   GPU 9.577 ms | P95 11.899
+overhead 128 compact   GPU 9.490 ms | P95 12.116
+overhead,512,quality,box RGB mean 0.0113 p99 1 peak 28 HDR RMS 0.00066 | list peak 0
+overhead,512,compact,box RGB mean 0.1509 p99 1 peak 30 HDR RMS 0.00232 | list peak 0
+overhead 512 forward   GPU 121.225 ms | P95 161.335
+overhead 512 tile16   GPU 25.392 ms | P95 37.300
+overhead 512 clustered   GPU 19.239 ms | P95 22.964
+overhead 512 quality   GPU 14.965 ms | P95 19.395
+overhead 512 compact   GPU 14.976 ms | P95 17.699
+overhead,1024,quality,box RGB mean 0.0129 p99 1 peak 44 HDR RMS 0.00066 | list peak 0
+overhead,1024,compact,box RGB mean 0.1728 p99 1 peak 67 HDR RMS 0.00251 | list peak 0
+overhead 1024 forward   GPU 251.717 ms | P95 302.022
+overhead 1024 tile16   GPU 49.500 ms | P95 66.641
+overhead 1024 clustered   GPU 32.044 ms | P95 42.050
+overhead 1024 quality   GPU 22.823 ms | P95 26.737
+overhead 1024 compact   GPU 22.890 ms | P95 28.743
+FlightHelmet/FlightHelmet.gltf: 55392 vertices, 94722 triangles, 15 maps
+builtin:pedestal: 2522 vertices, 2304 triangles, 0 maps
+glass,30,quality,box RGB mean 0.0130 p99 1 peak 45 HDR RMS 0.00035 | list peak 0
+glass,30,compact,box RGB mean 0.1415 p99 1 peak 42 HDR RMS 0.00232 | list peak 0
+PASS 26 material pairs and light-list references, 2400 timed frames
+GL errors: 0

@@ -1,0 +1,9 @@
+preset,scene,width,height,aa,history,draw,reflections,candidates,frustum,occluded,retained,submitted_triangles,depth_calls,color_calls,sha256
+balanced,Aurora,1280,720,taa,16,mdi,probes,44,0,0,44,194514,7,17,2bd1f4e2816c792b7ef0c7179881af4132829fd6b1f3353f43680a7696c96056
+balanced,Harbor,1280,720,taa,16,mdi,probes,953,444,0,509,48564,2,2,6f7d3f58507d29c01a2d1ccb30a03b8c9cbcbb5e59b6f91b8687a70c917d86f6
+balanced,StudioPair,1280,720,taa,16,mdi,probes,37,0,0,37,192582,6,10,9ed702c3692278050273cdfca15e131660077057118c391d0eaf83af0da38fca
+balanced,Alloy,1280,720,taa,16,mdi,probes,36,0,0,36,161282,2,36,7bb57d24a3cd06c414381368276ea2f9792b1fd6cddde9627b755247593e3e32
+high,Aurora,1280,720,taa,16,hiz,hybrid,44,0,0,44,194514,7,17,47692facd553bd88880bb0ba5cdf2f13cd8ccca8ab4571d01ba72a4d6d4d33e0
+high,Harbor,1280,720,taa,16,hiz,hybrid,953,444,198,311,31932,2,2,9c0feff94454efe9c9edaa3fdbd9b94b215ca0bc94a76b26f589a817d832d1ab
+high,StudioPair,1280,720,taa,16,hiz,hybrid,37,0,0,37,192582,6,10,083f565cb2480f46045a5e649b9b3a70db270d05c3dc1718aedfc25f57438dd0
+high,Alloy,1280,720,taa,16,hiz,hybrid,36,0,0,36,161282,2,36,1999b90a57e312f5b756ed70cd1fd12f87330f234169285b446d3bd4db4e1ec8

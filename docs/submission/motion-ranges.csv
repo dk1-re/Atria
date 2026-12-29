@@ -1,0 +1,3 @@
+case,visible,moving,mean_px,max_px,max_depth_m,peak_motion_px,rejected,mean_weight,age
+separated,59494,10234,0.000270072,0.00393016,0.0306318,6.6524,3274,0.474668,2
+stopped,59471,0,6.17186e-06,1.6867e-05,0.0303589,1.71699e-05,0,0.664552,3
